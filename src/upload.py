@@ -224,11 +224,12 @@ def build_description(script: dict[str, Any], kind: str, cfg: dict[str, Any]) ->
                 lines.append(f"{index}. {title}{meta}: {url}")
             parts.append("\n".join(lines))
 
-        if script.get("sources_insufficient"):
-            parts.append(
-                "Kaynak notu: Bu konu için yeterli sayıda doğrulanmış kaynak bulunamadı; "
-                "bilgileri başka kaynaklardan da kontrol et."
-            )
+    # show_sources kapalı olsa da izleyici kaynak eksikliğini bilmeli
+    if mode == "realistic" and script.get("sources_insufficient"):
+        parts.append(
+            "Kaynak notu: Bu konu için yeterli sayıda doğrulanmış kaynak bulunamadı; "
+            "bilgileri başka kaynaklardan da kontrol et."
+        )
 
     # Kurgu / hikâye notu
     if mode == "fiction":

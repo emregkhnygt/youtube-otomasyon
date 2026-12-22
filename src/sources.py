@@ -231,7 +231,7 @@ def fetch_wikipedia_sources(
     lang = (language or "tr").split("-")[0] or "tr"
     english = [q for q in (_clean(q) for q in queries_en or []) if q]
     # Kanal İngilizceyse ana aramalar da İngilizce madde adlarıdır.
-    guided = english if lang == "en" and english else [q for q in (_clean(q) for q in queries or []) if q]
+    guided = english if lang == "en" else [q for q in (_clean(q) for q in queries or []) if q]
     plan = [(q, lang, bool(guided)) for q in (guided or _fallback_queries(topic))]
     if lang != "en":
         plan += [(q, "en", True) for q in english]

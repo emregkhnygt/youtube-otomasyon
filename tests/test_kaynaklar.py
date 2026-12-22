@@ -124,10 +124,18 @@ def test_ingilizce_kanal_ingilizce_aramalari_kullanir(monkeypatch):
     assert [f["title"] for f in found] == ["Gold"]
 
 
+def test_ingilizce_oneri_yoksa_turkce_madde_aranmaz(monkeypatch):
+    fake_wikipedia(monkeypatch, {"Altın": ("Altın", "Gold metal."), "gold": ("Gold", "Gold is a haven asset.")}, [])
+    found = sources.fetch_wikipedia_sources("Why is gold a haven?", language="en", queries=["Altın"])
+    assert [f["title"] for f in found] == ["Gold"]
+
+
 def test_yetersiz_kaynak_aciklamada_yazar():
     script = {"mode": "realistic", "title": "T", "description": "Metin.", "hashtags": ["#a"]}
     cfg = main.load_config()
     assert "Kaynak notu" not in main.upload.build_description(script, "short", cfg)
+    assert "Kaynak notu" in main.upload.build_description({**script, "sources_insufficient": True}, "short", cfg)
+    cfg["upload"]["show_sources"] = False
     assert "Kaynak notu" in main.upload.build_description({**script, "sources_insufficient": True}, "short", cfg)
 
 
