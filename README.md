@@ -138,7 +138,12 @@ python scripts/setup_youtube_auth.py --client-secret client_secret.json
 ```
 
 Tarayıcı açılır, Google hesabınla giriş yaparsın ve hem YouTube yükleme hem Drive yedeği
-izni verilir. Sonunda ekrana 3 değer basar; GitHub secret olarak ekle:
+izni verilir. Sonunda 3 değeri (`YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`,
+`YOUTUBE_REFRESH_TOKEN`) `gh` CLI ile **GitHub deposuna otomatik yükler** (gh kurulu ve
+giriş yapılmışsa; depo `git origin`'den bulunur, gerekirse `--repo KULLANICI/youtube-otomasyon` ekle).
+
+Otomatik yükleme olmazsa (`--no-github` ya da gh yok) değerleri GitHub'da
+**Settings → Secrets and variables → Actions → New repository secret** bölümünden elle ekle:
 
 | Secret adı | Değer |
 |---|---|
