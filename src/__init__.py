@@ -1,0 +1,3 @@
+"""YouTube otomasyonu kaynak paketi."""
+
+__version__ = "1.0.0"

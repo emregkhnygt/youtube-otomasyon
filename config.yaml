@@ -1,0 +1,166 @@
+# ============================================================
+#  YouTube Otomasyonu — Kanal Ayarları
+#  Bu dosyayı düzenleyerek sistemin davranışını değiştirebilirsin.
+#  Telefondan/bilgisayardan panel (docs/index.html) üzerinden de düzenlenebilir.
+# ============================================================
+
+channel:
+  name: "Kanalın Adı"
+  # Kanal her konuda merak uyandıran içerik üretir; bilim kurgu ve "ya olsaydı" senaryoları dahil.
+  niche: "insanların merak ettiği her şey: bilim, teknoloji, tarih, psikoloji, doğa, gizemler, ekonomi, kültür ve bilim kurgu"
+  language: "tr-TR"
+
+  # Türkçe sesler:
+  #   tr-TR-EmelNeural   -> kadın, sıcak ve akıcı (hikaye anlatımı için önerilen)
+  #   tr-TR-AhmetNeural  -> erkek, sıcak ve net
+  voice: "tr-TR-EmelNeural"
+
+  # Ses tonu inceliği: "-4Hz" daha koyu, "+3Hz" daha parlak.
+  pitch: "+0Hz"
+
+  # Konuşma hızı. Shorts için "+8%" enerjik durur, uzun video için "+0%".
+  voice_rate_short: "+8%"
+  voice_rate_long: "+0%"
+
+  # YouTube kategori kimlikleri:
+  #   27 Eğitim | 28 Bilim & Teknoloji | 24 Eğlence | 22 Kişiler & Bloglar
+  category_id: "27"
+  made_for_kids: false
+
+# Seslendirmeyi insanileştirme: cümle cümle hafif hız/perde varyasyonu + nefes payı.
+humanize:
+  enabled: true
+  rate_jitter: 4
+  pitch_jitter: 3
+  sentence_pause: 0.30
+  sentence_pause_jitter: 0.12
+
+# Kuru TTS hissini kıran ses işleme zinciri (EQ, kompresör, hafif oda).
+voice_fx:
+  enabled: true
+  warmth_db: 2.2
+  presence_db: 1.2
+  deess_db: -1.8
+  room: 0.05
+
+# İçerik türü seçimi (panelden, workflow'dan veya buradan değiştirilebilir):
+#   auto      : Trend motoru karar verir — çoğunlukla gerçekçi, trends.scifi_chance kadar hayal ürünü
+#   realistic : GERÇEKÇİ — her önemli iddia kanıt ve kaynakça ile; kaynaklar doğrulanır, videoda kaynak etiketi çıkar
+#   fiction   : HAYAL ÜRÜNÜ — bilim kurgu / fantastik / "ya olsaydı" kurgusu (açıklamada kurgu notu)
+#   story     : HİKÂYE SERİSİ — önceki bölümleri otomatik hatırlar, kaldığı yerden devam eder
+content:
+  type: "auto"
+  # Gerçekçi modda doğrulanmış kaynak zorunluluğu
+  min_sources: 2
+  max_sources: 5
+  # LLM'in önerdiği ek kaynak adresleri açılıyor mu diye kontrol edilir; açılmayanlar atılır
+  verify_source_urls: true
+
+story:
+  # Hikâye modunda hangi seri devam ettirilsin?
+  # Boş bırakılırsa en son güncellenen seri otomatik devam eder.
+  active_series: ""
+  # Seri geçmişi state/stories.json dosyasında (bulutta/repoda) tutulur.
+
+# Trend motoru: ücretsiz ve anahtarsız kaynaklardan (Google Trends TR,
+# Google Haberler TR, Wikipedia) güncel sinyaller çekilir; konu LLM'e
+# bu sinyallerle birlikte seçtirilir.
+trends:
+  enabled: true
+  # true: her üretimde önce güncel trendlerden konu türetilir; topics.yaml kuyruğu yedek/manuel seçim içindir.
+  # false: önce topics.yaml kuyruğu kullanılır, o bitince trend + AI devreye girer.
+  prefer_over_queue: true
+  geo: "TR"
+  wiki_language: "tr"
+  max_signals: 30
+  # Yaklaşık her 4 videodan 1'i bilim kurgu / "ya olsaydı" türünde seçilir.
+  scifi_chance: 0.25
+  sources: ["google_trends", "google_news", "wikipedia"]
+
+schedule:
+  timezone: "Europe/Istanbul"
+
+  # Üretim işleri sabaha karşı çalışır ve videoyu publish_at saatine zamanlar.
+  # Yani publish_at saatini değiştirmek için workflow'lardaki cron'a dokunmana gerek yok.
+  # (publish_at, İstanbul saatiyle sabah 05:00'ten sonra olmalı.)
+  shorts:
+    days: [mon, tue, wed, thu, fri, sat, sun]
+    publish_at: "18:30"      # İstanbul saatiyle yayın anı
+
+  long:
+    days: [wed, sat]
+    publish_at: "20:00"
+    # Günler: mon, tue, wed, thu, fri, sat, sun
+
+video:
+  short:
+    width: 1080
+    height: 1920
+    fps: 30
+    target_seconds: 52
+    min_scenes: 5
+    max_scenes: 7
+  long:
+    width: 1920
+    height: 1080
+    fps: 30
+    target_seconds: 360
+    min_scenes: 8
+    max_scenes: 12
+
+visuals:
+  # Sahne bazında kullanılabilecek görsel türleri.
+  # "image" = AI görsel (Pollinations, ücretsiz)
+  # "stock" = Pexels stok video (ücretsiz API anahtarı)
+  # "text"  = büyük yazı kartı (PIL ile üretilir)
+  allow: ["image", "stock", "text"]
+  ai_model: "flux"
+  # Pollinations ücretsiz katmanı ağ başına 45 saniyede 1 görsel verir.
+  # İstekler bu aralıkla sıraya sokulur (50 sn güvenli pay) ve kota dolunca/503 gelince beklenip yeniden denenir.
+  # 5-7 sahnelik bir Shorts'ta AI görselleri yoğunluğa göre ~5-10 dakikada tamamlanır.
+  # Ücretsiz POLLINATIONS_API_KEY ortam değişkeni eklenirse kota beklemesi tamamen kalkar.
+  ai_min_interval_seconds: 50
+  ai_max_attempts: 5
+  pexels_enabled: true
+  # Pexels yoksa veya sonuç bulunamazsa otomatik olarak AI görsele düşer.
+
+thumbnail:
+  # Kapak arka planı yazı kartından başka görsel bulamazsa bulanıklaştırma yarıçapı
+  blur_text_bg: 16
+
+music:
+  enabled: true
+  volume: 0.07              # sesin altında kalan müzik seviyesi (0-1)
+  # assets/music/ klasörüne telifsiz .mp3/.wav koyarsan onlar kullanılır.
+  # Boşsa sistem ffmpeg ile yumuşak bir ambient yatak üretir.
+
+subtitles:
+  enabled: true
+  # Shorts'ta kelime öbeği başına kelime sayısı
+  short_chunk_words: 3
+  long_chunk_words: 7
+  short_font_size: 78
+  long_font_size: 54
+
+upload:
+  # publishAt ile zamanlanan yüklemede gizlilik "private" olmak zorunda.
+  privacy_status: "private"
+  add_shorts_hashtag: true
+  # Uzun videolarda açıklamaya bölüm zaman damgaları eklenir.
+  chapters: true
+  # Açıklamanın sonuna eklenen hashtag sayısı ve genel erişim etiketleri.
+  # YouTube ilk 3 hashtag'i başlığın üstünde gösterir; Shorts'ta ilk 3'e #shorts dahil edilir.
+  max_hashtags: 8
+  default_hashtags: ["#keşfet", "#ilginçbilgiler", "#bilgi", "#merak"]
+  # Hayal ürünü videoların açıklamasına eklenen kurgu notu
+  fiction_disclaimer: "Bu video hayal ürünü bir kurgudur; gerçek olay, kişi ve kurumlarla ilgisi yoktur."
+
+# Bulut depolama:
+#  - Durum dosyaları (geçmiş, trendler, hikâyeler, senaryo arşivi) GitHub deposunda tutulur;
+#    panel ve sonraki Actions çalışmaları bunları oradan okur.
+#  - Üretilen MP4 + kapak + senaryo JSON ayrıca Google Drive'a yedeklenir.
+#    Ek secret gerekmez: YOUTUBE_REFRESH_TOKEN kullanılır (setup_youtube_auth.py drive.file iznini de ister).
+#    Drive API kapalıysa veya izin yoksa uyarı verip sessizce atlanır; üretim aksamaz.
+storage:
+  drive_backup: true
+  drive_folder: "YouTube Otomasyon Arşivi"

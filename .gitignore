@@ -1,0 +1,23 @@
+# Üretilen medya ve geçici dosyalar
+output/
+*.mp4
+*.wav
+*.mp3
+*.ass
+*.srt
+*.jpg
+*.png
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+
+# Kimlik bilgileri — ASLA commit edilmemeli
+client_secret*.json
+token.json
+credentials.json
+*.pem

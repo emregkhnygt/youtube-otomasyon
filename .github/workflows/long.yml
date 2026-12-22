@@ -1,0 +1,125 @@
+name: Uzun Video Üretimi
+
+# Çarşamba ve Cumartesi 01:00 UTC (04:00 İstanbul) çalışır.
+# Video, config.yaml içindeki schedule.long.publish_at saatine "publishAt" ile zamanlanır.
+
+on:
+  schedule:
+    - cron: "0 1 * * 3,6"
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Konu (boş = otomatik/trend; hikâyede yönlendirme veya yeni seri öncülü)"
+        required: false
+        type: string
+      content_type:
+        description: "İçerik türü"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - realistic
+          - fiction
+          - story
+      story_series:
+        description: "Hikâye serisi kimliği ('new' = yeni seri, boş = son seri)"
+        required: false
+        default: ""
+        type: string
+      directive:
+        description: "Hikâye yönlendirmesi (opsiyonel)"
+        required: false
+        default: ""
+        type: string
+      dry_run:
+        description: "Sadece üret, YouTube'a yükleme"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-produce
+  cancel-in-progress: false
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Depoyu çek
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: ffmpeg va yazı tipleri
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Bağımlılıklar
+        run: pip install -r requirements.txt
+
+      - name: Üret ve zamanla
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GDRIVE_FOLDER_ID: ${{ vars.GDRIVE_FOLDER_ID }}
+          TOPIC_OVERRIDE: ${{ inputs.topic }}
+          CONTENT_TYPE: ${{ inputs.content_type }}
+          STORY_SERIES: ${{ inputs.story_series }}
+          STORY_DIRECTIVE: ${{ inputs.directive }}
+        run: |
+          FORCE_FLAG=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            FORCE_FLAG="--force"
+          fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python -m src.main --type long --dry-run $FORCE_FLAG
+          else
+            python -m src.main --type long $FORCE_FLAG
+          fi
+
+      - name: Durumu kaydet
+        if: always()
+        run: |
+          git config user.name "otomasyon-bot"
+          git config user.email "otomasyon-bot@users.noreply.github.com"
+          git add -A state/ 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Durum değişmedi."
+          else
+            git commit -m "chore(state): uzun video üretildi $(date -u +%Y-%m-%d)"
+            pushed=0
+            for i in 1 2 3; do
+              if git pull --rebase origin main && git push; then pushed=1; break; fi
+              git rebase --abort 2>/dev/null || true
+              sleep 4
+            done
+            if [ "$pushed" != "1" ]; then
+              echo "::warning::Durum commit'i push edilemedi"
+            fi
+          fi
+
+      - name: Küçük çıktıları sakla (1 gün)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: long-cikti-${{ github.run_id }}
+          path: |
+            output/*/script.json
+            output/*/thumb.jpg
+          retention-days: 1
+          if-no-files-found: ignore
