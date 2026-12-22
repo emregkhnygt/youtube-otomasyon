@@ -1,7 +1,8 @@
 {
   "used_topics": [
     "Van depremleri neden sık oluyor ve sismik boşluk nedir?",
-    "El Nino dünyadaki hava durumunu nasıl bu kadar hızlı değiştiriyor?"
+    "El Nino dünyadaki hava durumunu nasıl bu kadar hızlı değiştiriyor?",
+    "Altın fiyatları neden küresel krizlerde hep en güvenli liman oluyor?"
   ],
   "videos": [
     {
@@ -59,6 +60,54 @@
       "drive_link": null,
       "archive_path": null,
       "created_at": "2026-12-22T14:26:13.271505+00:00"
+    },
+    {
+      "type": "short",
+      "mode": "realistic",
+      "topic": "Altın fiyatları neden küresel krizlerde hep en güvenli liman oluyor?",
+      "topic_source": "trend",
+      "topic_angle": "trend",
+      "trend_ref": "Altın fiyatı petrol kıskacında",
+      "title": "Krizler Çıktığında Neden Herkes Altına Koşuyor?",
+      "video_id": null,
+      "url": null,
+      "publish_at_utc": "2026-12-23T18:30:00.000Z",
+      "duration_seconds": 51.4,
+      "scenes": 5,
+      "dry_run": true,
+      "sources_count": 5,
+      "evidence_count": 2,
+      "sources": [
+        {
+          "title": "Amerika Birleşik Devletleri ekonomisi",
+          "url": "https://tr.wikipedia.org/wiki/Amerika_Birle%C5%9Fik_Devletleri_ekonomisi",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Birleşik Krallık ekonomisi",
+          "url": "https://tr.wikipedia.org/wiki/Birle%C5%9Fik_Krall%C4%B1k_ekonomisi",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "2021-2022 Belarus-Avrupa Birliği sınır krizi",
+          "url": "https://tr.wikipedia.org/wiki/2021-2022_Belarus-Avrupa_Birli%C4%9Fi_s%C4%B1n%C4%B1r_krizi",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Karadeniz Tahıl Girişimi",
+          "url": "https://tr.wikipedia.org/wiki/Karadeniz_Tah%C4%B1l_Giri%C5%9Fimi",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Rusya",
+          "url": "https://tr.wikipedia.org/wiki/Rusya",
+          "publisher": "Wikipedia"
+        }
+      ],
+      "story": null,
+      "drive_link": null,
+      "archive_path": null,
+      "created_at": "2026-12-22T16:34:14.079414+00:00"
     }
   ]
 }

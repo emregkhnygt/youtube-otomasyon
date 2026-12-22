@@ -1,56 +1,56 @@
 {
-  "fetched_at": "2026-12-22T14:20:28Z",
+  "fetched_at": "2026-12-22T16:29:56Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "el niño",
+      "title": "beşiktaş - fenerbahçe",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "milyarder",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "xbox",
+      "title": "mehmet şimşek",
+      "source": "google_trends",
+      "meta": "5000+"
+    },
+    {
+      "title": "giresun sanayispor",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "alejandro garnacho",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "kelechi iheanacho",
+      "title": "adalet",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "merve dizdar",
+      "title": "doomsday türkçe dublaj izle",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "sri lanka vs india",
+      "title": "atv yayın akışı",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "sam altman",
+      "title": "sazlıdere köprüsü",
       "source": "google_trends",
-      "meta": "100+"
+      "meta": "500+"
     },
     {
-      "title": "halife hafter",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "bbc",
+      "title": "afyonkarahisar",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "romelu lukaku",
+      "title": "mavropanos",
       "source": "google_trends",
-      "meta": "2000+"
+      "meta": "200+"
     },
     {
       "title": "Kulis: Yeni asgari ücret için rakam verildi",
@@ -68,7 +68,12 @@
       "meta": ""
     },
     {
-      "title": "Müge Anlı'da Sevda Ayhan dosyasında itiraf geldi mi? Son gelişmeler canlı yayında aktarıldı!",
+      "title": "Kahramanmaraş okul saldırganının Discord yazışmaları ortaya çıktı: \"Her halükarda ünlü olmalıyım\"",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Eisenkot'un Trump görüşmesinde Türkiye detayı! İsrail'in planı ortaya çıktı",
       "source": "google_news",
       "meta": ""
     },
@@ -78,17 +83,7 @@
       "meta": ""
     },
     {
-      "title": "10 gün kaldı, cep telefonlarında yeni dönem başlıyor, hepsi sinyal alacak",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Erciş ve Saray fayına dikkat: Van'daki sarsıntıların ardından uzman isimden sismik boşluk uyarısı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Milyonlarca emekliyi ilgilendiren kanun teklifi Meclis'e sunuldu",
+      "title": "Kılıçdaroğlu'ndan Cumhurbaşkanı Erdoğan'a destek: \"Doğru buluyoruz\"",
       "source": "google_news",
       "meta": ""
     },
@@ -98,7 +93,17 @@
       "meta": ""
     },
     {
-      "title": "Trabzon şokta, 1500 bekleniyordu! Şehir Hastanesine alınacak işçi kontenjanı açıklandı",
+      "title": "AYM Başkanı İnce ilk mesajını verdi: \"Bireysel başvuruyu işler tutmak önceliklerimiz arasında\"",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Van'da 5.4 büyüklüğünde deprem",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Almanya başbakanından AfD'nin kapatılması girişimlerine ret",
       "source": "google_news",
       "meta": ""
     },
@@ -113,44 +118,14 @@
       "meta": ""
     },
     {
-      "title": "Eisenkot'un Trump görüşmesinde Türkiye detayı! İsrail'in planı ortaya çıktı",
+      "title": "Plan devrede, askeri üsse asker sevk edildi: ‘Cehennem’ tehdidi! ABD’nin hesabı sadece rejim değişikliği değil",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Küba diken üstünde: ABD aniden saldırır mı?",
+      "title": "Altın fiyatı petrol kıskacında",
       "source": "google_news",
       "meta": ""
-    },
-    {
-      "title": "Altında düşüş sürüyor: İşte son fiyatlar",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Ekim 2011 Van depremi",
-      "source": "wikipedia",
-      "meta": "11.247 görüntülenme"
-    },
-    {
-      "title": "M12 (İstanbul Metrosu)",
-      "source": "wikipedia",
-      "meta": "7.908 görüntülenme"
-    },
-    {
-      "title": "Nardugan",
-      "source": "wikipedia",
-      "meta": "5.155 görüntülenme"
-    },
-    {
-      "title": "2023 Kahramanmaraş depremleri",
-      "source": "wikipedia",
-      "meta": "4.339 görüntülenme"
-    },
-    {
-      "title": "Feyyaz Duman",
-      "source": "wikipedia",
-      "meta": "4.202 görüntülenme"
     }
   ]
 }
