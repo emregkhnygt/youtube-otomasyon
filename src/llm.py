@@ -16,6 +16,7 @@ import logging
 import random
 import re
 import time
+import urllib.parse
 from typing import Any
 
 import requests
@@ -811,7 +812,7 @@ def _norm_url(url: str) -> str:
     parts = cleaned.split("://", 1)
     if len(parts) == 2:
         cleaned = parts[0].lower() + "://" + parts[1]
-    return cleaned
+    return urllib.parse.unquote(cleaned)
 
 
 def _clean_hashtag(raw: Any) -> str:
@@ -965,6 +966,7 @@ def _sanitize_sources_and_evidence(
     research: list[dict[str, Any]] | None,
     cfg: dict[str, Any],
     kind: str,
+    topic: str = "",
 ) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
     """Kaynakları doğrula/tamamla ve kanıtları kaynaklarla eşleştir."""
     ccfg = cfg.get("content", {}) or {}
@@ -1005,14 +1007,14 @@ def _sanitize_sources_and_evidence(
             continue
         key = _norm_url(url)
         ref = research_by_url.get(key)
-        trusted = bool(ref) or (not verify_urls) or sources_mod.verify_url(url)
+        trusted = bool(ref) or (not verify_urls) or sources_mod.verify_url(url, topic)
         if not trusted:
             log.warning("Doğrulanamayan kaynak atıldı: %s", url[:120])
             continue
         _add(
             url,
-            str(raw.get("title") or (ref or {}).get("title") or url).strip(),
-            str(raw.get("publisher") or (ref or {}).get("publisher") or "").strip(),
+            str((ref or {}).get("title") or raw.get("title") or url).strip(),
+            str((ref or {}).get("publisher") or raw.get("publisher") or "").strip(),
             str((ref or {}).get("extract") or ""),
         )
         if len(clean) >= max_sources:
@@ -1242,7 +1244,7 @@ def _normalise_script(
     # İçerik türüne özgü alanlar
     if mode == "realistic":
         public_sources, evidence = _sanitize_sources_and_evidence(
-            script.get("sources"), script.get("evidence"), research, cfg, kind
+            script.get("sources"), script.get("evidence"), research, cfg, kind, topic=topic
         )
         script["sources"] = public_sources
         script["evidence"] = evidence
@@ -1255,7 +1257,7 @@ def _normalise_script(
             scene["source_note"] = note
             if note:
                 valid_notes += 1
-        if valid_notes == 0 and clean:
+        if valid_notes == 0 and clean and public_sources:
             clean[-1]["source_note"] = "Kanıt ve kaynakça açıklamada"
     elif mode == "story":
         script["sources"] = []
@@ -1484,6 +1486,31 @@ def generate_script(
             meta.get("episode_title"),
         )
     return script
+
+
+def suggest_source_queries(topic: str, cfg: dict[str, Any]) -> tuple[list[str], list[str]]:
+    """Konu için aranacak Wikipedia madde adları (Türkçe, İngilizce). Hata olursa boş döner."""
+    names = {"type": "array", "items": {"type": "string"}}
+    schema = {
+        "type": "object",
+        "properties": {"queries": names, "queries_en": names},
+        "required": ["queries", "queries_en"],
+    }
+    prompt = f"""
+Şu video konusunun iddialarını destekleyecek ansiklopedi maddelerini bulacağız: "{topic}"
+
+- `queries`: Türkçe Wikipedia'da bulunması muhtemel 4-6 madde adı. En özgül maddeden genele sırala.
+- `queries_en`: aynı kavramların İngilizce Wikipedia'daki 3-4 madde adı.
+- Yalnızca konunun tam merkezindeki kavram, olay, yer veya kişiler. Soru cümlesi yazma, yalın madde adı yaz.
+- Yalnızca bağlam olarak geçen ülke, dönem veya kurumları ekleme.
+Örnek: "Uzayda ses neden duyulmaz?" -> ["Ses", "Ses dalgası", "Vakum", "Uzay boşluğu"]
+"""
+    try:
+        data = _generate_json(prompt, cfg, schema)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("Kaynak aramaları üretilemedi, konu cümlesinden türetilecek: %s", exc)
+        return [], []
+    return _clean_str_list(data.get("queries"), 6, 80), _clean_str_list(data.get("queries_en"), 4, 80)
 
 
 def generate_topic(cfg: dict[str, Any], avoid: list[str] | None = None, mode: str = "realistic") -> str:

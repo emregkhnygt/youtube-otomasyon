@@ -2,8 +2,10 @@
 
 Gerçekçi modda video mutlaka kanıt ve kaynakça ile gelmelidir. LLM'in
 uydurma bağlantı üretmesini engellemek için:
-  * Türkçe Wikipedia'dan konuyla ilgili gerçek maddeler çekilir (özet + URL)
-  * LLM'in önerdiği ek adresler HTTP ile doğrulanır; açılmayanlar atılır
+  * Konu, madde adı gibi kısa aramalara bölünür; Wikipedia'dan gerçek maddeler çekilir
+  * Başlığı aramayla örtüşmeyen maddeler atılır (Wikipedia araması konuyla ilgisiz
+    maddeleri de döndürür: "El Nino ..." sorusu "Gürcüler" maddesini getirebiliyordu)
+  * LLM'in önerdiği ek adresler açılıp okunur; açılmayan veya konudan söz etmeyenler atılır
   * Kaynakça en az `content.min_sources` doğrulanmış kaynakla tamamlanır
 
 Hiçbiri ücretli değil, API anahtarı gerektirmez.
@@ -11,10 +13,12 @@ Hiçbiri ücretli değil, API anahtarı gerektirmez.
 
 from __future__ import annotations
 
+import html
 import logging
 import re
+import time
+import unicodedata
 import urllib.parse
-from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 import requests
@@ -25,6 +29,18 @@ UA = "youtube-otomasyon/1.0 (egitim ve arastirma amacli; https://github.com)"
 WIKI_API = "https://{lang}.wikipedia.org/w/api.php"
 WIKI_SUMMARY = "https://{lang}.wikipedia.org/api/rest_v1/page/summary/{title}"
 WIKI_SKIP_PREFIXES = ("vikipedi:", "wikipedia:", "dosya:", "file:", "özel:", "special:", "tartışma:", "kategori:")
+
+
+def _get(url: str, *, params: dict[str, Any] | None = None, timeout: float = 10.0, tries: int = 3) -> requests.Response:
+    """Wikipedia isteği; 429/5xx yanıtında kısa bekleyip yeniden dener."""
+    for attempt in range(tries):
+        resp = requests.get(url, params=params, headers={"User-Agent": UA}, timeout=timeout)
+        if resp.status_code != 429 and resp.status_code < 500:
+            return resp
+        if attempt < tries - 1:
+            retry_after = str(resp.headers.get("Retry-After") or "")
+            time.sleep(min(20, int(retry_after)) if retry_after.isdigit() else 2 * (attempt + 1))
+    return resp
 
 
 def _clean(text: str) -> str:
@@ -43,7 +59,7 @@ def _wiki_language(cfg: dict[str, Any] | None) -> str:
 
 def _search_wikipedia(topic: str, lang: str, limit: int, timeout: float = 10.0) -> list[str]:
     try:
-        resp = requests.get(
+        resp = _get(
             WIKI_API.format(lang=lang),
             params={
                 "action": "query",
@@ -53,7 +69,6 @@ def _search_wikipedia(topic: str, lang: str, limit: int, timeout: float = 10.0) 
                 "srnamespace": 0,
                 "format": "json",
             },
-            headers={"User-Agent": UA},
             timeout=timeout,
         )
         resp.raise_for_status()
@@ -73,9 +88,8 @@ def _search_wikipedia(topic: str, lang: str, limit: int, timeout: float = 10.0) 
 
 def _wiki_summary(title: str, lang: str, timeout: float = 10.0) -> dict[str, str] | None:
     try:
-        resp = requests.get(
+        resp = _get(
             WIKI_SUMMARY.format(lang=lang, title=urllib.parse.quote(title.replace(" ", "_"), safe="")),
-            headers={"User-Agent": UA},
             timeout=timeout,
         )
         if resp.status_code != 200:
@@ -112,32 +126,92 @@ _QUERY_STOPWORDS = {
 }
 
 
-def _simplify_query(topic: str, max_words: int = 4) -> str:
-    """Soru cümlesini Wikipedia araması için kısa anahtar kelimelere indir."""
-    words = re.findall(r"[\wçğıöşüÇĞİÖŞÜ]+", (topic or "").lower())
-    keep = [w for w in words if len(w) >= 3 and w not in _QUERY_STOPWORDS]
-    if not keep:
-        keep = [w for w in words if len(w) >= 3]
-    return " ".join(keep[:max_words])
+_QUERY_STOPWORDS |= {
+    "hep", "sık", "sik", "her", "hangi", "niçin", "nicin", "olan", "oluyor", "olmak", "oluşur",
+    "etki", "etkiler", "etkiliyor", "eder", "ediyor", "yapar", "değiştiriyor", "hızlı", "hizli",
+    "böyle", "boyle", "herkes", "bütün", "tüm", "sadece", "bile", "mıydı", "miydi", "the", "and", "why", "how",
+}
+
+# Sık görülen Türkçe ad çekim ekleri (sadeleştirilmiş harflerle), uzundan kısaya.
+_SUFFIXES = sorted(
+    {
+        "larinin", "lerinin", "larinda", "lerinde", "larindan", "lerinden", "larini", "lerini",
+        "larina", "lerine", "lari", "leri", "larin", "lerin", "larda", "lerde", "lardan", "lerden",
+        "lara", "lere", "lar", "ler", "sinin", "sunun", "sinda", "sinde", "sindan", "sinden",
+        "nin", "nun", "dan", "den", "tan", "ten", "da", "de", "ta", "te", "si", "su", "yi", "yu",
+        "ya", "ye", "in", "un", "i", "u", "a", "e",
+    },
+    key=len,
+    reverse=True,
+)
 
 
-def _collect(titles: list[str], lang: str, limit: int, timeout: float) -> list[dict[str, str]]:
-    results: list[dict[str, str]] = []
-    seen: set[str] = set()
-    if not titles:
-        return results
-    with ThreadPoolExecutor(max_workers=min(5, len(titles))) as pool:
-        for item in pool.map(lambda t: _wiki_summary(t, lang, timeout=timeout), titles):
-            if not item:
-                continue
-            key = item["url"].rstrip("/").lower()
-            if key in seen:
-                continue
-            seen.add(key)
-            results.append(item)
-            if len(results) >= limit:
-                break
-    return results
+def _fold(text: str) -> str:
+    """Büyük/küçük harf ve aksan farkını kaldır (İ/I/ı -> i, ñ -> n, ş -> s)."""
+    text = str(text or "").replace("İ", "i").replace("I", "i").replace("ı", "i").lower()
+    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
+
+
+def _stem(word: str) -> str:
+    """Kaba kök: en az 3 harf kalacak şekilde tek bir çekim eki at."""
+    for suffix in _SUFFIXES:
+        if word.endswith(suffix) and len(word) - len(suffix) >= 3:
+            return word[: -len(suffix)]
+    return word
+
+
+def _stems(text: str) -> list[str]:
+    stop = {_fold(w) for w in _QUERY_STOPWORDS}
+    out: list[str] = []
+    for word in re.findall(r"[^\W_]+", _fold(text)):
+        if word in stop:
+            continue
+        stem = _stem(word)
+        if stem not in out:
+            out.append(stem)
+    return out
+
+
+def _same(a: str, b: str) -> bool:
+    """İki kök aynı sözcük mü? Ünsüz yumuşaması ve kalan tek harflik ek farkına izin ver."""
+    if a == b:
+        return True
+    short, long_ = sorted((a, b), key=len)
+    return len(short) >= 4 and len(long_) - len(short) <= 1 and long_.startswith(short)
+
+
+def _contains(haystack: list[str], needles: list[str]) -> bool:
+    return bool(needles) and all(any(_same(n, h) for h in haystack) for n in needles)
+
+
+def title_matches(title: str, query: str) -> bool:
+    """Madde başlığı aramanın kendisi mi?
+
+    Başlık ve arama aynı sözcüklerden oluşmalı; arama iki ve daha çok sözcükse
+    daha uzun bir başlık da kabul edilir ("Van depremi" -> "2011 Van depremi").
+    """
+    title_stems = _stems(re.sub(r"\([^)]*\)", " ", title))
+    query_stems = _stems(query)
+    if not _contains(title_stems, query_stems):
+        return False
+    return len(query_stems) >= 2 or len(title_stems) == len(query_stems)
+
+
+def mentions_topic(text: str, topic: str) -> bool:
+    """Metin konunun en az iki anahtar sözcüğünü (tek sözcükse onu) anıyor mu?"""
+    keys = _stems(topic)
+    body = set(_stems(text))
+    hits = sum(1 for key in keys if any(_same(key, word) for word in body))
+    return bool(keys) and hits >= min(2, len(keys))
+
+
+def _fallback_queries(topic: str) -> list[str]:
+    """LLM araması yoksa: konudaki yan yana anahtar sözcük ikilileri, sonra tek sözcükler."""
+    stop = {_fold(w) for w in _QUERY_STOPWORDS}
+    words = [w for w in re.findall(r"[^\W_]+", topic or "") if len(w) >= 2]
+    keep = [(i, w) for i, w in enumerate(words) if _fold(w) not in stop]
+    pairs = [f"{a} {b}" for (i, a), (j, b) in zip(keep, keep[1:]) if j == i + 1]
+    return pairs + [w for _, w in keep if len(w) >= 3]
 
 
 def fetch_wikipedia_sources(
@@ -145,57 +219,94 @@ def fetch_wikipedia_sources(
     language: str = "tr-TR",
     limit: int = 4,
     timeout: float = 10.0,
+    queries: list[str] | None = None,
+    queries_en: list[str] | None = None,
 ) -> list[dict[str, str]]:
-    """Konuyla ilgili Wikipedia maddelerini (başlık, URL, özet) getir.
+    """Konuyla gerçekten ilgili Wikipedia maddelerini (başlık, URL, özet) getir.
 
-    Önce tam konuyla arar; sonuç yoksa soru eklerini atıp kısaltılmış sorguyla,
-    o da boşsa İngilizce Wikipedia ile dener. Böylece gerçekçi modda
-    kaynak bulma şansı yükselir.
+    `queries`: LLM'in önerdiği madde adları. Verilmezse konu cümlesinden türetilir;
+    o durumda tek sözcüklük bir maddenin özeti konudan da söz etmelidir
+    ("güvenli liman" sorusuna gemi limanı maddesi girmesin).
     """
     lang = (language or "tr").split("-")[0] or "tr"
-    queries: list[tuple[str, str]] = [(topic, lang)]
-    simplified = _simplify_query(topic)
-    if simplified and simplified.lower() != (topic or "").strip().lower():
-        queries.append((simplified, lang))
+    guided = [q for q in (_clean(q) for q in queries or []) if q]
+    plan = [(q, lang, bool(guided)) for q in (guided or _fallback_queries(topic))]
     if lang != "en":
-        queries.append((simplified or topic, "en"))
+        plan += [(q, "en", True) for q in (_clean(q) for q in queries_en or []) if q]
 
-    for query, query_lang in queries:
-        titles = _search_wikipedia(query, query_lang, limit, timeout=timeout)
-        results = _collect(titles, query_lang, limit, timeout)
-        if results:
-            log.info("Wikipedia kaynağı: '%s' (%s) -> %d madde", query, query_lang, len(results))
-            return results
-    return []
+    results: list[dict[str, str]] = []
+    seen: set[str] = set()
 
-
-def verify_url(url: str, timeout: float = 8.0) -> bool:
-    """Adresin gerçekten açıldığını doğrula (2xx/3xx). Wikipedia bağlantıları güvenilir sayılır."""
-    url = str(url or "").strip()
-    if not re.match(r"^https?://[^\s]+$", url, re.I):
-        return False
-    if "wikipedia.org/" in url.lower():
+    def _add(item: dict[str, str] | None, query: str, trusted: bool) -> bool:
+        if not item:
+            return False
+        if not trusted and len(_stems(query)) < 2 and not mentions_topic(f"{item['title']} {item['extract']}", topic):
+            log.info("İlgisiz madde atlandı: '%s' (arama: '%s')", item["title"], query)
+            return False
+        key = urllib.parse.unquote(item["url"]).rstrip("/").lower()
+        if key not in seen:
+            seen.add(key)
+            results.append(item)
         return True
+
+    for query, query_lang, trusted in plan[:12]:
+        if len(results) >= limit:
+            break
+        # Önce tam madde adı: Wikipedia yönlendirmeleri de doğru maddeye götürür.
+        if _add(_wiki_summary(query, query_lang, timeout=timeout), query, trusted):
+            continue
+        for title in _search_wikipedia(query, query_lang, 4, timeout=timeout):
+            if title_matches(title, query) and _add(
+                _wiki_summary(title, query_lang, timeout=timeout), query, trusted
+            ):
+                break
+    log.info("Wikipedia: %d arama -> %d ilgili madde", len(plan), len(results))
+    return results[:limit]
+
+
+def verify_url(url: str, topic: str = "", timeout: float = 8.0) -> bool:
+    """Adres gerçekten açılıyor ve (konu verildiyse) sayfa konudan söz ediyor mu?
+
+    Wikipedia adresleri burada kabul edilmez: güvenilir maddeler araştırma adımında
+    zaten toplanır, bunun dışındakiler LLM tahminidir.
+    """
+    url = str(url or "").strip()
+    if not re.match(r"^https?://[^\s]+$", url, re.I) or "wikipedia.org/" in url.lower():
+        return False
     try:
-        resp = requests.get(
+        with requests.get(
             url,
-            headers={
-                "User-Agent": UA,
-                "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
-            },
+            headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5"},
             timeout=timeout,
             stream=True,
             allow_redirects=True,
-        )
-        ok = 200 <= resp.status_code < 400
-        resp.close()
-        return ok
+        ) as resp:
+            if not 200 <= resp.status_code < 300:
+                return False
+            if not topic:
+                return True
+            if "html" not in str(resp.headers.get("Content-Type") or "").lower():
+                return False
+            raw = b""
+            for chunk in resp.iter_content(32_768):
+                raw += chunk
+                if len(raw) >= 600_000:
+                    break
+        page = raw.decode("utf-8", errors="ignore")
+        page = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", page)
+        return mentions_topic(html.unescape(re.sub(r"<[^>]+>", " ", page)), topic)
     except Exception as exc:  # noqa: BLE001
         log.debug("Kaynak adresi doğrulanamadı (%s): %s", url[:80], exc)
         return False
 
 
-def fetch_research(topic: str, cfg: dict[str, Any] | None = None, limit: int | None = None) -> list[dict[str, str]]:
+def fetch_research(
+    topic: str,
+    cfg: dict[str, Any] | None = None,
+    limit: int | None = None,
+    queries: list[str] | None = None,
+    queries_en: list[str] | None = None,
+) -> list[dict[str, str]]:
     """Gerçekçi modda senaryodan önce toplanan doğrulanmış kaynaklar."""
     cfg = cfg or {}
     ccfg = cfg.get("content", {}) or {}
@@ -204,6 +315,8 @@ def fetch_research(topic: str, cfg: dict[str, Any] | None = None, limit: int | N
     except (TypeError, ValueError):
         max_sources = 5
     count = max(1, limit or max_sources)
-    results = fetch_wikipedia_sources(topic, language=_wiki_language(cfg), limit=count)
+    results = fetch_wikipedia_sources(
+        topic, language=_wiki_language(cfg), limit=count, queries=queries, queries_en=queries_en
+    )
     log.info("Araştırma: %d doğrulanmış Wikipedia kaynağı bulundu", len(results))
     return results

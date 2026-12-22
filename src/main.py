@@ -44,6 +44,7 @@ log = logging.getLogger("main")
 TAIL_SHORT = 0.22
 TAIL_LONG = 0.45
 ARCHIVE_KEEP = 200
+TOPIC_TRIES = 3
 
 
 def _fmt_ts(seconds: float) -> str:
@@ -162,6 +163,45 @@ def _pick_topic(
 
     log.info("Yeni konu üretiliyor (mod: %s)", mode)
     return llm.generate_topic(cfg, avoid=avoid, mode=mode), "generated", {}
+
+
+class YetersizKaynak(RuntimeError):
+    """Gerçekçi video için yeterli doğrulanmış kaynak yok."""
+
+
+def _min_sources(cfg: dict[str, Any]) -> int:
+    try:
+        return max(1, int((cfg.get("content") or {}).get("min_sources", 2) or 2))
+    except (TypeError, ValueError):
+        return 2
+
+
+def _research(topic: str, cfg: dict[str, Any]) -> list[dict[str, Any]]:
+    queries, queries_en = llm.suggest_source_queries(topic, cfg)
+    return sources_mod.fetch_research(topic, cfg, queries=queries, queries_en=queries_en)
+
+
+def _pick_sourced_topic(
+    args: argparse.Namespace,
+    st: dict[str, Any],
+    cfg: dict[str, Any],
+    kind: str,
+) -> tuple[str, str, dict[str, Any], list[dict[str, Any]]]:
+    """Gerçekçi mod: kaynağı bulunan bir konu seç. Elle verilen konu değiştirilmez."""
+    needed = _min_sources(cfg)
+    trial = dict(st, used_topics=list(st.get("used_topics") or []))
+    best: tuple[str, str, dict[str, Any], list[dict[str, Any]]] | None = None
+    for attempt in range(1, TOPIC_TRIES + 1):
+        topic, source, meta = _pick_topic(args, trial, cfg, kind, "realistic")
+        research = _research(topic, cfg)
+        log.info("Konu denemesi %d: '%s' -> %d ilgili kaynak", attempt, topic, len(research))
+        if best is None or len(research) > len(best[3]):
+            best = (topic, source, meta, research)
+        if len(research) >= needed or source == "manual":
+            break
+        trial["used_topics"].append(topic)
+    assert best is not None
+    return best
 
 
 def _prepare_story(
@@ -316,6 +356,11 @@ def run(args: argparse.Namespace) -> int:
         log.info("Bugün (%s) '%s' için yayın günü değil — atlanıyor.", now.strftime("%A"), kind)
         return 0
 
+    if not args.dry_run:
+        # Eksik anahtarı 20-30 dakikalık üretimden sonra değil, baştan söyle.
+        for name in ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN"):
+            env(name, required=True)
+
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     workdir = OUTPUT_DIR / f"{kind}-{stamp}"
     scenes_dir = workdir / "scenes"
@@ -334,6 +379,7 @@ def run(args: argparse.Namespace) -> int:
     directive = ""
     trend_ref = ""
     topic_meta: dict[str, Any] = {}
+    research: list[dict[str, Any]] = []
 
     if mode == "story":
         (
@@ -364,15 +410,12 @@ def run(args: argparse.Namespace) -> int:
         if directive:
             log.info("Hikâye yönlendirmesi: %s", directive)
     else:
-        topic, topic_source, topic_meta = _pick_topic(args, st, cfg, kind, mode)
+        if mode == "realistic":
+            topic, topic_source, topic_meta, research = _pick_sourced_topic(args, st, cfg, kind)
+        else:
+            topic, topic_source, topic_meta = _pick_topic(args, st, cfg, kind, mode)
         trend_ref = str(topic_meta.get("trend_ref") or "")
         log.info("Konu (%s): %s", topic_source, topic)
-
-    # ---------------------------------------------------------------- araştırma
-    research: list[dict[str, Any]] = []
-    if mode == "realistic":
-        research = sources_mod.fetch_research(topic, cfg)
-        log.info("Gerçekçi mod: %d doğrulanmış ön kaynak bulundu", len(research))
 
     # ---------------------------------------------------------------- senaryo
     script = llm.generate_script(
@@ -385,6 +428,14 @@ def run(args: argparse.Namespace) -> int:
         directive=directive,
         research=research,
     )
+    if mode == "realistic" and len(script.get("sources") or []) < _min_sources(cfg):
+        message = (
+            f"'{topic}' için {len(script.get('sources') or [])} ilgili kaynak bulundu, en az "
+            f"{_min_sources(cfg)} gerekiyor (config.yaml > content.min_sources)."
+        )
+        if bool((cfg.get("content") or {}).get("require_min_sources", False)) and not args.dry_run:
+            raise YetersizKaynak(message + " content.require_min_sources açık: video yayına gönderilmedi.")
+        log.warning("%s Kaynak durumu açıklamada belirtilecek.", message)
     (workdir / "script.json").write_text(
         json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8"
     )
