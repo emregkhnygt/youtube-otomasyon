@@ -1,7 +1,17 @@
 {
-  "fetched_at": "2026-12-22T16:29:56Z",
+  "fetched_at": "2026-12-22T16:36:44Z",
   "geo": "TR",
   "signals": [
+    {
+      "title": "astor",
+      "source": "google_trends",
+      "meta": "2000+"
+    },
+    {
+      "title": "survivor türkiye",
+      "source": "google_trends",
+      "meta": "500+"
+    },
     {
       "title": "beşiktaş - fenerbahçe",
       "source": "google_trends",
@@ -35,7 +45,7 @@
     {
       "title": "atv yayın akışı",
       "source": "google_trends",
-      "meta": "200+"
+      "meta": "500+"
     },
     {
       "title": "sazlıdere köprüsü",
@@ -43,17 +53,7 @@
       "meta": "500+"
     },
     {
-      "title": "afyonkarahisar",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "mavropanos",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "Kulis: Yeni asgari ücret için rakam verildi",
+      "title": "Asgari ücret görüşmelerinde üçüncü toplantı bugün: Saat açıklandı",
       "source": "google_news",
       "meta": ""
     },
@@ -63,12 +63,12 @@
       "meta": ""
     },
     {
-      "title": "İmamoğlu Çıkar Amaçlı Suç Örgütü davasında 1234 sayfalık mütalaa",
+      "title": "Kahramanmaraş okul saldırganının Discord yazışmaları ortaya çıktı: \"Her halükarda ünlü olmalıyım\"",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Kahramanmaraş okul saldırganının Discord yazışmaları ortaya çıktı: \"Her halükarda ünlü olmalıyım\"",
+      "title": "İmamoğlu Çıkar Amaçlı Suç Örgütü davasında 1234 sayfalık mütalaa",
       "source": "google_news",
       "meta": ""
     },
@@ -78,27 +78,27 @@
       "meta": ""
     },
     {
+      "title": "Müge Anlı'da Sevda Ayhan dosyasında itiraf geldi mi? Son gelişmeler canlı yayında aktarıldı!",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Mehmet Şimşek’ten emekli aylığı açıklaması",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
       "title": "SON DAKİKA... AB ülkeleri 'Made in EU'da anlaşamadı - Son Dakika Ekonomi Haberleri",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Kılıçdaroğlu'ndan Cumhurbaşkanı Erdoğan'a destek: \"Doğru buluyoruz\"",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Bakan Şimşek'ten yaş ve prim gün sayısı detayı: Emeklileri ilgilendiren haber",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "AYM Başkanı İnce ilk mesajını verdi: \"Bireysel başvuruyu işler tutmak önceliklerimiz arasında\"",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
       "title": "Van'da 5.4 büyüklüğünde deprem",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Milyonlarca emekliyi ilgilendiren kanun teklifi Meclis'e sunuldu",
       "source": "google_news",
       "meta": ""
     },
@@ -118,7 +118,7 @@
       "meta": ""
     },
     {
-      "title": "Plan devrede, askeri üsse asker sevk edildi: ‘Cehennem’ tehdidi! ABD’nin hesabı sadece rejim değişikliği değil",
+      "title": "Belgrad Belediye Başkanı Sapic mal varlığını gizlediği şüphesiyle gözaltına alındı",
       "source": "google_news",
       "meta": ""
     },
@@ -126,6 +126,31 @@
       "title": "Altın fiyatı petrol kıskacında",
       "source": "google_news",
       "meta": ""
+    },
+    {
+      "title": "Ekim 2011 Van depremi",
+      "source": "wikipedia",
+      "meta": "11.247 görüntülenme"
+    },
+    {
+      "title": "M12 (İstanbul Metrosu)",
+      "source": "wikipedia",
+      "meta": "7.908 görüntülenme"
+    },
+    {
+      "title": "Nardugan",
+      "source": "wikipedia",
+      "meta": "5.155 görüntülenme"
+    },
+    {
+      "title": "2023 Kahramanmaraş depremleri",
+      "source": "wikipedia",
+      "meta": "4.339 görüntülenme"
+    },
+    {
+      "title": "Feyyaz Duman",
+      "source": "wikipedia",
+      "meta": "4.202 görüntülenme"
     }
   ]
 }

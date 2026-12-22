@@ -2,7 +2,8 @@
   "used_topics": [
     "Van depremleri neden sık oluyor ve sismik boşluk nedir?",
     "El Nino dünyadaki hava durumunu nasıl bu kadar hızlı değiştiriyor?",
-    "Altın fiyatları neden küresel krizlerde hep en güvenli liman oluyor?"
+    "Altın fiyatları neden küresel krizlerde hep en güvenli liman oluyor?",
+    "Enflasyon ve maaş artışları insan psikolojisini nasıl etkiler?"
   ],
   "videos": [
     {
@@ -108,6 +109,54 @@
       "drive_link": null,
       "archive_path": null,
       "created_at": "2026-12-22T16:34:14.079414+00:00"
+    },
+    {
+      "type": "short",
+      "mode": "realistic",
+      "topic": "Enflasyon ve maaş artışları insan psikolojisini nasıl etkiler?",
+      "topic_source": "trend",
+      "topic_angle": "trend",
+      "trend_ref": "Mehmet Şimşek’ten emekli aylığı açıklaması",
+      "title": "Maaş Artışı Psikolojimizi Nasıl Etkiler?",
+      "video_id": null,
+      "url": null,
+      "publish_at_utc": "2026-12-23T18:30:00.000Z",
+      "duration_seconds": 51.2,
+      "scenes": 6,
+      "dry_run": true,
+      "sources_count": 5,
+      "evidence_count": 2,
+      "sources": [
+        {
+          "title": "Celâlî isyanları",
+          "url": "https://tr.wikipedia.org/wiki/Cel%C3%A2l%C3%AE_isyanlar%C4%B1",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Kemer sıkma politikası",
+          "url": "https://tr.wikipedia.org/wiki/Kemer_s%C4%B1kma_politikas%C4%B1",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Rusya Federasyonu'nun ekonomik tarihi",
+          "url": "https://tr.wikipedia.org/wiki/Rusya_Federasyonu'nun_ekonomik_tarihi",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Rusya ekonomisi",
+          "url": "https://tr.wikipedia.org/wiki/Rusya_ekonomisi",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "İsveç ekonomisi",
+          "url": "https://tr.wikipedia.org/wiki/%C4%B0sve%C3%A7_ekonomisi",
+          "publisher": "Wikipedia"
+        }
+      ],
+      "story": null,
+      "drive_link": null,
+      "archive_path": null,
+      "created_at": "2026-12-22T16:42:33.732424+00:00"
     }
   ]
 }
