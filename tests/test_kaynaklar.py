@@ -106,6 +106,31 @@ def test_llm_yokken_konudan_uretilen_arama(monkeypatch):
     assert [f["title"] for f in found] == ["Altın"]
 
 
+def test_llm_onerisi_de_konuyla_ilgili_olmali(monkeypatch):
+    fake_wikipedia(
+        monkeypatch,
+        {"Rusya": ("Rusya", "Doğu Avrupa ve Kuzey Asya'da bir ülkedir."), "Fay": ("Fay", "Deprem üreten kırıktır.")},
+        [],
+    )
+    found = sources.fetch_wikipedia_sources("Van depremleri neden sık oluyor?", queries=["Rusya", "Fay"])
+    assert [f["title"] for f in found] == ["Fay"]
+
+
+def test_ingilizce_kanal_ingilizce_aramalari_kullanir(monkeypatch):
+    fake_wikipedia(monkeypatch, {"Gold": ("Gold", "A metal and safe haven asset."), "Altın": ("Altın", "Metal.")}, [])
+    found = sources.fetch_wikipedia_sources(
+        "Why is gold a safe haven?", language="en", queries=["Altın"], queries_en=["Gold", "Safe haven"]
+    )
+    assert [f["title"] for f in found] == ["Gold"]
+
+
+def test_yetersiz_kaynak_aciklamada_yazar():
+    script = {"mode": "realistic", "title": "T", "description": "Metin.", "hashtags": ["#a"]}
+    cfg = main.load_config()
+    assert "Kaynak notu" not in main.upload.build_description(script, "short", cfg)
+    assert "Kaynak notu" in main.upload.build_description({**script, "sources_insufficient": True}, "short", cfg)
+
+
 def test_yogunlukta_yeniden_dener(monkeypatch):
     replies = [FakeResponse(429), FakeResponse(200, data={})]
     monkeypatch.setattr(sources.requests, "get", lambda *a, **k: replies.pop(0))

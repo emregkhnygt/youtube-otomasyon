@@ -436,6 +436,7 @@ def run(args: argparse.Namespace) -> int:
         if bool((cfg.get("content") or {}).get("require_min_sources", False)) and not args.dry_run:
             raise YetersizKaynak(message + " content.require_min_sources açık: video yayına gönderilmedi.")
         log.warning("%s Kaynak durumu açıklamada belirtilecek.", message)
+        script["sources_insufficient"] = True
     (workdir / "script.json").write_text(
         json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8"
     )

@@ -197,12 +197,12 @@ def title_matches(title: str, query: str) -> bool:
     return len(query_stems) >= 2 or len(title_stems) == len(query_stems)
 
 
-def mentions_topic(text: str, topic: str) -> bool:
-    """Metin konunun en az iki anahtar sözcüğünü (tek sözcükse onu) anıyor mu?"""
+def mentions_topic(text: str, topic: str, needed: int = 2) -> bool:
+    """Metin konunun en az `needed` anahtar sözcüğünü (o kadar yoksa hepsini) anıyor mu?"""
     keys = _stems(topic)
     body = set(_stems(text))
     hits = sum(1 for key in keys if any(_same(key, word) for word in body))
-    return bool(keys) and hits >= min(2, len(keys))
+    return bool(keys) and hits >= min(needed, len(keys))
 
 
 def _fallback_queries(topic: str) -> list[str]:
@@ -229,18 +229,30 @@ def fetch_wikipedia_sources(
     ("güvenli liman" sorusuna gemi limanı maddesi girmesin).
     """
     lang = (language or "tr").split("-")[0] or "tr"
-    guided = [q for q in (_clean(q) for q in queries or []) if q]
+    english = [q for q in (_clean(q) for q in queries_en or []) if q]
+    # Kanal İngilizceyse ana aramalar da İngilizce madde adlarıdır.
+    guided = english if lang == "en" and english else [q for q in (_clean(q) for q in queries or []) if q]
     plan = [(q, lang, bool(guided)) for q in (guided or _fallback_queries(topic))]
     if lang != "en":
-        plan += [(q, "en", True) for q in (_clean(q) for q in queries_en or []) if q]
+        plan += [(q, "en", True) for q in english]
 
     results: list[dict[str, str]] = []
     seen: set[str] = set()
 
-    def _add(item: dict[str, str] | None, query: str, trusted: bool) -> bool:
+    def _relevant(item: dict[str, str], query: str, query_lang: str, trusted: bool) -> bool:
+        text = f"{item['title']} {item['extract']}"
+        if not trusted:
+            return len(_stems(query)) >= 2 or mentions_topic(text, topic)
+        # LLM önerisi de yanılabilir: madde konudan, İngilizce maddede öteki aramalardan söz etmeli.
+        if query_lang != "en":
+            return mentions_topic(text, topic, needed=1)
+        others = " ".join([topic, *(q for q in english if q != query)])
+        return len(english) < 2 or mentions_topic(text, others, needed=1)
+
+    def _add(item: dict[str, str] | None, query: str, query_lang: str, trusted: bool) -> bool:
         if not item:
             return False
-        if not trusted and len(_stems(query)) < 2 and not mentions_topic(f"{item['title']} {item['extract']}", topic):
+        if not _relevant(item, query, query_lang, trusted):
             log.info("İlgisiz madde atlandı: '%s' (arama: '%s')", item["title"], query)
             return False
         key = urllib.parse.unquote(item["url"]).rstrip("/").lower()
@@ -253,11 +265,11 @@ def fetch_wikipedia_sources(
         if len(results) >= limit:
             break
         # Önce tam madde adı: Wikipedia yönlendirmeleri de doğru maddeye götürür.
-        if _add(_wiki_summary(query, query_lang, timeout=timeout), query, trusted):
+        if _add(_wiki_summary(query, query_lang, timeout=timeout), query, query_lang, trusted):
             continue
         for title in _search_wikipedia(query, query_lang, 4, timeout=timeout):
             if title_matches(title, query) and _add(
-                _wiki_summary(title, query_lang, timeout=timeout), query, trusted
+                _wiki_summary(title, query_lang, timeout=timeout), query, query_lang, trusted
             ):
                 break
     log.info("Wikipedia: %d arama -> %d ilgili madde", len(plan), len(results))
