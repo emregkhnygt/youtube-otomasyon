@@ -1,59 +1,59 @@
 {
-  "fetched_at": "2026-12-22T16:36:44Z",
+  "fetched_at": "2026-12-22T20:08:06Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "astor",
-      "source": "google_trends",
-      "meta": "2000+"
-    },
-    {
-      "title": "survivor türkiye",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "beşiktaş - fenerbahçe",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "milyarder",
+      "title": "الإنتر ضد لاتسيو",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "mehmet şimşek",
+      "title": "hisse geri alımı",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "porto b",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "sultanlar ligi",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "ibrahim çelikkol",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "erzurumspor fk",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "ardahan",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "kürdistan demokrat partisi",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "inter - lazio",
       "source": "google_trends",
       "meta": "5000+"
     },
     {
-      "title": "giresun sanayispor",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "adalet",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "doomsday türkçe dublaj izle",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "atv yayın akışı",
+      "title": "yenibelde neresi",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "sazlıdere köprüsü",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "Asgari ücret görüşmelerinde üçüncü toplantı bugün: Saat açıklandı",
+      "title": "Yeni asgari ücret belli oldu",
       "source": "google_news",
       "meta": ""
     },
@@ -63,22 +63,7 @@
       "meta": ""
     },
     {
-      "title": "Kahramanmaraş okul saldırganının Discord yazışmaları ortaya çıktı: \"Her halükarda ünlü olmalıyım\"",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "İmamoğlu Çıkar Amaçlı Suç Örgütü davasında 1234 sayfalık mütalaa",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Eisenkot'un Trump görüşmesinde Türkiye detayı! İsrail'in planı ortaya çıktı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Müge Anlı'da Sevda Ayhan dosyasında itiraf geldi mi? Son gelişmeler canlı yayında aktarıldı!",
+      "title": "Cumhurbaşkanı Erdoğan'dan önemli açıklamalar",
       "source": "google_news",
       "meta": ""
     },
@@ -88,22 +73,32 @@
       "meta": ""
     },
     {
-      "title": "SON DAKİKA... AB ülkeleri 'Made in EU'da anlaşamadı - Son Dakika Ekonomi Haberleri",
+      "title": "Kahramanmaraş okul saldırganının Discord yazışmaları ortaya çıktı: \"Her halükarda ünlü olmalıyım\"",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Van'da 5.4 büyüklüğünde deprem",
+      "title": "Son dakika... İmamoğlu'ndan İBB davası mütalaasına ilk tepki: 'Hem ihbar ediyorum, hem de ifşa ediyorum!'",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Milyonlarca emekliyi ilgilendiren kanun teklifi Meclis'e sunuldu",
+      "title": "Van'a acil yardım ödeneği",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Almanya başbakanından AfD'nin kapatılması girişimlerine ret",
+      "title": "TİM Başkanı Gültepe'den Made in EU çıkışı: Adil rekabet istiyoruz",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Asgari ücrette 3. toplantı bugün yapılacak",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Özgür Özel, iktidarın asgari ücret planını açıkladı: Rakam paylaştı",
       "source": "google_news",
       "meta": ""
     },
@@ -113,17 +108,22 @@
       "meta": ""
     },
     {
+      "title": "Trump, yeni İsrail Başbakanı Eisenkot ile ilk kez görüşecek",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
       "title": "İsrail Başbakanı Eisenkot'tan Netanyahu itirafı! 'Beni bilgilendirmedi'",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Belgrad Belediye Başkanı Sapic mal varlığını gizlediği şüphesiyle gözaltına alındı",
+      "title": "Eski Sırbistan Başbakanı Vucevic gözaltına alındı | Dış Haberler",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Altın fiyatı petrol kıskacında",
+      "title": "Altında düşüş sürüyor: İşte son fiyatlar",
       "source": "google_news",
       "meta": ""
     },
