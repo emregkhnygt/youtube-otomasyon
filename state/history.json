@@ -1,4 +1,35 @@
 {
-  "used_topics": [],
-  "videos": []
+  "used_topics": [
+    "Van depremleri neden sık oluyor ve sismik boşluk nedir?"
+  ],
+  "videos": [
+    {
+      "type": "short",
+      "mode": "realistic",
+      "topic": "Van depremleri neden sık oluyor ve sismik boşluk nedir?",
+      "topic_source": "trend",
+      "topic_angle": "trend",
+      "trend_ref": "Erciş ve Saray fayına dikkat: Van'daki sarsıntıların ardından uzman isimden sismik boşluk uyarısı",
+      "title": "Van Depremleri Neden Sık Oluyor? Sismik Boşluk Nedir?",
+      "video_id": null,
+      "url": null,
+      "publish_at_utc": "2026-12-22T18:30:00.000Z",
+      "duration_seconds": 47.7,
+      "scenes": 5,
+      "dry_run": true,
+      "sources_count": 1,
+      "evidence_count": 2,
+      "sources": [
+        {
+          "title": "Huaynaputina",
+          "url": "https://tr.wikipedia.org/wiki/Huaynaputina",
+          "publisher": "Wikipedia"
+        }
+      ],
+      "story": null,
+      "drive_link": null,
+      "archive_path": null,
+      "created_at": "2026-12-22T14:01:22.521693+00:00"
+    }
+  ]
 }

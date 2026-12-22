@@ -1,104 +1,104 @@
 {
-  "fetched_at": "2026-12-22T11:20:38Z",
+  "fetched_at": "2026-12-22T13:55:37Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "seminer",
+      "title": "sam altman",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "halife hafter",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "bbc",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "bloomberg ht",
+      "title": "romelu lukaku",
       "source": "google_trends",
-      "meta": "500+"
+      "meta": "2000+"
     },
     {
-      "title": "enis arıkan",
+      "title": "meb",
       "source": "google_trends",
-      "meta": "1000+"
+      "meta": "2000+"
     },
     {
-      "title": "müge anlı 22 aralık 2026",
-      "source": "google_trends",
-      "meta": "10000+"
-    },
-    {
-      "title": "hisse",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "danıştay",
+      "title": "ognjen mimović",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "fiyat",
+      "title": "tüsedad",
       "source": "google_trends",
-      "meta": "2000+"
+      "meta": "200+"
     },
     {
-      "title": "archie brown",
+      "title": "aöl sınav sonuçları",
       "source": "google_trends",
-      "meta": "1000+"
+      "meta": "100+"
     },
     {
-      "title": "ingiltere",
+      "title": "roketsan",
       "source": "google_trends",
-      "meta": "2000+"
+      "meta": "500+"
     },
     {
-      "title": "beraat",
+      "title": "honor",
       "source": "google_trends",
-      "meta": "1000+"
+      "meta": "500+"
     },
     {
-      "title": "İmamoğlu davasında dikkat çeken mütalaa! 89 sanıklık 'örgüt şeması' çıkarıldı",
+      "title": "Kulis: Yeni asgari ücret için rakam verildi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Konya'da 6 katlı bina çöktü! 11 kişi sağ olarak kurtarıldı, 1 can kaybı var",
+      "title": "Son dakika... Konya'da 6 katlı binanın çöktüğü anlar kamerada! Enkazda 2 kişi hayatını kaybetti",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Bakan Işıkhan ve Türk-İş'ten asgari ücret açıklaması",
+      "title": "Cem Küçük ve Tahir Sarıkaya'ya tahliye",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Plan devrede, askeri üsse asker sevk edildi: ‘Cehennem’ tehdidi! ABD’nin hesabı sadece rejim değişikliği değil",
+      "title": "SON DAKİKA... AB ülkeleri 'Made in EU'da anlaşamadı - Son Dakika Ekonomi Haberleri",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Eisenkot'un Trump görüşmesinde Türkiye detayı! İsrail'in planı ortaya çıktı",
+      "title": "Kahramanmaraş okul saldırganının Discord yazışmaları ortaya çıktı: \"Her halükarda ünlü olmalıyım\"",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Alihan Kuriş örgütüne operasyon: 38 gözaltı kararı",
+      "title": "İmamoğlu Çıkar Amaçlı Suç Örgütü davasında 1234 sayfalık mütalaa",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Jojobet ve Mavibet'e 'yasadışı bahis' soruşturması: Gözaltılar!",
+      "title": "Erciş ve Saray fayına dikkat: Van'daki sarsıntıların ardından uzman isimden sismik boşluk uyarısı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İktidarın sınıf tercihi: 2027 bütçesinde halk yok, sermaye var",
+      "title": "Milyonlarca emekliyi ilgilendiren kanun teklifi Meclis'e sunuldu",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "14 yaşındaki öğrencinin çantasından balta ve bıçaklar çıktı: Yazdığı not dikkat çekti",
+      "title": "Trabzon şokta, 1500 bekleniyordu! Şehir Hastanesine alınacak işçi kontenjanı açıklandı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Muradiye'de hafta boyunca eğitime ara: '6,5 büyüklüğünde deprem potansiyeli var'",
+      "title": "İlkokulda korkunç olay: 14 yaşındaki öğrenci, 'Kahrolsun İnsanlar' yazılı not ve kesici aletlerle kapıda yakalandı",
       "source": "google_news",
       "meta": ""
     },
@@ -108,22 +108,22 @@
       "meta": ""
     },
     {
-      "title": "Kuzey Kore nükleer cephaneliğini büyütüyor: Elinde ne var?",
+      "title": "Dışişleri Bakanlığı, Husileri 'en güçlü şekilde' kınadı | Dış Haberler",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Irak'ta Kataib Hizbullah komutanına İHA saldırısı! Araçtaki diğer 3 kişi kim çıktı",
+      "title": "Eisenkot'un Trump görüşmesinde Türkiye detayı! İsrail'in planı ortaya çıktı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İran'da 1980'lerden beri görülmemiş idam dalgası! Gözaltındakiler işkenceyi anlattı",
+      "title": "Küba diken üstünde: ABD aniden saldırır mı?",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Altın fiyatlarında sert düşüş: Gram, çeyrek ve Cumhuriyet altını bugün ne kadar oldu? Güncel altın fiyatları 22 Aralık 2026 Salı...",
+      "title": "'Şimdi alınır mı?' sorusunu uzman 7 adımda yanıtladı! Gram altın 6 bin TL altına geriledi",
       "source": "google_news",
       "meta": ""
     },
