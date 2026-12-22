@@ -1,7 +1,37 @@
 {
-  "fetched_at": "2026-12-22T13:55:37Z",
+  "fetched_at": "2026-12-22T14:20:28Z",
   "geo": "TR",
   "signals": [
+    {
+      "title": "el niño",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "xbox",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "alejandro garnacho",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "kelechi iheanacho",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "merve dizdar",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "sri lanka vs india",
+      "source": "google_trends",
+      "meta": "200+"
+    },
     {
       "title": "sam altman",
       "source": "google_trends",
@@ -23,36 +53,6 @@
       "meta": "2000+"
     },
     {
-      "title": "meb",
-      "source": "google_trends",
-      "meta": "2000+"
-    },
-    {
-      "title": "ognjen mimović",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "tüsedad",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "aöl sınav sonuçları",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "roketsan",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "honor",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
       "title": "Kulis: Yeni asgari ücret için rakam verildi",
       "source": "google_news",
       "meta": ""
@@ -63,7 +63,12 @@
       "meta": ""
     },
     {
-      "title": "Cem Küçük ve Tahir Sarıkaya'ya tahliye",
+      "title": "İmamoğlu Çıkar Amaçlı Suç Örgütü davasında 1234 sayfalık mütalaa",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Müge Anlı'da Sevda Ayhan dosyasında itiraf geldi mi? Son gelişmeler canlı yayında aktarıldı!",
       "source": "google_news",
       "meta": ""
     },
@@ -73,12 +78,7 @@
       "meta": ""
     },
     {
-      "title": "Kahramanmaraş okul saldırganının Discord yazışmaları ortaya çıktı: \"Her halükarda ünlü olmalıyım\"",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "İmamoğlu Çıkar Amaçlı Suç Örgütü davasında 1234 sayfalık mütalaa",
+      "title": "10 gün kaldı, cep telefonlarında yeni dönem başlıyor, hepsi sinyal alacak",
       "source": "google_news",
       "meta": ""
     },
@@ -93,22 +93,22 @@
       "meta": ""
     },
     {
+      "title": "Bakan Şimşek'ten yaş ve prim gün sayısı detayı: Emeklileri ilgilendiren haber",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
       "title": "Trabzon şokta, 1500 bekleniyordu! Şehir Hastanesine alınacak işçi kontenjanı açıklandı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İlkokulda korkunç olay: 14 yaşındaki öğrenci, 'Kahrolsun İnsanlar' yazılı not ve kesici aletlerle kapıda yakalandı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "İsrail Savunma Bakanı Liberman, Netanyahu'nun İran'a saldırı için yasa dışı emir verdiğini söyledi",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
       "title": "Dışişleri Bakanlığı, Husileri 'en güçlü şekilde' kınadı | Dış Haberler",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "İsrail Başbakanı Eisenkot'tan Netanyahu itirafı! 'Beni bilgilendirmedi'",
       "source": "google_news",
       "meta": ""
     },
@@ -123,7 +123,7 @@
       "meta": ""
     },
     {
-      "title": "'Şimdi alınır mı?' sorusunu uzman 7 adımda yanıtladı! Gram altın 6 bin TL altına geriledi",
+      "title": "Altında düşüş sürüyor: İşte son fiyatlar",
       "source": "google_news",
       "meta": ""
     },
