@@ -73,7 +73,10 @@ kapalı olması ya da GitHub'ın o an çalışmıyor olması hiçbir şeyi deği
 | `story` (Hikâye serisi) | Serinin önceki bölüm özetleri, kapanış kancası, karakterleri ve dünya kuralları modele verilir; bölüm kaldığı yerden devam eder | `Hikâye • <Seri> — Bölüm N` etiketi | Seri adı + bölüm bilgisi + kurgu notu |
 
 **Gerçekçi modda kaynak garantisi:** `content.min_sources` / `max_sources` ile kaynak
-sayısı hedeflenir. Yeterli doğrulanmış kaynak bulunamazsa video yine üretilir; izleyiciye
+sayısı hedeflenir. Başlığı konuyla örtüşmeyen Wikipedia maddeleri ve konudan söz etmeyen
+adresler kaynakçaya alınmaz; seçilen konuya kaynak çıkmazsa en çok 3 farklı konu denenir.
+Yine de yeterli kaynak bulunamazsa video üretilir (`content.require_min_sources: true` yaparsan
+YouTube'a yüklenmez); izleyiciye
 kaynak durumu açıkça yazılır (uydurma kaynak listelenmez). Son sahnede kaynak etiketi
 boş kalırsa `Kanıt ve kaynakça açıklamada` etiketi gösterilir.
 
@@ -285,6 +288,7 @@ python -m src.main --type short --dry-run --force --content-type realistic --top
 python -m src.main --type short --dry-run --force --content-type story --series new --topic "Haritada olmayan şehre giden gece treni"
 python -m src.trends --out state/trends.json
 python scripts/smoke_test.py
+python -m pytest -q tests   # kaynakça kuralları (ağ ve anahtar gerekmez)
 ```
 
 Ortam değişkenleriyle de yönlendirilebilir: `TOPIC_OVERRIDE`, `CONTENT_TYPE`, `STORY_SERIES`, `STORY_DIRECTIVE`.

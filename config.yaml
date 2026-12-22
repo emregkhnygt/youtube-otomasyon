@@ -50,10 +50,13 @@ voice_fx:
 #   story     : HİKÂYE SERİSİ — önceki bölümleri otomatik hatırlar, kaldığı yerden devam eder
 content:
   type: "auto"
-  # Gerçekçi modda doğrulanmış kaynak zorunluluğu
+  # Gerçekçi modda hedeflenen en az doğrulanmış kaynak. Bulunamazsa en çok 3 farklı konu denenir.
   min_sources: 2
+  # true: yine de yeterli kaynak yoksa video o gün YouTube'a yüklenmez, iş hata verir.
+  # false: video yayınlanır, kaynak durumu açıklamada belirtilir.
+  require_min_sources: false
   max_sources: 5
-  # LLM'in önerdiği ek kaynak adresleri açılıyor mu diye kontrol edilir; açılmayanlar atılır
+  # LLM'in önerdiği ek kaynak adresleri açılıp okunur; açılmayan veya konudan söz etmeyenler atılır
   verify_source_urls: true
 
 story:
