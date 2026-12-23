@@ -15,6 +15,7 @@ import re
 import textwrap
 import threading
 import time
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -388,7 +389,21 @@ def photo_matches(query: str, title: str, tags: str) -> bool:
 
 
 def free_photo(query: str, out_path: Path, used: set[str]) -> dict[str, Any] | None:
-    """Aramayla gerçekten örtüşen, yeniden kullanıma açık bir fotoğraf indir."""
+    """Aramayla gerçekten örtüşen, yeniden kullanıma açık bir fotoğraf indir.
+
+    Uzun aramalar arşivde sonuç vermiyor; bulunamazsa ilk iki sözcükle yeniden denenir.
+    """
+    query = " ".join(unicodedata.normalize("NFKD", query).encode("ascii", "ignore").decode().split())
+    words = query.split()
+    for attempt in dict.fromkeys([query, " ".join(words[:2])]):
+        found = _find_photo(attempt, out_path, used)
+        if found:
+            return found
+    log.info("Fotoğraf bulunamadı: %s", query)
+    return None
+
+
+def _find_photo(query: str, out_path: Path, used: set[str]) -> dict[str, Any] | None:
     for search in (_openverse_photos, _commons_photos):
         try:
             candidates = search(query)
@@ -419,7 +434,6 @@ def free_photo(query: str, out_path: Path, used: set[str]) -> dict[str, Any] | N
                 return {"path": out_path, "credit": photo["credit"]}
             except Exception as exc:  # noqa: BLE001
                 log.info("Fotoğraf indirilemedi (%s): %s", url[:70], exc)
-    log.info("Fotoğraf bulunamadı: %s", query)
     return None
 
 

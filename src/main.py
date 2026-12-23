@@ -49,7 +49,7 @@ TOPIC_TRIES = 4
 TOPIC_REPEAT_DAYS = 14
 # Tek başına aynı konu sayılmayan genel sözcükler (kök hâlinde karşılaştırılır)
 GENERIC_WORDS = (
-    "insan dünya türkiye amerika avrupa devlet ülke halk para fiyat kriz gün yıl zaman şey neden nasıl gerçek "
+    "insan dünya dünyadaki dünyanın küresel üretim türkiye amerika avrupa devlet ülke halk para fiyat kriz gün yıl zaman şey neden nasıl gerçek "
     "tarih bilim teknoloji ekonomi büyük küçük yeni eski ilk son bir iki milyon olsaydı olurdu yükselir artar düşer "
     "elindeki evdeki beyin beyni psikoloji etkiler değer hava ses su tamamen"
 )
