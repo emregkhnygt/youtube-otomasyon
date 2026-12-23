@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src import llm, shots, sources, subtitles
+from src import llm, shots, sources, subtitles, visuals
 
 WORDS = [(0.0, 0.4, "1933'te"), (0.4, 0.9, "Amerika'da"), (0.9, 1.5, "altın"), (1.5, 2.1, "saklamak"),
          (2.1, 2.6, "suçtu."), (3.0, 3.5, "Ceza"), (3.5, 4.0, "10.000"), (4.0, 4.6, "dolardı.")]
@@ -59,3 +59,18 @@ def test_kaynakta_olmayan_sayi_yakalanir():
 def test_dolgu_ve_soru_kancasi_yakalanir():
     issues = " ".join(llm.quality_issues(_script("Hiç düşündün mü?"), "short", "fiction", []))
     assert "soru" in issues and "hiç düşündün mü" in issues
+
+
+def test_kaynaksiz_sayi_videodan_cikar():
+    research = [{"title": "Altın", "extract": "", "facts": ["In 1933 the fine was $10,000."]}]
+    script = _script("1933'te evinde altın saklamak bir suçtu. Tam 67 kişi hapse girdi.", "67")
+    assert llm.drop_unsupported(script, research) == []
+    assert script["scenes"][0]["narration"] == "1933'te evinde altın saklamak bir suçtu."
+    assert [s["type"] for s in script["scenes"][0]["shots"]] == ["photo"]
+
+
+def test_fotograf_aranan_nesneyi_gostermeli():
+    assert not visuals.photo_matches("New York 1933", "Photo-enhanced version USS Macon (ZRS-5)", "new york 1933 airship")
+    assert visuals.photo_matches("gold vault", "Kennett, California. Old bank vault", "gold mining town")
+    assert visuals.photo_matches("gold bars", "Gold bar", "bullion bars")
+    assert not visuals.photo_matches("1933", "Chicago 1933", "")

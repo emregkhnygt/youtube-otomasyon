@@ -369,9 +369,26 @@ def _commons_photos(query: str) -> list[dict[str, Any]]:
     return out
 
 
+def photo_matches(query: str, title: str, tags: str) -> bool:
+    """Fotoğraf aranan şeyi mi gösteriyor? Yalnız etikette geçen yer/yıl yetmez.
+
+    "New York 1933" araması, etiketinde New York ve 1933 geçen bir zeplin fotoğrafı getirmişti.
+    """
+    needles = [w for w in re.findall(r"[a-z0-9]+", query.lower()) if len(w) > 2]
+    subject = [w for w in needles if not w.isdigit()]
+    if not subject:
+        return False
+
+    def found(word: str, text: str) -> bool:
+        return re.search(rf"\b{re.escape(word.rstrip('s'))}", text) is not None
+
+    title, everything = title.lower(), f"{title} {tags}".lower()
+    hits = sum(1 for word in needles if found(word, everything))
+    return hits >= min(2, len(needles)) and any(found(word, title) for word in subject)
+
+
 def free_photo(query: str, out_path: Path, used: set[str]) -> dict[str, Any] | None:
     """Aramayla gerçekten örtüşen, yeniden kullanıma açık bir fotoğraf indir."""
-    needles = [w for w in re.findall(r"[a-z0-9]+", query.lower()) if len(w) > 2]
     for search in (_openverse_photos, _commons_photos):
         try:
             candidates = search(query)
@@ -380,9 +397,9 @@ def free_photo(query: str, out_path: Path, used: set[str]) -> dict[str, Any] | N
             continue
         for photo in candidates:
             url = str(photo.get("url") or "")
-            text = f"{photo['title']} {photo['tags']}".lower()
-            hits = sum(1 for word in needles if word.rstrip("s") in text)
-            if not url or url in used or min(photo["width"], photo["height"]) < 700 or hits < min(2, len(needles)):
+            if not url or url in used or min(photo["width"], photo["height"]) < 700:
+                continue
+            if not photo_matches(query, photo["title"], photo["tags"]):
                 continue
             used.add(url)
             try:

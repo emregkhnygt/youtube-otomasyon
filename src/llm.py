@@ -507,7 +507,7 @@ def _shots_rules(most: int, count: str) -> str:
     return f"""- `shots`: her sahnede {count} plan (en fazla {most}). Görsel, o an SÖYLENEN şeyi göstersin; konuyla ilgisiz süs görüntü yok.
   * card: seslendirmede geçen her önemli rakam/yıl için bir kart; video boyunca 3-5 kart, art arda iki kart olmasın.
     card yazısı seslendirmedeki rakamla aynı olsun.
-  * photo: gerçek yer, nesne, hayvan, tarihî olay (query yalın olsun: "gold bars", "New York 1933").
+  * photo: gerçek yer, nesne, hayvan, tarihî olay (query görünen NESNEYİ söylesin: "gold bars", "bank vault"; yalnız şehir veya yıl yazma).
   * image: fotoğrafı bulunamayacak sahne veya benzetme. Somut, tek özneli, aydınlık tarif yaz; her planda farklı mekân ve
     farklı çekim ölçeği kullan (yakın detay, orta, geniş). Karanlık silüet, telefona bakan yüz, soyut ışık YASAK.
   * İlk plan videonun en çarpıcı görüntüsü olsun ve kart olmasın.
@@ -1543,6 +1543,30 @@ def unsupported_numbers(script: dict[str, Any], research: list[dict[str, Any]] |
     return missing
 
 
+def drop_unsupported(script: dict[str, Any], research: list[dict[str, Any]] | None) -> list[str]:
+    """Editörün düzeltemediği, kaynakta olmayan sayıları içeren cümle ve kartları çıkar.
+
+    Cümle silinince sahne boş kalacaksa dokunulmaz; kalan sayılar döner.
+    """
+    missing = unsupported_numbers(script, research)
+    if not missing:
+        return []
+    bad = set(missing)
+
+    def has_bad(text: str) -> bool:
+        return any(raw in bad for raw in _NUMBER.findall(text))
+
+    for scene in script["scenes"]:
+        kept = [s for s in re.split(r"(?<=[.!?])\s+", scene["narration"]) if not has_bad(s)]
+        if len(" ".join(kept).split()) >= 6:
+            scene["narration"] = " ".join(kept)
+        shots = [s for s in scene.get("shots") or [] if not has_bad(f"{s.get('card', '')} {s.get('card_sub', '')}")]
+        scene["shots"] = shots or scene.get("shots") or []
+    left = unsupported_numbers(script, research)
+    log.warning("Kaynakta olmayan sayılar çıkarıldı: %s (kalan: %s)", ", ".join(missing), ", ".join(left) or "yok")
+    return left
+
+
 def quality_issues(
     script: dict[str, Any], kind: str, mode: str, research: list[dict[str, Any]] | None
 ) -> list[str]:
@@ -1689,9 +1713,7 @@ def generate_script(
     script = _improve_script(script, kind, cfg, mode, research)
     script = _enforce_narration_length(script, kind, cfg, mode=mode, research=research)
     if mode == "realistic":
-        missing = unsupported_numbers(script, research)
-        if missing:
-            log.warning("Kaynakta bulunmayan sayı kaldı: %s", ", ".join(missing))
+        missing = drop_unsupported(script, research)
         script["unverified_numbers"] = missing
     script["topic"] = topic
     script["kind"] = kind
