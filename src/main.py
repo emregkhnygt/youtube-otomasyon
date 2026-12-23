@@ -521,6 +521,11 @@ def run(args: argparse.Namespace) -> int:
         if not args.dry_run:
             raise YetersizKaynak(message + " Video YouTube'a gönderilmedi.")
         log.warning("%s Gerçek çalışmada yüklenmezdi.", message)
+    if script.get("unresolved_errors"):
+        message = "Bilgi denetimi geçilemedi: " + " | ".join(script["unresolved_errors"])[:400]
+        if not args.dry_run:
+            raise YetersizKaynak(message + " Video YouTube'a gönderilmedi.")
+        log.warning("%s Gerçek çalışmada yüklenmezdi.", message)
     (workdir / "script.json").write_text(
         json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8"
     )

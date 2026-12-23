@@ -155,3 +155,48 @@ def test_ayni_konu_14_gun_tekrarlanmaz():
     assert main._repeated_subject("Devletler kriz anında halkın elindeki altını neden toplar?", st, now)
     assert main._repeated_subject("Denizin altında internet kablosu nasıl duruyor?", st, now) is None
     assert main._repeated_subject("Depremde binalar neden çöker?", st, now) is None  # 14 günden eski
+
+
+def _senaryo(*metinler):
+    return {"scenes": [{"narration": m, "shots": []} for m in metinler]}
+
+
+def test_kart_alt_yazisindaki_kaynaksiz_sayi_yakalanir():
+    script = _senaryo("Bu cümlede hiç rakam geçmiyor ama kart öyle demiyor.")
+    script["scenes"][0]["shots"] = [{"type": "card", "card": "Altın", "card_sub": "4500 ton"}]
+    assert llm.unsupported_numbers(script, [{"title": "Altın", "extract": "", "facts": []}]) == ["4500"]
+
+
+def test_bilgi_denetimi_duzeltir_cikarir_ve_kalani_bildirir(monkeypatch):
+    research = [{"title": "Ses", "extract": "Ses havada 340 m/s, 8000 yazan bir satır", "facts": []}]
+    script = _senaryo(
+        "Ses havada saniyede 340 metre yol alır. Çelikte ses 8000 metreye fırlar.",
+        "Uzayda hava olmadığı için ses yayılmaz ve duyulmaz. Ay peynirden yapılmıştır.",
+        "Dünya düzdür.",
+    )
+    monkeypatch.setattr(llm, "_generate_json", lambda *a, **k: {"errors": [
+        {"sentence": "Çelikte ses 8000 metreye fırlar.", "reason": "", "corrected": "Çelikte ses çok daha hızlı gider."},
+        {"sentence": "Ay peynirden yapılmıştır.", "reason": "", "corrected": "Ay 4500 milyon yaşındadır."},
+        {"sentence": "Dünya düzdür.", "reason": "", "corrected": ""},
+        {"sentence": "Metinde olmayan cümle.", "reason": "", "corrected": "x"},
+    ]})
+    assert llm.check_facts(script, {}, research) == ["Dünya düzdür."]
+    assert script["scenes"][0]["narration"] == "Ses havada saniyede 340 metre yol alır. Çelikte ses çok daha hızlı gider."
+    assert script["scenes"][1]["narration"] == "Uzayda hava olmadığı için ses yayılmaz ve duyulmaz."
+
+
+def test_bilgi_denetimi_calismazsa_yukleme_engellenir(monkeypatch):
+    def hata(*a, **k):
+        raise RuntimeError("503")
+    monkeypatch.setattr(llm, "_generate_json", hata)
+    assert llm.check_facts(_senaryo("Bir cümle."), {}, []) == ["bilgi denetimi yapılamadı"]
+
+
+def test_artik_soylenmeyen_kanit_aciklamadan_cikar():
+    script = _senaryo("Altın saklamak 1933 yılında Amerika'da suç sayıldı.")
+    script["evidence"] = [
+        {"claim": "1933'te Amerika'da altın saklamak suçtu", "proof": "a"},
+        {"claim": "Altın rezervi 8133 ton", "proof": "b"},
+    ]
+    llm.refresh_evidence(script, [], "short")
+    assert [e["proof"] for e in script["evidence"]] == ["a"]

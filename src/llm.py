@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import json
 import logging
-import random
 import re
 import time
 import urllib.parse
@@ -1545,7 +1544,7 @@ def unsupported_numbers(script: dict[str, Any], research: list[dict[str, Any]] |
         known |= _numbers(" ".join([str(item.get("title")), str(item.get("extract")), *(item.get("facts") or [])]))
     missing: list[str] = []
     for scene in script.get("scenes") or []:
-        text = " ".join([scene["narration"], *(s.get("card", "") for s in scene.get("shots") or [])])
+        text = " ".join([scene["narration"], *(f"{s.get('card', '')} {s.get('card_sub', '')}" for s in scene.get("shots") or [])])
         for raw in _NUMBER.findall(text):
             digits = re.sub(r"\D", "", raw).lstrip("0") or "0"
             if int(digits) > 10 and digits not in known and raw not in missing:
@@ -1584,6 +1583,91 @@ def drop_unsupported(script: dict[str, Any], research: list[dict[str, Any]] | No
     left = unsupported_numbers(script, research)
     log.warning("Kaynakta olmayan sayılar çıkarıldı: %s (kalan: %s)", ", ".join(missing), ", ".join(left) or "yok")
     return left
+
+
+def refresh_evidence(script: dict[str, Any], research: list[dict[str, Any]] | None, kind: str) -> None:
+    """Açıklamadaki kanıtlardan, son metinde artık söylenmeyenleri çıkar."""
+    spoken = " ".join(s["narration"] for s in script.get("scenes") or [])
+    numbers = _numbers(spoken)
+    stems = {w[:5] for w in re.findall(r"\w{5,}", _tr_lower(spoken))}
+
+    def still_said(item: dict[str, Any]) -> bool:
+        claim = str(item.get("claim") or "")
+        words = [w[:5] for w in re.findall(r"\w{5,}", _tr_lower(claim))]
+        return _numbers(claim) <= numbers and sum(w in stems for w in words) * 2 >= len(words)
+
+    kept = [e for e in script.get("evidence") or [] if still_said(e)]
+    if not kept:
+        used = {s.get("url") for s in script.get("sources") or []}
+        kept = _build_evidence([], [r for r in research or [] if r.get("url") in used and r.get("title")], kind)
+    script["evidence"] = kept
+
+
+def check_facts(
+    script: dict[str, Any], cfg: dict[str, Any], research: list[dict[str, Any]] | None
+) -> list[str]:
+    """Son metni bağımsız bir kontrolden geçir: yanlış cümleyi düzelt, düzelmiyorsa çıkar.
+
+    Sayının kaynakta geçmesi yetmez (yanlış şeye bağlanmış ya da kaynağın kendisi hatalı olabilir).
+    Düzeltilemeyen ve çıkarılamayan cümleler döner.
+    """
+    facts = "\n".join(f"[{r.get('title')}] {f}" for r in research or [] for f in r.get("facts") or [])
+    text = "\n".join(f"{i}. {s['narration']}" for i, s in enumerate(script["scenes"], 1))
+    schema = {
+        "type": "object",
+        "properties": {"errors": {"type": "array", "items": {
+            "type": "object",
+            "properties": {
+                "sentence": {"type": "string", "description": "Metindeki hatalı cümle, harfi harfine."},
+                "reason": {"type": "string"},
+                "corrected": {"type": "string", "description": "Düzeltilmiş cümle; düzeltilemiyorsa boş."},
+            },
+            "required": ["sentence", "reason", "corrected"],
+        }}},
+        "required": ["errors"],
+    }
+    prompt = f"""Sen titiz bir bilgi denetçisisin. Aşağıdaki seslendirme metninde YANLIŞ olan cümleleri bul.
+
+METİN:
+{text}
+
+KAYNAK BİLGİLERİ:
+{facts or '(yok)'}
+
+- Hata say: kaynakla çelişen bilgi; rakamın yanlış şeye bağlanması; bilinen bilimsel veya tarihsel gerçeklere aykırı
+  bilgi (kaynakta öyle yazsa bile); yanlış neden-sonuç; yazım hatalı ya da anlamsız cümle.
+- Üslubu, abartısız benzetmeleri ve eksik ayrıntıyı hata sayma. Emin olmadığın cümleyi bildirme.
+- `corrected` içinde kaynak bilgilerinde olmayan hiçbir rakam kullanma; gerekirse rakamsız yaz.
+- Hata yoksa boş liste döndür.
+
+Sadece JSON döndür."""
+    try:
+        errors = _generate_json(prompt, cfg, schema, writer=True).get("errors") or []
+    except Exception as exc:  # noqa: BLE001
+        log.warning("Bilgi denetimi yapılamadı: %s", exc)
+        return ["bilgi denetimi yapılamadı"]
+
+    known = set(unsupported_numbers(script, research))
+    unresolved: list[str] = []
+    for item in errors:
+        wrong = _clean_str(item.get("sentence"), 1000)
+        fixed = _clean_str(item.get("corrected"), 1000)
+        scene = next((s for s in script["scenes"] if wrong and wrong in s["narration"]), None)
+        if not scene:
+            continue
+        log.info("Bilgi denetimi: '%s' -> %s", wrong[:90], str(item.get("reason"))[:160])
+        before = scene["narration"]
+        for replacement in ([fixed] if fixed and fixed != wrong else []) + [""]:
+            candidate = re.sub(r"\s+", " ", before.replace(wrong, replacement)).strip()
+            if len(candidate.split()) < 6:
+                continue
+            scene["narration"] = candidate
+            if set(unsupported_numbers(script, research)) <= known:
+                break
+            scene["narration"] = before
+        if scene["narration"] == before:
+            unresolved.append(wrong)
+    return unresolved
 
 
 def quality_issues(
@@ -1736,8 +1820,10 @@ def generate_script(
     script = _enforce_narration_length(script, kind, cfg, mode=mode, research=research)
     sync_cards(script)
     if mode == "realistic":
-        missing = drop_unsupported(script, research)
-        script["unverified_numbers"] = missing
+        script["unresolved_errors"] = check_facts(script, cfg, research)
+        sync_cards(script)
+        script["unverified_numbers"] = drop_unsupported(script, research)
+        refresh_evidence(script, research, kind)
     script["topic"] = topic
     script["kind"] = kind
     script["trend_ref"] = trend_ref or ""
