@@ -295,6 +295,9 @@ def _pick_sourced_topic(
                               and not _sensitive_subject(t, cfg)), None)
                 if fresh:
                     topic, source, meta = fresh, "queue", {}
+                elif sensitive and best:
+                    log.warning("'%s' hassas konu; daha az kaynaklı '%s' kullanılıyor", topic, best[0])
+                    return best
                 elif sensitive:
                     raise YetersizKaynak(f"Uygun konu bulunamadı ('{topic}' hassas konu). topics.yaml'a konu ekle.")
                 else:
@@ -641,7 +644,7 @@ def run(args: argparse.Namespace) -> int:
         scene_visuals.extend(used)
         scene_durations.append(clip_duration)
 
-    script["photo_credits"] = [*(script.pop("photo_credits_extra", None) or []), *builder.credits]
+    script["photo_credits"] = [*(script.get("photo_credits") or []), *builder.credits]
     # Fotoğraf atıfları planlardan sonra belli olur; deneme çıktısında da bulunsun.
     (workdir / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
     share = builder.top_share()
