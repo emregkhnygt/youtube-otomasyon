@@ -29,6 +29,7 @@ log = logging.getLogger(__name__)
 
 POLLINATIONS = "https://image.pollinations.ai/prompt/{prompt}"
 PEXELS_VIDEO = "https://api.pexels.com/videos/search"
+PIXABAY_VIDEO = "https://pixabay.com/api/videos/"
 
 # Pollinations ücretsiz katmanı: ağ (IP) başına 45 saniyede 1 görsel.
 # İstekler bu aralıkla sıraya sokulur; aksi halde 2. görselden itibaren 402 FREE_LIMIT gelir.
@@ -229,74 +230,93 @@ def ai_image(
 
 
 # --------------------------------------------------------------------------
-# Stok video (Pexels — ücretsiz API anahtarı)
+# Stok video (Pexels / Pixabay — ücretsiz API anahtarı)
 # --------------------------------------------------------------------------
+
+def _pexels_videos(query: str, width: int, height: int) -> list[tuple[str, str]]:
+    """(kimlik, indirme bağlantısı) listesi, ilgi sırasında."""
+    api_key = env("PEXELS_API_KEY")
+    if not api_key:
+        return []
+    resp = requests.get(
+        PEXELS_VIDEO,
+        params={
+            "query": query,
+            "orientation": "portrait" if height > width else "landscape",
+            "per_page": 20,
+            "size": "medium",
+        },
+        headers={"Authorization": api_key},
+        timeout=60,
+    )
+    resp.raise_for_status()
+    out = []
+    for video in resp.json().get("videos", []):
+        files = [f for f in video.get("video_files", []) if (f.get("height") or 0) >= 720 and f.get("link")]
+        if video.get("duration", 0) < 4 or not files:
+            continue
+        best = min(files, key=lambda f: abs((f.get("height") or 0) - height))
+        out.append((f"pexels:{video.get('id')}", best["link"]))
+    return out
+
+
+def _pixabay_videos(query: str, width: int, height: int) -> list[tuple[str, str]]:
+    """Pixabay çoğunlukla yatay video verir; dikey videoda önce dikeyler, kalanı ortadan kırpılır."""
+    api_key = env("PIXABAY_API_KEY")
+    if not api_key:
+        return []
+    resp = requests.get(
+        PIXABAY_VIDEO,
+        params={"key": api_key, "q": query[:100], "video_type": "film", "safesearch": "true", "per_page": 20},
+        timeout=60,
+    )
+    if resp.status_code != 200:
+        # raise_for_status hatası adresi, dolayısıyla anahtarı da yazardı
+        raise RuntimeError(f"HTTP {resp.status_code}")
+    out: list[tuple[bool, str, str]] = []
+    for video in resp.json().get("hits", []):
+        files = [
+            f for f in (video.get("videos") or {}).values()
+            if f.get("url") and min(f.get("width") or 0, f.get("height") or 0) >= 720
+        ]
+        if video.get("duration", 0) < 4 or not files:
+            continue
+        best = min(files, key=lambda f: abs(min(f["width"], f["height"]) - 1080))
+        wrong_way = (best["height"] > best["width"]) != (height > width)
+        out.append((wrong_way, f"pixabay:{video.get('id')}", best["url"]))
+    out.sort(key=lambda item: item[0])  # kararlı sıralama: ilgi sırası korunur
+    return [(key, link) for _, key, link in out]
+
 
 def stock_clip(
     query: str, width: int, height: int, out_path: Path, used: set[str] | None = None
 ) -> Path | None:
-    """Pexels'ten uygun bir stok video indir; `used` içindekiler tekrar seçilmez. Bulunamazsa None."""
-    api_key = env("PEXELS_API_KEY")
-    if not api_key or not query:
+    """Pexels veya Pixabay'den uygun bir stok video indir; `used` içindekiler tekrar seçilmez."""
+    if not query:
         return None
-
-    orientation = "portrait" if height > width else "landscape"
-    try:
-        resp = requests.get(
-            PEXELS_VIDEO,
-            params={
-                "query": query,
-                "orientation": orientation,
-                "per_page": 20,
-                "size": "medium",
-            },
-            headers={"Authorization": api_key},
-            timeout=60,
-        )
-        resp.raise_for_status()
-        videos = resp.json().get("videos", [])
-    except Exception as exc:  # noqa: BLE001
-        log.warning("Pexels araması başarısız (%s): %s", query, exc)
-        return None
-
-    if not videos:
-        log.info("Pexels sonuç yok: %s", query)
-        return None
-
-    # Bu videoda kullanılmamış, yeterince uzun ve yüksek çözünürlüklü ilk 5 adayı karıştır
     used = set() if used is None else used
-    candidates = []
-    for video in videos:
-        if video.get("duration", 0) < 4 or f"pexels:{video.get('id')}" in used:
-            continue
-        files = [f for f in video.get("video_files", []) if (f.get("height") or 0) >= 720]
-        if not files:
-            continue
-        files.sort(key=lambda f: abs((f.get("height") or 0) - height))
-        candidates.append((f"pexels:{video.get('id')}", files[0]))
-
-    if not candidates:
-        return None
-
-    candidates = candidates[:5]  # sonuçlar ilgi sırasında gelir
-    random.shuffle(candidates)
-    for key, file_info in candidates[:3]:
-        link = file_info.get("link")
-        if not link:
-            continue
+    for name, search in (("Pexels", _pexels_videos), ("Pixabay", _pixabay_videos)):
         try:
-            log.info("Stok video indiriliyor: %s", query)
-            with requests.get(link, stream=True, timeout=180) as resp:
-                resp.raise_for_status()
-                with out_path.open("wb") as fh:
-                    for chunk in resp.iter_content(chunk_size=1 << 16):
-                        fh.write(chunk)
-            if out_path.stat().st_size > 100_000:
-                used.add(key)
-                return out_path
+            found = search(query, width, height)
         except Exception as exc:  # noqa: BLE001
-            log.warning("Stok video indirilemedi: %s", exc)
-
+            reason = str(exc) if isinstance(exc, RuntimeError) else type(exc).__name__
+            log.warning("%s araması başarısız (%s): %s", name, query, reason)
+            continue
+        candidates = [item for item in found if item[0] not in used][:5]  # sonuçlar ilgi sırasında gelir
+        random.shuffle(candidates)
+        for key, link in candidates[:3]:
+            try:
+                log.info("Stok video indiriliyor (%s): %s", name, query)
+                with requests.get(link, stream=True, timeout=180) as resp:
+                    resp.raise_for_status()
+                    with out_path.open("wb") as fh:
+                        for chunk in resp.iter_content(chunk_size=1 << 16):
+                            fh.write(chunk)
+                if out_path.stat().st_size > 100_000:
+                    used.add(key)
+                    return out_path
+            except Exception as exc:  # noqa: BLE001
+                log.warning("Stok video indirilemedi: %s", exc)
     return None
 
 
