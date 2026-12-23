@@ -10,9 +10,14 @@ import logging
 from pathlib import Path
 from typing import Any
 
+from .config import ASSETS_DIR
 from .fonts import font_family_name
 
 log = logging.getLogger(__name__)
+
+
+BRAND_FONT = ASSETS_DIR / "brand" / "baslik.ttf"
+ACCENT = "&H2EB5FF&"  # marka turuncusu (ASS sırası: BGR)
 
 
 def _ass_time(seconds: float) -> str:
@@ -41,6 +46,29 @@ def _group(words: list[tuple[float, float, str]], chunk: int) -> list[tuple[floa
     return groups
 
 
+def _karaoke(words: list[tuple[float, float, str]], chunk: int) -> list[tuple[float, float, str]]:
+    """Öbek ekranda dururken okunan sözcüğü turuncu göster (her sözcük için bir olay)."""
+    events: list[tuple[float, float, str]] = []
+    clean = [(s, e, _escape(t.strip())) for s, e, t in words if t.strip()]
+    i = 0
+    while i < len(clean):
+        part = [clean[i]]
+        # Öbek cümle sonunda biter; iki cümle aynı kartta karışmaz
+        while len(part) < chunk and i + len(part) < len(clean) and not part[-1][2].endswith((".", "?", "!")):
+            nxt = clean[i + len(part)]
+            if nxt[0] - part[-1][1] > 0.25:
+                break
+            part.append(nxt)
+        for k, (start, end, _text) in enumerate(part):
+            stop = part[k + 1][0] if k + 1 < len(part) else max(end, start + 0.3)
+            line = " ".join(
+                f"{{\\c{ACCENT}}}{t}{{\\c&HFFFFFF&}}" if n == k else t for n, (_s, _e, t) in enumerate(part)
+            )
+            events.append((start, stop, line))
+        i += len(part)
+    return events
+
+
 def build_ass(
     scene_words: list[list[tuple[float, float, str]]],
     scene_starts: list[float],
@@ -61,7 +89,8 @@ def build_ass(
     sub_cfg = cfg.get("subtitles", {})
     chunk = int(sub_cfg.get("short_chunk_words" if kind == "short" else "long_chunk_words", 3))
     font_size = int(sub_cfg.get("short_font_size" if kind == "short" else "long_font_size", 72))
-    family = font_family_name()
+    # Marka yazı tipi ffmpeg'e fontsdir ile verilir (assemble.finalize)
+    family = "Bricolage Grotesque ExtraBold" if BRAND_FONT.exists() else font_family_name()
 
     if kind == "short":
         margin_v = int(height * 0.21)   # Shorts arayüzünün alt kısmını boş bırak
@@ -77,7 +106,7 @@ def build_ass(
 
     cues: list[tuple[float, float, str]] = []
     for words, start_offset in zip(scene_words, scene_starts):
-        for start, end, text in _group(words, chunk):
+        for start, end, text in (_karaoke(words, chunk) if kind == "short" else _group(words, chunk)):
             cues.append((start_offset + start, start_offset + end, text))
 
     cues.sort(key=lambda c: c[0])
@@ -86,7 +115,7 @@ def build_ass(
     for index, (start, end, text) in enumerate(cues):
         if index + 1 < len(cues):
             end = min(end, cues[index + 1][0] - 0.02)
-        if end - start < 0.15:
+        if end - start < 0.15 and kind != "short":
             end = start + 0.35
         cleaned.append((start, end, text))
 
@@ -116,7 +145,7 @@ def build_ass(
 
     for start, end, text in cleaned:
         lines.append(
-            f"Dialogue: 0,{_ass_time(start)},{_ass_time(end)},Default,,0,0,0,,{_escape(text)}"
+            f"Dialogue: 0,{_ass_time(start)},{_ass_time(end)},Default,,0,0,0,,{text if kind == 'short' else _escape(text)}"
         )
 
     note_events = 0

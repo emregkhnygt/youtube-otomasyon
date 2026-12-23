@@ -74,7 +74,7 @@ kapalı olması ya da GitHub'ın o an çalışmıyor olması hiçbir şeyi deği
 
 **Gerçekçi modda kaynak garantisi:** `content.min_sources` / `max_sources` ile kaynak
 sayısı hedeflenir. Başlığı konuyla örtüşmeyen Wikipedia maddeleri ve konudan söz etmeyen
-adresler kaynakçaya alınmaz; seçilen konuya kaynak çıkmazsa en çok 3 farklı konu denenir.
+adresler kaynakçaya alınmaz; seçilen konuya kaynak çıkmazsa en çok 4 farklı konu denenir (son 14 günde işlenen ana konu yeniden seçilmez).
 Yine de yeterli kaynak bulunamazsa video üretilir (`content.require_min_sources: true` yaparsan
 YouTube'a yüklenmez); izleyiciye
 kaynak durumu açıkça yazılır (uydurma kaynak listelenmez). Son sahnede kaynak etiketi
@@ -113,10 +113,12 @@ gh repo create youtube-otomasyon --public --source=. --push
    - İsim: `GEMINI_API_KEY`, değer: aldığın anahtar
 4. İstersen yedek olarak `OPENROUTER_API_KEY` da ekleyebilirsin (Gemini hata verirse kullanılır).
 
-### 3. Pexels API anahtarı (ücretsiz, opsiyonel ama önerilir)
+### 3. Pixabay API anahtarı (ücretsiz, opsiyonel ama önerilir)
 
-1. https://www.pexels.com/api/ → ücretsiz hesap → **Get Started**
-2. Anahtarı kopyala → GitHub secret: `PEXELS_API_KEY`
+1. https://pixabay.com adresinde ücretsiz hesap aç, sonra https://pixabay.com/api/docs/ sayfasını aç; anahtarın orada yazar
+2. Anahtarı kopyala → GitHub secret: `PIXABAY_API_KEY`
+
+Pexels yeni anahtar vermeyi durdurdu; eski anahtarın varsa `PEXELS_API_KEY` ile o da kullanılır.
 
 Bu yoksa stok videolar atlanır, her sahne AI görsel / yazı kartı olur.
 
@@ -162,7 +164,8 @@ Otomatik yükleme olmazsa (`--no-github` ya da gh yok) değerleri GitHub'da
 |---|---|---|---|
 | `GEMINI_API_KEY` | Secret | Evet (veya OpenRouter) | Senaryo, konu seçimi, araştırma özeti |
 | `OPENROUTER_API_KEY` | Secret | Hayır | Gemini yedek LLM |
-| `PEXELS_API_KEY` | Secret | Hayır (önerilir) | Stok videolar |
+| `PIXABAY_API_KEY` | Secret | Hayır (önerilir) | Stok videolar |
+| `PEXELS_API_KEY` | Secret | Hayır | Stok videolar (eski anahtarı olanlar) |
 | `POLLINATIONS_API_KEY` | Secret | Hayır | `https://enter.pollinations.ai` üzerinden ücretsiz alınabilen Pollinations anahtarı. Eklenirse anonim 45 sn/görsel kotası ve beklemesi kalkar; AI görseller çok daha hızlı gelir |
 | `YOUTUBE_CLIENT_ID` | Secret | Evet | YouTube yükleme + Drive |
 | `YOUTUBE_CLIENT_SECRET` | Secret | Evet | YouTube yükleme + Drive |

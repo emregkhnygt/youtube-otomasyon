@@ -17,12 +17,13 @@ import argparse
 import json
 import logging
 import random
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from . import assemble, audiofx, llm, music, subtitles, thumbnail, trends, tts, upload, visuals
+from . import assemble, audiofx, gemini_tts, llm, music, shots, subtitles, thumbnail, trends, tts, upload
 from . import sources as sources_mod
 from . import state as state_mod
 from . import storage as storage_mod
@@ -44,7 +45,14 @@ log = logging.getLogger("main")
 TAIL_SHORT = 0.22
 TAIL_LONG = 0.45
 ARCHIVE_KEEP = 200
-TOPIC_TRIES = 3
+TOPIC_TRIES = 4
+TOPIC_REPEAT_DAYS = 14
+# Tek başına aynı konu sayılmayan genel sözcükler (kök hâlinde karşılaştırılır)
+GENERIC_WORDS = (
+    "insan dünya dünyadaki dünyanın küresel üretim türkiye amerika avrupa devlet ülke halk para fiyat kriz gün yıl zaman şey neden nasıl gerçek "
+    "tarih bilim teknoloji ekonomi büyük küçük yeni eski ilk son bir iki milyon olsaydı olurdu yükselir artar düşer "
+    "elindeki evdeki beyin beyni psikoloji etkiler değer hava ses su tamamen"
+)
 # Zamanlanmış işin yayın anından en az bu kadar önce başlaması gerekir (iş akışı zaman aşımları).
 PRODUCTION_LEAD = {"short": timedelta(minutes=45), "long": timedelta(minutes=90)}
 
@@ -171,6 +179,10 @@ class YetersizKaynak(RuntimeError):
     """Gerçekçi video için yeterli doğrulanmış kaynak yok."""
 
 
+class YetersizGorsel(RuntimeError):
+    """Video neredeyse tek görselden oluşuyor; kanala gönderilmez."""
+
+
 def _min_sources(cfg: dict[str, Any]) -> int:
     try:
         return max(1, int((cfg.get("content") or {}).get("min_sources", 2) or 2))
@@ -181,6 +193,47 @@ def _min_sources(cfg: dict[str, Any]) -> int:
 def _research(topic: str, cfg: dict[str, Any]) -> list[dict[str, Any]]:
     queries, queries_en = llm.suggest_source_queries(topic, cfg)
     return sources_mod.fetch_research(topic, cfg, queries=queries, queries_en=queries_en)
+
+
+def _topic_words(text: str) -> list[str]:
+    # "denizin altında" yer bildirir, altın madeni değil
+    text = re.sub(r"\baltında(n|ki)?\b", " ", str(text or ""), flags=re.I)
+    stop = {sources_mod._fold(w) for w in sources_mod._QUERY_STOPWORDS}
+    words = re.findall(r"[^\W\d_]+", sources_mod._fold(text))
+    return [w for w in words if len(w) >= 4 and w not in stop]
+
+
+def _same_word(a: str, b: str) -> bool:
+    """Ortak kökten sonra iki sözcükte de yalnız çekim eki kalıyorsa aynı sözcüktür (altın / altını / altına)."""
+    size = 0
+    while size < min(len(a), len(b)) and a[size] == b[size]:
+        size += 1
+    endings = {"", *sources_mod._SUFFIXES}
+    return size >= 4 and a[size:] in endings and b[size:] in endings
+
+
+def _repeated_subject(topic: str, st: dict[str, Any], now: datetime | None = None) -> str | None:
+    """Konunun ana sözcüğü son günlerde işlendiyse o sözcüğü döndür (ör. "altın")."""
+    since = (now or datetime.now(timezone.utc)) - timedelta(days=TOPIC_REPEAT_DAYS)
+    recent: list[str] = []
+    # uploads: yükleme olup sonraki adım çöktüyse konu yalnız orada kayıtlıdır
+    for video in [*(st.get("uploads") or []), *(st.get("videos") or [])]:
+        if video.get("dry_run"):
+            continue  # deneme yayına çıkmadı
+        try:
+            created = datetime.fromisoformat(str(video.get("created_at")))
+        except ValueError:
+            continue
+        if created.tzinfo and created >= since:
+            recent.append(str(video.get("topic") or ""))
+    generic = _topic_words(GENERIC_WORDS)
+    old = {w for text in recent for w in _topic_words(text)}
+    for word in _topic_words(topic):
+        if any(_same_word(word, g) for g in generic):
+            continue
+        if any(_same_word(word, o) for o in old):
+            return word
+    return None
 
 
 def _pick_sourced_topic(
@@ -194,7 +247,23 @@ def _pick_sourced_topic(
     trial = dict(st, used_topics=list(st.get("used_topics") or []))
     best: tuple[str, str, dict[str, Any], list[dict[str, Any]]] | None = None
     for attempt in range(1, TOPIC_TRIES + 1):
-        topic, source, meta = _pick_topic(args, trial, cfg, kind, "realistic")
+        # Trend hep aynı konuyu dayatıyorsa son denemede hazır konu kuyruğuna geç.
+        use_cfg = cfg if attempt < TOPIC_TRIES else {**cfg, "trends": {**(cfg.get("trends") or {}), "enabled": False}}
+        topic, source, meta = _pick_topic(args, trial, use_cfg, kind, "realistic")
+        if source != "manual":
+            repeated = _repeated_subject(topic, st)
+            if repeated and attempt == TOPIC_TRIES:
+                fresh = next((t for t in state_mod.load_topic_queue()
+                              if t not in trial["used_topics"] and not _repeated_subject(t, st)), None)
+                if fresh:
+                    topic, source, meta = fresh, "queue", {}
+                else:
+                    log.warning("Tekrar etmeyen konu kalmadı, '%s' kullanılıyor (topics.yaml'a konu ekle).", topic)
+            elif repeated:
+                log.info("Konu denemesi %d: '%s' atlandı, '%s' son %d günde işlendi",
+                         attempt, topic, repeated, TOPIC_REPEAT_DAYS)
+                trial["used_topics"].append(topic)
+                continue
         research = _research(topic, cfg)
         log.info("Konu denemesi %d: '%s' -> %d ilgili kaynak", attempt, topic, len(research))
         if best is None or len(research) > len(best[3]):
@@ -278,7 +347,7 @@ def _thumbnail_background(
 
     Öncelik: AI görsel -> stok video karesi -> yazı kartı (bulanıklaştırılır).
     """
-    for source in ("ai", "stock"):
+    for source in ("photo", "ai", "stock"):
         for visual in scene_visuals:
             if visual.get("source") != source:
                 continue
@@ -450,6 +519,16 @@ def run(args: argparse.Namespace) -> int:
             raise YetersizKaynak(message + " content.require_min_sources açık: video yayına gönderilmedi.")
         log.warning("%s Kaynak durumu açıklamada belirtilecek.", message)
         script["sources_insufficient"] = True
+    if script.get("unverified_numbers"):
+        message = "Kaynaklarda bulunmayan sayılar kaldı: " + ", ".join(script["unverified_numbers"]) + "."
+        if not args.dry_run:
+            raise YetersizKaynak(message + " Video YouTube'a gönderilmedi.")
+        log.warning("%s Gerçek çalışmada yüklenmezdi.", message)
+    if script.get("unresolved_errors"):
+        message = "Bilgi denetimi geçilemedi: " + " | ".join(script["unresolved_errors"])[:400]
+        if not args.dry_run:
+            raise YetersizKaynak(message + " Video YouTube'a gönderilmedi.")
+        log.warning("%s Gerçek çalışmada yüklenmezdi.", message)
     (workdir / "script.json").write_text(
         json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8"
     )
@@ -463,6 +542,15 @@ def run(args: argparse.Namespace) -> int:
     tail = TAIL_SHORT if kind == "short" else TAIL_LONG
     voice_fx_on = bool((cfg.get("voice_fx") or {}).get("enabled", True))
 
+    # Anlatıcı sesi tüm video için baştan üretilir; olmazsa her sahne edge-tts ile okunur
+    narrated = None
+    if channel.get("gemini_voice") and env("GEMINI_API_KEY"):
+        narrated = gemini_tts.synthesize_scenes(
+            [scene["narration"].strip() for scene in script["scenes"]], str(channel["gemini_voice"]), scenes_dir
+        )
+        if narrated:
+            tail = min(tail, 0.12)  # sahne sonundaki doğal es zaten kayıtta
+
     # --------------------------------------------------------- sahne döngüsü
     scene_words: list[list[tuple[float, float, str]]] = []
     scene_audio: list[Path] = []
@@ -471,21 +559,25 @@ def run(args: argparse.Namespace) -> int:
     scene_visuals: list[dict[str, Any]] = []
     scene_durations: list[float] = []
 
+    builder = shots.ShotBuilder(cfg, kind, width, height, fps, scenes_dir, len(script["scenes"]))
     total_scenes = len(script["scenes"])
     for index, scene in enumerate(script["scenes"]):
         log.info("--- Sahne %d/%d ---", index + 1, total_scenes)
 
         text = scene["narration"].strip()
         audio_path = scenes_dir / f"scene-{index:02d}.wav"
-        words = tts.synthesize(
-            text,
-            voice,
-            rate,
-            audio_path,
-            language=language,
-            pitch=pitch,
-            cfg=cfg,
-        )
+        if narrated:
+            audio_path, words = narrated[index]
+        else:
+            words = tts.synthesize(
+                text,
+                voice,
+                rate,
+                audio_path,
+                language=language,
+                pitch=pitch,
+                cfg=cfg,
+            )
         if voice_fx_on:
             fx_path = scenes_dir / f"scene-{index:02d}-fx.wav"
             audio_path = audiofx.apply_voice_fx(audio_path, fx_path, cfg)
@@ -496,16 +588,26 @@ def run(args: argparse.Namespace) -> int:
             word_count = len(text.split())
             log.info("Ses: %.1fs (%d kelime)", audio_duration, word_count)
 
-        visual = visuals.fetch_scene_visual(scene, index, width, height, scenes_dir, cfg)
-        clip_path = scenes_dir / f"clip-{index:02d}.mp4"
-        assemble.build_scene_clip(visual, clip_duration, clip_path, width, height, fps, index)
+        clips, used = builder.build_scene(scene, words, clip_duration, index)
 
         scene_words.append(words)
         scene_audio.append(audio_path)
         scene_tails.append(tail)
-        scene_clips.append(clip_path)
-        scene_visuals.append(visual)
+        scene_clips.extend(clips)
+        scene_visuals.extend(used)
         scene_durations.append(clip_duration)
+
+    script["photo_credits"] = builder.credits
+    # Fotoğraf atıfları planlardan sonra belli olur; deneme çıktısında da bulunsun.
+    (workdir / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
+    share = builder.top_share()
+    log.info("Planlar: %d klip %s | en çok görünen görsel: %%%d", len(scene_clips), builder.stats, round(share * 100))
+    limit = float(((cfg.get("visuals") or {}).get("max_visual_share") or {}).get(kind, 0.25))
+    if share > limit:
+        message = f"Görsel çeşitliliği yetersiz: tek görsel videonun %{share * 100:.0f}'ini kaplıyor (sınır %{limit * 100:.0f})."
+        if not args.dry_run:
+            raise YetersizGorsel(message + " Video YouTube'a gönderilmedi.")
+        log.warning("%s Gerçek çalışmada yüklenmezdi.", message)
 
     # Zaman çizelgesi
     scene_starts: list[float] = []
@@ -589,7 +691,7 @@ def run(args: argparse.Namespace) -> int:
     else:
         video_id = upload.upload_video(final_video, script, kind, cfg, publish_iso, thumb_path)
         # Hemen kaydet: aşağıdaki yedekleme/arşiv adımı çökerse yedek saat aynı videoyu yinelemesin.
-        state_mod.record_upload(st, kind, video_id, publish_iso)
+        state_mod.record_upload(st, kind, video_id, publish_iso, topic)
         state_mod.save_state(st)
 
     # ---------------------------------------------------- bulut arşivi + Drive

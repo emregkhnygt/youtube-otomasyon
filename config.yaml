@@ -10,7 +10,10 @@ channel:
   niche: "insanların merak ettiği her şey: bilim, teknoloji, tarih, psikoloji, doğa, gizemler, ekonomi, kültür ve bilim kurgu"
   language: "tr-TR"
 
-  # Türkçe sesler:
+  # Anlatıcı: Gemini sesi (ücretsiz, günlük kotası düşük). Alınamazsa aşağıdaki yedek ses okur.
+  gemini_voice: "Fenrir"
+
+  # Yedek Türkçe sesler (edge-tts):
   #   tr-TR-EmelNeural   -> kadın, sıcak ve akıcı (hikaye anlatımı için önerilen)
   #   tr-TR-AhmetNeural  -> erkek, sıcak ve net
   voice: "tr-TR-EmelNeural"
@@ -19,7 +22,7 @@ channel:
   pitch: "+0Hz"
 
   # Konuşma hızı. Shorts için "+8%" enerjik durur, uzun video için "+0%".
-  voice_rate_short: "+8%"
+  voice_rate_short: "+14%"
   voice_rate_long: "+0%"
 
   # YouTube kategori kimlikleri:
@@ -49,8 +52,9 @@ voice_fx:
 #   fiction   : HAYAL ÜRÜNÜ — bilim kurgu / fantastik / "ya olsaydı" kurgusu (açıklamada kurgu notu)
 #   story     : HİKÂYE SERİSİ — önceki bölümleri otomatik hatırlar, kaldığı yerden devam eder
 content:
-  type: "auto"
-  # Gerçekçi modda hedeflenen en az doğrulanmış kaynak. Bulunamazsa en çok 3 farklı konu denenir.
+  # Kanal öğretici: kurgu yalnız elle seçilince üretilir ("auto" bazen bilim kurgu seçer).
+  type: "realistic"
+  # Gerçekçi modda hedeflenen en az doğrulanmış kaynak. Bulunamazsa en çok 4 farklı konu denenir.
   min_sources: 2
   # true: yine de yeterli kaynak yoksa video o gün YouTube'a yüklenmez, iş hata verir.
   # false: video yayınlanır, kaynak durumu açıklamada belirtilir.
@@ -124,6 +128,14 @@ visuals:
   # Ücretsiz POLLINATIONS_API_KEY ortam değişkeni eklenirse kota beklemesi tamamen kalkar.
   ai_min_interval_seconds: 50
   ai_max_attempts: 5
+  # Görsel en geç bu kadar saniyede bir değişir (plan süresi).
+  shot_seconds: {short: 2.8, long: 5.0}
+  # Video başına en çok AI görsel; her biri ücretsiz katmanda ~50 sn üretim süresi ekler.
+  max_ai_images: {short: 8, long: 14}
+  # Tek bir görsel videonun en çok bu kadarını kaplayabilir. Aşılırsa video YouTube'a yüklenmez.
+  max_visual_share: {short: 0.25, long: 0.12}
+  # Telifsiz gerçek fotoğraf (Openverse / Wikimedia Commons; PD, CC0 ve CC BY). Atıf açıklamaya yazılır.
+  photos_enabled: true
   pexels_enabled: true
   # Pexels yoksa veya sonuç bulunamazsa otomatik olarak AI görsele düşer.
 
@@ -142,10 +154,13 @@ subtitles:
   # Shorts'ta kelime öbeği başına kelime sayısı
   short_chunk_words: 3
   long_chunk_words: 7
-  short_font_size: 78
+  short_font_size: 104
   long_font_size: 54
 
 upload:
+  # true: video kanala GİZLİ yüklenir ve kendiliğinden yayına çıkmaz; izleyip YouTube Studio'dan sen yayınlarsın.
+  # false: video schedule bölümündeki saatte kendiliğinden yayınlanır.
+  manual_publish: true
   # publishAt ile zamanlanan yüklemede gizlilik "private" olmak zorunda.
   privacy_status: "private"
   add_shorts_hashtag: true

@@ -77,6 +77,7 @@ def test_ilgili_baslik_kabul(title, query):
         ("İsveç ekonomisi", "maaş artışı"),
         ("Altın Kelebek Ödülleri", "Altın"),
         ("Liman", "güvenli liman"),
+        ("Supply chain attack", "Supply chain"),
     ],
 )
 def test_ilgisiz_baslik_red(title, query):
@@ -234,3 +235,19 @@ def test_eksik_anahtar_uretimden_once_soylenir(monkeypatch):
     monkeypatch.setattr(main, "_pick_sourced_topic", lambda *_: pytest.fail("üretim başladı"))
     with pytest.raises(RuntimeError, match="YOUTUBE_REFRESH_TOKEN"):
         main.run(run_args())
+
+
+def test_deneme_calismasi_konu_tekrari_sayilmaz():
+    from datetime import datetime, timezone
+    from src import main as m
+    now = datetime.now(timezone.utc)
+    kayit = {"created_at": now.isoformat(), "topic": "İsviçre saatleri nasıl doğdu?"}
+    assert m._repeated_subject("İsviçre saatleri neden pahalı?", {"videos": [kayit]}, now)
+    assert not m._repeated_subject("İsviçre saatleri neden pahalı?", {"videos": [{**kayit, "dry_run": True}]}, now)
+
+
+def test_yukleme_sonrasi_cokse_de_konu_tekrarlanmaz():
+    from src import main as m, state
+    st: dict = {}
+    state.record_upload(st, "short", "v1", "2026-12-23T15:30:00.000Z", "İsviçre saatleri nasıl doğdu?")
+    assert m._repeated_subject("İsviçre saatleri neden pahalı?", st)

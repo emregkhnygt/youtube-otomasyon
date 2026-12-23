@@ -224,6 +224,9 @@ def build_description(script: dict[str, Any], kind: str, cfg: dict[str, Any]) ->
                 lines.append(f"{index}. {title}{meta}: {url}")
             parts.append("\n".join(lines))
 
+    # CC BY fotoğraflar yazar adı ve bağlantı ister
+    credits = [str(c).strip() for c in script.get("photo_credits") or [] if str(c).strip()]
+
     # show_sources kapalı olsa da izleyici kaynak eksikliğini bilmeli
     if mode == "realistic" and script.get("sources_insufficient"):
         parts.append(
@@ -240,14 +243,17 @@ def build_description(script: dict[str, Any], kind: str, cfg: dict[str, Any]) ->
         parts.append("Bu bir hikâye serisidir; olaylar ve karakterler kurgudur.")
 
     hashtags = build_hashtags(script, kind, cfg)
-    hashtag_line = " ".join(hashtags)
+    # Atıflar ve etiketler sona eklenir; açıklama uzarsa kısalan gövde olur, atıf değil
+    footer = "\n\n".join(
+        part for part in ("Fotoğraflar:\n" + "\n".join(credits) if credits else "", " ".join(hashtags)) if part
+    )
     body = "\n\n".join(parts).strip()
     limit = 4900
-    if hashtag_line:
-        room = limit - len(hashtag_line) - 2
+    if footer:
+        room = limit - len(footer) - 2
         if len(body) > room:
             body = body[: max(0, room - 1)].rstrip() + "…"
-        return "\n\n".join(part for part in (body, hashtag_line) if part)
+        return "\n\n".join(part for part in (body, footer) if part)
     return body[:limit]
 
 
@@ -307,6 +313,11 @@ def build_title(script: dict[str, Any], kind: str, cfg: dict[str, Any]) -> str:
     return title[:100]
 
 
+def waits_for_approval(cfg: dict[str, Any]) -> bool:
+    """Video gizli yüklenip kanal sahibinin yayınlamasını mı bekleyecek?"""
+    return bool((cfg.get("upload") or {}).get("manual_publish", False))
+
+
 def upload_video(
     video_path: Path,
     script: dict[str, Any],
@@ -339,6 +350,9 @@ def upload_video(
         },
     }
 
+    if waits_for_approval(cfg):
+        del body["status"]["publishAt"]  # zaman verilmezse video, sahibi yayınlayana dek gizli kalır
+
     from googleapiclient.http import MediaFileUpload
 
     media = MediaFileUpload(
@@ -358,7 +372,10 @@ def upload_video(
             log.info("Yükleme: %%%.0f", status.progress() * 100)
 
     video_id = response["id"]
-    log.info("Yüklendi: https://youtu.be/%s — yayın zamanı: %s", video_id, publish_at_utc)
+    if waits_for_approval(cfg):
+        log.info("GİZLİ yüklendi, onay bekliyor: https://studio.youtube.com/video/%s/edit", video_id)
+    else:
+        log.info("Yüklendi: https://youtu.be/%s — yayın zamanı: %s", video_id, publish_at_utc)
 
     if thumbnail_path and thumbnail_path.exists():
         try:

@@ -7,12 +7,15 @@ video üretimi hiçbir zaman tek bir servise bağlı kalmaz.
 from __future__ import annotations
 
 import hashlib
+import html
 import logging
 import math
 import random
+import re
 import textwrap
 import threading
 import time
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -26,6 +29,7 @@ log = logging.getLogger(__name__)
 
 POLLINATIONS = "https://image.pollinations.ai/prompt/{prompt}"
 PEXELS_VIDEO = "https://api.pexels.com/videos/search"
+PIXABAY_VIDEO = "https://pixabay.com/api/videos/"
 
 # Pollinations ücretsiz katmanı: ağ (IP) başına 45 saniyede 1 görsel.
 # İstekler bu aralıkla sıraya sokulur; aksi halde 2. görselden itibaren 402 FREE_LIMIT gelir.
@@ -145,8 +149,8 @@ def ai_image(
     biterse hata fırlatır (çağıran stok videoya ya da yazı kartına düşer).
     """
     style = (
-        ", cinematic lighting, shallow depth of field, high detail, "
-        "professional color grading, no text, no watermark"
+        ", bright clear lighting, vivid natural colors, one clear subject, sharp focus, "
+        "documentary photography, high detail, no text, no letters, no watermark"
     )
     full_prompt = (prompt + style).strip()
     seed = int(hashlib.sha256(full_prompt.encode()).hexdigest()[:8], 16) % 1_000_000
@@ -226,69 +230,249 @@ def ai_image(
 
 
 # --------------------------------------------------------------------------
-# Stok video (Pexels — ücretsiz API anahtarı)
+# Stok video (Pexels / Pixabay — ücretsiz API anahtarı)
 # --------------------------------------------------------------------------
 
-def stock_clip(query: str, width: int, height: int, out_path: Path) -> Path | None:
-    """Pexels'ten uygun bir stok video indir. Bulunamazsa None."""
+def _pexels_videos(query: str, width: int, height: int) -> list[tuple[str, str]]:
+    """(kimlik, indirme bağlantısı) listesi, ilgi sırasında."""
     api_key = env("PEXELS_API_KEY")
-    if not api_key or not query:
-        return None
-
-    orientation = "portrait" if height > width else "landscape"
-    try:
-        resp = requests.get(
-            PEXELS_VIDEO,
-            params={
-                "query": query,
-                "orientation": orientation,
-                "per_page": 20,
-                "size": "medium",
-            },
-            headers={"Authorization": api_key},
-            timeout=60,
-        )
-        resp.raise_for_status()
-        videos = resp.json().get("videos", [])
-    except Exception as exc:  # noqa: BLE001
-        log.warning("Pexels araması başarısız (%s): %s", query, exc)
-        return None
-
-    if not videos:
-        log.info("Pexels sonuç yok: %s", query)
-        return None
-
-    # Yeterince uzun ve yüksek çözünürlüklü ilk 5 adayı karıştır
-    candidates = []
-    for video in videos:
-        if video.get("duration", 0) < 4:
+    if not api_key:
+        return []
+    resp = requests.get(
+        PEXELS_VIDEO,
+        params={
+            "query": query,
+            "orientation": "portrait" if height > width else "landscape",
+            "per_page": 20,
+            "size": "medium",
+        },
+        headers={"Authorization": api_key},
+        timeout=60,
+    )
+    resp.raise_for_status()
+    out = []
+    for video in resp.json().get("videos", []):
+        files = [f for f in video.get("video_files", []) if (f.get("height") or 0) >= 720 and f.get("link")]
+        if video.get("duration", 0) < 4 or not files:
             continue
-        files = [f for f in video.get("video_files", []) if (f.get("height") or 0) >= 720]
-        if not files:
-            continue
-        files.sort(key=lambda f: abs((f.get("height") or 0) - height))
-        candidates.append(files[0])
+        best = min(files, key=lambda f: abs((f.get("height") or 0) - height))
+        out.append((f"pexels:{video.get('id')}", best["link"]))
+    first = out[:5]  # sonuçlar ilgi sırasında gelir
+    random.shuffle(first)
+    return first + out[5:]
 
-    if not candidates:
+
+def _pixabay_videos(query: str, width: int, height: int) -> list[tuple[str, str]]:
+    """Pixabay çoğunlukla yatay video verir; dikey videoda önce dikeyler, kalanı ortadan kırpılır."""
+    api_key = env("PIXABAY_API_KEY")
+    if not api_key:
+        return []
+    resp = requests.get(
+        PIXABAY_VIDEO,
+        params={"key": api_key, "q": (" ".join(re.findall(r"[^\W\d_]+", query)) or query)[:100], "video_type": "film", "safesearch": "true", "per_page": 20},
+        timeout=60,
+    )
+    if resp.status_code != 200:
+        # raise_for_status hatası adresi, dolayısıyla anahtarı da yazardı
+        raise RuntimeError(f"HTTP {resp.status_code}")
+    out: list[tuple[int, bool, str, str]] = []
+    wanted = {w.rstrip("s") for w in re.findall(r"[a-z]{3,}", query.lower())}
+    for video in resp.json().get("hits", []):
+        # Pixabay sözcüklerin birini bile tutmayan video da döndürüyor ("watch factory" -> marangoz)
+        tags = {w.rstrip("s") for w in re.findall(r"[a-z]{3,}", str(video.get("tags") or "").lower())}
+        hits = sum(any(t.startswith(w) and len(t) - len(w) <= 3 for t in tags) for w in wanted)
+        if wanted and not hits:
+            continue
+        files = [
+            f for f in (video.get("videos") or {}).values()
+            if f.get("url") and min(f.get("width") or 0, f.get("height") or 0) >= 720
+        ]
+        if video.get("duration", 0) < 4 or not files:
+            continue
+        best = min(files, key=lambda f: abs(min(f["width"], f["height"]) - 1080))
+        wrong_way = (best["height"] > best["width"]) != (height > width)
+        out.append((-hits, wrong_way, f"pixabay:{video.get('id')}", best["url"]))
+    random.shuffle(out)  # eşit uygunluktakiler her videoda aynı sırayla gelmesin
+    out.sort(key=lambda item: item[:2])  # önce konuyla en çok örtüşen, sonra yönü uygun olan
+    return [(key, link) for _, _, key, link in out]
+
+
+def stock_clip(
+    query: str, width: int, height: int, out_path: Path, used: set[str] | None = None
+) -> Path | None:
+    """Pexels veya Pixabay'den uygun bir stok video indir; `used` içindekiler tekrar seçilmez."""
+    if not query:
         return None
-
-    random.shuffle(candidates)
-    for file_info in candidates[:3]:
-        link = file_info.get("link")
-        if not link:
-            continue
+    used = set() if used is None else used
+    for name, search in (("Pexels", _pexels_videos), ("Pixabay", _pixabay_videos)):
         try:
-            log.info("Stok video indiriliyor: %s", query)
-            with requests.get(link, stream=True, timeout=180) as resp:
-                resp.raise_for_status()
-                with out_path.open("wb") as fh:
-                    for chunk in resp.iter_content(chunk_size=1 << 16):
-                        fh.write(chunk)
-            if out_path.stat().st_size > 100_000:
-                return out_path
+            found = search(query, width, height)
         except Exception as exc:  # noqa: BLE001
-            log.warning("Stok video indirilemedi: %s", exc)
+            reason = str(exc) if isinstance(exc, RuntimeError) else type(exc).__name__
+            log.warning("%s araması başarısız (%s): %s", name, query, reason)
+            continue
+        candidates = [item for item in found if item[0] not in used]
+        for key, link in candidates[:3]:
+            try:
+                log.info("Stok video indiriliyor (%s): %s", name, query)
+                with requests.get(link, stream=True, timeout=180) as resp:
+                    resp.raise_for_status()
+                    with out_path.open("wb") as fh:
+                        for chunk in resp.iter_content(chunk_size=1 << 16):
+                            fh.write(chunk)
+                if out_path.stat().st_size > 100_000:
+                    used.add(key)
+                    return out_path
+            except Exception as exc:  # noqa: BLE001
+                log.warning("Stok video indirilemedi: %s", exc)
+    return None
 
+
+# --------------------------------------------------------------------------
+# Telifsiz gerçek fotoğraf (Openverse -> Wikimedia Commons, anahtar gerektirmez)
+# --------------------------------------------------------------------------
+
+OPENVERSE = "https://api.openverse.org/v1/images/"
+COMMONS = "https://commons.wikimedia.org/w/api.php"
+PHOTO_UA = {"User-Agent": "youtube-otomasyon/1.0 (https://github.com/emregkhnygt/youtube-otomasyon)"}
+_photo_off: set[str] = set()  # kotası dolan servis bu çalışmada yeniden denenmez
+
+
+def _plain(text: Any) -> str:
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", str(text or ""))).split())
+
+
+def _photo_get(service: str, url: str, params: dict[str, Any]) -> dict[str, Any]:
+    if service in _photo_off:
+        return {}
+    for attempt in range(3):
+        resp = requests.get(url, params=params, headers=PHOTO_UA, timeout=25)
+        if resp.status_code == 200:
+            return resp.json()
+        wait = resp.headers.get("Retry-After", "")
+        if resp.status_code not in (429, 503) or (wait.isdigit() and int(wait) > 30):
+            break
+        time.sleep(int(wait) if wait.isdigit() else 4 * (attempt + 1))
+    _photo_off.add(service)
+    log.warning("%s yanıt vermiyor (HTTP %s), bu videoda atlanacak", service, resp.status_code)
+    return {}
+
+
+def _openverse_photos(query: str) -> list[dict[str, Any]]:
+    data = _photo_get("Openverse", OPENVERSE, {
+        "q": query, "license": "cc0,pdm,by", "category": "photograph", "size": "large",
+        "mature": "false", "page_size": 15,
+    })
+    out = []
+    for item in data.get("results") or []:
+        licence = str(item.get("license") or "").lower()
+        title, author = _plain(item.get("title")), _plain(item.get("creator"))
+        version = str(item.get("license_version") or "4.0")
+        terms = item.get("license_url") or f"https://creativecommons.org/licenses/by/{version}/"
+        credit = f"{title[:60]} / {author[:40]} (CC BY {version}: {terms}) {item.get('foreign_landing_url') or ''}"
+        out.append({
+            "url": item.get("url"), "title": title, "width": item.get("width") or 0, "height": item.get("height") or 0,
+            "credit": " ".join(credit.split()) if licence == "by" else "",
+            "tags": " ".join(str(t.get("name") or "") for t in item.get("tags") or []),
+        })
+    return out
+
+
+def _commons_photos(query: str) -> list[dict[str, Any]]:
+    data = _photo_get("Wikimedia Commons", COMMONS, {
+        "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 15,
+        "gsrsearch": f"{query} filetype:bitmap", "prop": "imageinfo",
+        "iiprop": "url|size|extmetadata", "iiurlwidth": 1600,
+    })
+    pages = sorted(((data.get("query") or {}).get("pages") or {}).values(), key=lambda p: p.get("index", 99))
+    out = []
+    for page in pages:
+        info = (page.get("imageinfo") or [{}])[0]
+        meta = info.get("extmetadata") or {}
+        licence = _plain((meta.get("LicenseShortName") or {}).get("value"))
+        public = licence.lower().startswith(("public domain", "cc0", "pd"))
+        # BY-SA videonun tamamına koşul getirebilir; yalnız PD / CC0 / CC BY alınır
+        if not public and not re.fullmatch(r"cc by \d\.\d.*", licence.lower()):
+            continue
+        title = re.sub(r"^File:|\.\w+$", "", str(page.get("title") or ""))
+        author = _plain((meta.get("Artist") or {}).get("value"))
+        version = re.search(r"\d\.\d", licence)
+        terms = _plain((meta.get("LicenseUrl") or {}).get("value")) or (
+            f"https://creativecommons.org/licenses/by/{version.group()}/" if version else ""
+        )
+        out.append({
+            "url": info.get("thumburl") or info.get("url"), "title": title,
+            "width": info.get("width") or 0, "height": info.get("height") or 0,
+            "credit": "" if public else f"{title[:60]} / {author[:40]} ({licence}: {terms}) {info.get('descriptionurl') or ''}".strip(),
+            "tags": _plain((meta.get("ImageDescription") or {}).get("value"))[:400],
+        })
+    return out
+
+
+def photo_matches(query: str, title: str, tags: str) -> bool:
+    """Fotoğraf aranan şeyi mi gösteriyor? Yalnız etikette geçen yer/yıl yetmez.
+
+    "New York 1933" araması, etiketinde New York ve 1933 geçen bir zeplin fotoğrafı getirmişti.
+    """
+    needles = [w for w in re.findall(r"[a-z0-9]+", query.lower()) if len(w) > 2]
+    subject = [w for w in needles if not w.isdigit()]
+    if not subject:
+        return False
+
+    def found(word: str, text: str) -> bool:
+        return re.search(rf"\b{re.escape(word.rstrip('s'))}", text) is not None
+
+    title, everything = title.lower(), f"{title} {tags}".lower()
+    hits = sum(1 for word in needles if found(word, everything))
+    return hits >= min(2, len(needles)) and any(found(word, title) for word in subject)
+
+
+def free_photo(query: str, out_path: Path, used: set[str]) -> dict[str, Any] | None:
+    """Aramayla gerçekten örtüşen, yeniden kullanıma açık bir fotoğraf indir.
+
+    Uzun aramalar arşivde sonuç vermiyor; bulunamazsa ilk iki sözcükle yeniden denenir.
+    """
+    query = " ".join(unicodedata.normalize("NFKD", query).encode("ascii", "ignore").decode().split())
+    words = query.split()
+    for attempt in dict.fromkeys([query, " ".join(words[:2])]):
+        found = _find_photo(attempt, out_path, used)
+        if found:
+            return found
+    log.info("Fotoğraf bulunamadı: %s", query)
+    return None
+
+
+def _find_photo(query: str, out_path: Path, used: set[str]) -> dict[str, Any] | None:
+    for search in (_openverse_photos, _commons_photos):
+        try:
+            candidates = search(query)
+        except Exception as exc:  # noqa: BLE001
+            log.warning("Fotoğraf araması başarısız (%s): %s", query, exc)
+            continue
+        for photo in candidates:
+            url = str(photo.get("url") or "")
+            if not url or url in used or min(photo["width"], photo["height"]) < 700:
+                continue
+            if not photo_matches(query, photo["title"], photo["tags"]):
+                continue
+            used.add(url)
+            try:
+                resp = requests.get(url, headers=PHOTO_UA, timeout=60)
+                resp.raise_for_status()
+                out_path.write_bytes(resp.content)
+                with Image.open(out_path) as img:
+                    img = img.convert("RGB")
+                    # Belge taraması, logo ve çizimler: neredeyse tek renk zemin
+                    small = img.resize((64, 64))
+                    common = max(count for count, _ in small.quantize(16).getcolors())
+                    if common > 64 * 64 * 0.6:
+                        continue
+                    img.thumbnail((2400, 2400))
+                    img.save(out_path, "JPEG", quality=93)
+                log.info("Fotoğraf: '%s' -> %s", query, photo["title"][:70])
+                return {"path": out_path, "credit": photo["credit"]}
+            except Exception as exc:  # noqa: BLE001
+                log.info("Fotoğraf indirilemedi (%s): %s", url[:70], exc)
     return None
 
 
