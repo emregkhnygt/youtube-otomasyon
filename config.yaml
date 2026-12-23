@@ -10,7 +10,10 @@ channel:
   niche: "insanların merak ettiği her şey: bilim, teknoloji, tarih, psikoloji, doğa, gizemler, ekonomi, kültür ve bilim kurgu"
   language: "tr-TR"
 
-  # Türkçe sesler:
+  # Anlatıcı: Gemini sesi (ücretsiz, günlük kotası düşük). Alınamazsa aşağıdaki yedek ses okur.
+  gemini_voice: "Fenrir"
+
+  # Yedek Türkçe sesler (edge-tts):
   #   tr-TR-EmelNeural   -> kadın, sıcak ve akıcı (hikaye anlatımı için önerilen)
   #   tr-TR-AhmetNeural  -> erkek, sıcak ve net
   voice: "tr-TR-EmelNeural"

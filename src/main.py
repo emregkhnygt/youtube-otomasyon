@@ -23,7 +23,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from . import assemble, audiofx, llm, music, shots, subtitles, thumbnail, trends, tts, upload
+from . import assemble, audiofx, gemini_tts, llm, music, shots, subtitles, thumbnail, trends, tts, upload
 from . import sources as sources_mod
 from . import state as state_mod
 from . import storage as storage_mod
@@ -534,6 +534,15 @@ def run(args: argparse.Namespace) -> int:
     tail = TAIL_SHORT if kind == "short" else TAIL_LONG
     voice_fx_on = bool((cfg.get("voice_fx") or {}).get("enabled", True))
 
+    # Anlatıcı sesi tüm video için baştan üretilir; olmazsa her sahne edge-tts ile okunur
+    narrated = None
+    if channel.get("gemini_voice") and env("GEMINI_API_KEY"):
+        narrated = gemini_tts.synthesize_scenes(
+            [scene["narration"].strip() for scene in script["scenes"]], str(channel["gemini_voice"]), scenes_dir
+        )
+        if narrated:
+            tail = min(tail, 0.12)  # sahne sonundaki doğal es zaten kayıtta
+
     # --------------------------------------------------------- sahne döngüsü
     scene_words: list[list[tuple[float, float, str]]] = []
     scene_audio: list[Path] = []
@@ -549,15 +558,18 @@ def run(args: argparse.Namespace) -> int:
 
         text = scene["narration"].strip()
         audio_path = scenes_dir / f"scene-{index:02d}.wav"
-        words = tts.synthesize(
-            text,
-            voice,
-            rate,
-            audio_path,
-            language=language,
-            pitch=pitch,
-            cfg=cfg,
-        )
+        if narrated:
+            audio_path, words = narrated[index]
+        else:
+            words = tts.synthesize(
+                text,
+                voice,
+                rate,
+                audio_path,
+                language=language,
+                pitch=pitch,
+                cfg=cfg,
+            )
         if voice_fx_on:
             fx_path = scenes_dir / f"scene-{index:02d}-fx.wav"
             audio_path = audiofx.apply_voice_fx(audio_path, fx_path, cfg)
