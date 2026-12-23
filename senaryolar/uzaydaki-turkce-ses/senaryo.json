@@ -1,0 +1,465 @@
+{
+ "title": "Uzaydaki Türkçe Ses Kime Ait? Söyleyen Türk Bile Değil",
+ "topic": "Voyager altın plağındaki Türkçe selam kime ait?",
+ "description": "Voyager'ın altın plağında bir Türkçe selam var: Sabah şerifleriniz hayrolsun. Bu sesin İstanbul'daki bir okuldan yıldızların arasına uzanan gerçek hikâyesi.",
+ "hashtags": [
+  "#uzay",
+  "#voyager",
+  "#nasa",
+  "#türkçe",
+  "#keşfet",
+  "#bilgi",
+  "#ilginçbilgiler"
+ ],
+ "tags": [
+  "voyager",
+  "altın plak",
+  "uzaydaki türkçe mesaj",
+  "sabah şerifleriniz hayrolsun",
+  "peter ian kuniholm",
+  "carl sagan",
+  "ann druyan",
+  "nasa",
+  "voyager 1",
+  "ışık günü",
+  "uzay belgeseli",
+  "soluk mavi nokta",
+  "behçet kemal çağlar",
+  "robert kolej"
+ ],
+ "sources": [
+  {
+   "title": "Voyager 1 — Bir ışık günü uzakta",
+   "url": "https://science.nasa.gov/mission/voyager/voyager-1/",
+   "publisher": "NASA"
+  },
+  {
+   "title": "Images on the Golden Record",
+   "url": "https://science.nasa.gov/mission/voyager/golden-record-contents/images/",
+   "publisher": "NASA"
+  },
+  {
+   "title": "Voyager at 30: The Golden Record",
+   "url": "https://science.nasa.gov/missions/voyager-program/voyager-at-30-the-golden-record/",
+   "publisher": "NASA"
+  },
+  {
+   "title": "Uzaydaki Türkçe selamın sırrı",
+   "url": "https://www.cumhuriyet.com.tr/haber/uzaydaki-turkce-selamin-sirri-sabah-serifleriniz-hayir-olsun-864521",
+   "publisher": "Cumhuriyet"
+  },
+  {
+   "title": "Carl Sagan And Ann Druyan's Ultimate Mix Tape",
+   "url": "https://www.npr.org/2010/02/12/123534818/carl-sagan-and-ann-druyans-ultimate-mix-tape",
+   "publisher": "NPR"
+  },
+  {
+   "title": "Voyager Golden Record",
+   "url": "https://en.wikipedia.org/wiki/Voyager_Golden_Record",
+   "publisher": "Wikipedia"
+  }
+ ],
+ "evidence": [],
+ "photo_credits_extra": [
+  "Uzay fotoğrafları: NASA/JPL-Caltech (kamu malı)"
+ ],
+ "scenes": [
+  {
+   "text_overlay": "Uzaydaki Türkçe",
+   "source_note": "Kaynak: NASA",
+   "narration": "Şu anda Dünya'dan en uzakta duran cümlelerden biri Türkçe. Ve onu söyleyen adam Türk değil. İnsan elinden çıkmış hiçbir şeyin gitmediği bir yerde, altın bir plağın içinde saklı duruyor. Cümle şu: Sayın Türkçe bilen arkadaşlarımız, sabah şerifleriniz hayrolsun. Evet, uzaylılara böyle demişiz. Günaydın bile değil. Sabah şerifleriniz hayrolsun. Peki bu ses kimin? Oraya nasıl gitti? Ve onu bir gün gerçekten duyan olacak mı? Cevap için bir üniversite koridoruna gitmemiz lazım.",
+   "visual_type": "image",
+   "visual_prompt": "stars",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "photo",
+     "file": "yildizlararasi.jpg",
+     "cue": "Şu anda",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "photo",
+     "file": "arac2.jpg",
+     "cue": "İnsan elinden",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "photo",
+     "file": "plak.jpg",
+     "cue": "altın bir plağın",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "photo",
+     "file": "plak_etiket.jpg",
+     "cue": "Sayın Türkçe bilen",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "image",
+     "query": "stars galaxy",
+     "cue": "Evet uzaylılara",
+     "prompt": "bright spiral galaxy, wide view"
+    },
+    {
+     "type": "image",
+     "query": "library university",
+     "cue": "Cevap için",
+     "prompt": "sunlit old university corridor with arches, wide shot"
+    }
+   ]
+  },
+  {
+   "text_overlay": "Dönüşü olmayan yolculuk",
+   "source_note": "Kaynak: NASA",
+   "narration": "Yıl 1977. NASA iki uzay aracı hazırlıyor: Voyager 1 ve Voyager 2. Görevleri dev gezegenlerin yanından geçip fotoğraf çekmek. Ama bu araçlar geri dönmeyecek. İşleri bitince Güneş'ten uzaklaşıp sonsuza kadar gidecekler. O zaman şu fikir doğuyor: Madem gidiyorlar, yanlarına bir mektup koyalım. Belki bir gün biri bulur. İşi gökbilimci Carl Sagan'a veriyorlar. Eline de 1500 dolar bütçe ve altı hafta süre. Düşünsene. Bütün insanlığı anlatacaksın ama cebinde neredeyse hiçbir şey yok.",
+   "visual_type": "image",
+   "visual_prompt": "stars",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "photo",
+     "file": "kaporta.jpg",
+     "cue": "Yıl 1977",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "photo",
+     "file": "arac2.jpg",
+     "cue": "Voyager 1",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "photo",
+     "file": "hiz.jpg",
+     "cue": "geri dönmeyecek",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "image",
+     "query": "writing letter",
+     "cue": "mektup koyalım",
+     "prompt": "hands writing a letter with a fountain pen on a wooden desk, close-up"
+    },
+    {
+     "type": "card",
+     "card": "1500 dolar",
+     "card_sub": "insanlığı anlatmak için bütçe",
+     "cue": "1500 dolar",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "image",
+     "query": "crowd people city",
+     "cue": "Bütün insanlığı",
+     "prompt": "busy sunny city street full of people, wide shot"
+    }
+   ]
+  },
+  {
+   "text_overlay": "55 dilde merhaba",
+   "source_note": "Kaynak: NASA",
+   "narration": "Ekip bu mektubu kâğıda değil, altın kaplama bir plağa yazmaya karar veriyor. Bildiğin plak. İçine rüzgârı koyuyorlar, dalgayı, kuş sesini, bir bebeğin ağlamasını, bir öpücüğü. Üstüne doksan dakika müzik. Yüzden fazla da fotoğraf. Geriye en zor soru kalıyor: Merhaba'yı hangi dilde diyeceğiz? Tek dil seçseler olmaz. Onlar da 55 dilde selam toplamaya başlıyor. Ama vakit çok az. Bu yüzden Cornell Üniversitesi'nin içinde, o dili bilen kim varsa onu bulup mikrofonun başına oturtuyorlar.",
+   "visual_type": "image",
+   "visual_prompt": "stars",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "photo",
+     "file": "plak.jpg",
+     "cue": "Ekip bu",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "image",
+     "query": "ocean waves",
+     "cue": "dalgayı",
+     "prompt": "ocean waves crashing on rocks in daylight, wide shot"
+    },
+    {
+     "type": "image",
+     "query": "birds flying",
+     "cue": "kuş sesini",
+     "prompt": "flock of birds flying over a green field"
+    },
+    {
+     "type": "image",
+     "query": "vinyl record",
+     "cue": "doksan dakika",
+     "prompt": "vinyl record spinning on a turntable, close-up"
+    },
+    {
+     "type": "card",
+     "card": "55 dil",
+     "card_sub": "tek bir merhaba",
+     "cue": "55 dilde",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "image",
+     "query": "microphone studio",
+     "cue": "mikrofonun",
+     "prompt": "vintage studio microphone, close-up, warm light"
+    }
+   ]
+  },
+  {
+   "text_overlay": "Koridordaki adam",
+   "source_note": "Kaynak: Cumhuriyet, 2017",
+   "narration": "İşte o binanın koridorunda Peter Kuniholm adında bir arkeolog yürüyor. Bölüm başkanı onu görüp soruyor: Sen Türkçe konuşuyordun, değil mi? Evet, konuşuyor. Çünkü babasının işi yüzünden daha çocukken Ankara'ya gelmiş. Büyüyünce de İstanbul'da, Robert Kolej'de İngilizce öğretmenliği yapmış. Orada bir öğretmen arkadaşı varmış: şair Behçet Kemal Çağlar. Çağlar onu şöyle selamlarmış: Sabah şerifleriniz hayrolsun. Yıllar sonra Amerika'da mikrofonun başına geçince, Kuniholm'un aklına işte o selam geliyor.",
+   "visual_type": "image",
+   "visual_prompt": "long bright university hallway with wooden doors, wide shot",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "image",
+     "query": "library university",
+     "cue": "İşte o",
+     "prompt": "long bright university hallway with wooden doors, wide shot"
+    },
+    {
+     "type": "image",
+     "query": "archaeology excavation",
+     "cue": "arkeolog",
+     "prompt": "archaeologist brushing dust from ancient pottery, close-up"
+    },
+    {
+     "type": "image",
+     "query": "ankara turkey",
+     "cue": "Ankara'ya",
+     "prompt": "old street in Ankara with the castle on the hill, sunny day"
+    },
+    {
+     "type": "image",
+     "query": "istanbul bosphorus",
+     "cue": "İstanbul'da",
+     "prompt": "Bosphorus with ferries and seagulls, Istanbul, sunny day"
+    },
+    {
+     "type": "image",
+     "query": "tea turkish",
+     "cue": "Çağlar onu",
+     "prompt": "two glasses of Turkish tea on a table by a window, morning light"
+    },
+    {
+     "type": "image",
+     "query": "microphone recording",
+     "cue": "mikrofonun başına",
+     "prompt": "vintage microphone on a desk in a small recording room"
+    }
+   ]
+  },
+  {
+   "text_overlay": "Plaktaki aşk",
+   "source_note": "Kaynak: NPR, NASA",
+   "narration": "Yani bugün yıldızların arasında giden o Türkçe selam, aslında İstanbul'daki bir okuldan çıkma. Ama plağın içinde bir sır daha var. Ekipten Ann Druyan bir gün soruyor: Bir insanın beyin dalgalarını da kaydetsek? Makineye kendisi bağlanıyor. Bir saat boyunca düşünüyor. Dünyanın tarihini, insanların dertlerini, bir de âşık olmanın nasıl bir şey olduğunu. Çünkü iki gün önce, telefonda, Carl Sagan'la evlenmeye karar vermişler. O bir saati bir dakikaya sıkıştırıp plağa işliyorlar. Sesi, patlayan minik fişekler gibi. Ama o cızırtının içinde yeni âşık olmuş bir kadının kalbi atıyor.",
+   "visual_type": "image",
+   "visual_prompt": "Istanbul skyline with mosques at golden hour, wide shot",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "image",
+     "query": "istanbul city",
+     "cue": "Yani bugün",
+     "prompt": "Istanbul skyline with mosques at golden hour, wide shot"
+    },
+    {
+     "type": "photo",
+     "file": "kapak.jpg",
+     "cue": "bir sır daha",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "image",
+     "query": "brain neurons",
+     "cue": "beyin dalgalarını",
+     "prompt": "glowing neurons in a human brain, blue background, close-up"
+    },
+    {
+     "type": "image",
+     "query": "couple love",
+     "cue": "âşık olmanın",
+     "prompt": "couple walking hand in hand on a beach at sunset, wide shot"
+    },
+    {
+     "type": "image",
+     "query": "telephone vintage",
+     "cue": "telefonda",
+     "prompt": "vintage rotary telephone on a table by a window, close-up"
+    },
+    {
+     "type": "image",
+     "query": "fireworks night",
+     "cue": "minik fişekler",
+     "prompt": "small colorful fireworks in the night sky"
+    }
+   ]
+  },
+  {
+   "text_overlay": "Eve son bakış",
+   "source_note": "Kaynak: NASA",
+   "narration": "1977'nin yaz sonunda iki araç da yola çıkıyor. Jüpiter'i görüyorlar, Satürn'ün halkalarını görüyorlar. Voyager 2, Uranüs ve Neptün'e de uğruyor. Bugüne kadar oraya başka giden olmadı. 1990'da, Voyager 1 iyice uzaklaşmışken Sagan'ın yıllardır istediği şey oluyor: Kamerayı son bir kez eve çeviriyorlar. Gelen fotoğrafta Dünya minicik bir nokta. İstanbul da orada, Ankara da, o koridor da. Tanıdığın herkes o noktanın içinde. Sonra kamerayı kapatıyorlar. Araç karanlığa doğru gitmeye devam ediyor.",
+   "visual_type": "image",
+   "visual_prompt": "stars",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "photo",
+     "file": "firlatma1.jpg",
+     "cue": "1977'nin",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "photo",
+     "file": "jupiter.jpg",
+     "cue": "Jüpiter'i",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "photo",
+     "file": "uranus.jpg",
+     "cue": "Uranüs",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "photo",
+     "file": "neptun.jpg",
+     "cue": "Neptün'e",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "photo",
+     "file": "dunya.jpg",
+     "cue": "son bir kez",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "photo",
+     "file": "nokta.jpg",
+     "cue": "Gelen fotoğrafta",
+     "query": "",
+     "prompt": ""
+    }
+   ]
+  },
+  {
+   "text_overlay": "Bir ışık günü uzakta",
+   "source_note": "Kaynak: NASA, Kasım 2026",
+   "narration": "Geçen ay Voyager 1 bir sınırı daha geçti. Artık bizden tam bir ışık günü uzakta. Işık, evrendeki en hızlı şey, oraya bir günde varıyor. Yani buradan günaydın desen, yarın bu saatte ulaşır. Cevap verse, öbür gün gelir. Üstelik aracın enerjisi yavaş yavaş bitiyor. Bir gün tamamen susacak. Ama plağın enerjiye ihtiyacı yok. Kapağına nasıl çalınacağını resimle çizmişler, yanına iğnesini bile koymuşlar. Tahminlere göre o altın plak bir milyar yıl dayanabilir.",
+   "visual_type": "image",
+   "visual_prompt": "stars",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "photo",
+     "file": "yildizlararasi.jpg",
+     "cue": "Geçen ay",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "card",
+     "card": "1 ışık günü",
+     "card_sub": "Voyager 1'in bize uzaklığı",
+     "cue": "bir ışık günü",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "photo",
+     "file": "anten.jpg",
+     "cue": "günaydın desen",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "image",
+     "query": "night sky stars",
+     "cue": "tamamen susacak",
+     "prompt": "milky way over dark mountains, wide shot"
+    },
+    {
+     "type": "photo",
+     "file": "kapak_yakin.jpg",
+     "cue": "Kapağına",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "photo",
+     "file": "plak.jpg",
+     "cue": "altın plak",
+     "query": "",
+     "prompt": ""
+    }
+   ]
+  },
+  {
+   "text_overlay": "Şişedeki mektup",
+   "source_note": "Kaynak: NASA",
+   "narration": "Peki duyan olacak mı? Dürüst cevap: Büyük ihtimalle hayır. Voyager 1 başka bir yıldızın yakınından ancak kırk bin yıl sonra geçecek. Carl Sagan da bunu biliyordu. Ona göre bu şişeyi uzay denizine bırakmak, asıl bizim hakkımızda umutlu bir şey söylüyordu. Çünkü bir gün hepimiz gitsek bile, karanlığın ortasında altın bir plak kalacak. İçinde bir öpücük, âşık bir kadının kalbi ve İstanbul'dan kalma bir selam. Sayın Türkçe bilen arkadaşlarımız, sabah şerifleriniz hayrolsun.",
+   "visual_type": "image",
+   "visual_prompt": "star field with a bright nebula, wide shot",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "image",
+     "query": "stars galaxy",
+     "cue": "Peki duyan",
+     "prompt": "star field with a bright nebula, wide shot"
+    },
+    {
+     "type": "photo",
+     "file": "kapak_harita.jpg",
+     "cue": "başka bir yıldızın",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "image",
+     "query": "bottle ocean",
+     "cue": "şişeyi",
+     "prompt": "glass bottle with a letter floating on the ocean, daylight"
+    },
+    {
+     "type": "photo",
+     "file": "hiz.jpg",
+     "cue": "hepimiz gitsek",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "photo",
+     "file": "plak_etiket.jpg",
+     "cue": "İçinde bir öpücük",
+     "query": "",
+     "prompt": ""
+    },
+    {
+     "type": "photo",
+     "file": "arac2.jpg",
+     "cue": "Sayın Türkçe",
+     "query": "",
+     "prompt": ""
+    }
+   ]
+  }
+ ]
+}
