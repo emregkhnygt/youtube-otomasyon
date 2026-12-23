@@ -251,3 +251,12 @@ def test_yukleme_sonrasi_cokse_de_konu_tekrarlanmaz():
     st: dict = {}
     state.record_upload(st, "short", "v1", "2026-12-23T15:30:00.000Z", "İsviçre saatleri nasıl doğdu?")
     assert m._repeated_subject("İsviçre saatleri neden pahalı?", st)
+
+
+def test_hassas_konu_kendiliginden_secilmez():
+    from src import main as m
+    from src.config import load_config
+    cfg = load_config()
+    assert m._sensitive_subject("Sarıkamış Harekâtı 1914 kışında nasıl trajik bitti?", cfg)
+    assert m._sensitive_subject("Van depremleri neden sık oluyor?", cfg)
+    assert m._sensitive_subject("İsviçre saatleri dünyaya nasıl meydan okuyor?", cfg) is None

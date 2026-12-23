@@ -262,6 +262,19 @@ def _pexels_videos(query: str, width: int, height: int) -> list[tuple[str, str]]
     return first + out[5:]
 
 
+# Aramada geçse de görüntünün ne gösterdiğini söylemeyen sözcükler
+WEAK_QUERY_WORDS = {
+    "the", "and", "with", "from", "out", "into", "over", "for", "looking", "holding", "showing", "old", "ancient",
+    "vintage", "historic", "modern", "close", "view", "shot", "background", "footage", "video", "stock", "photo",
+}
+
+
+def _same_tag(word: str, tag: str) -> bool:
+    """watch / watches, snowy / snow gibi aynı kökten sözcükler."""
+    short, long = sorted((word, tag), key=len)
+    return long.startswith(short) and len(long) - len(short) <= 3
+
+
 def _pixabay_videos(query: str, width: int, height: int) -> list[tuple[str, str]]:
     """Pixabay çoğunlukla yatay video verir; dikey videoda önce dikeyler, kalanı ortadan kırpılır."""
     api_key = env("PIXABAY_API_KEY")
@@ -276,13 +289,15 @@ def _pixabay_videos(query: str, width: int, height: int) -> list[tuple[str, str]
         # raise_for_status hatası adresi, dolayısıyla anahtarı da yazardı
         raise RuntimeError(f"HTTP {resp.status_code}")
     out: list[tuple[int, bool, str, str]] = []
-    wanted = {w.rstrip("s") for w in re.findall(r"[a-z]{3,}", query.lower())}
+    wanted = {w.rstrip("s") for w in re.findall(r"[a-z]{3,}", query.lower())} - WEAK_QUERY_WORDS
+    if not wanted:
+        return []
     for video in resp.json().get("hits", []):
         # Pixabay sözcüklerin birini bile tutmayan video da döndürüyor ("watch factory" -> marangoz)
         tags = {w.rstrip("s") for w in re.findall(r"[a-z]{3,}", str(video.get("tags") or "").lower())}
-        hits = sum(any(t.startswith(w) and len(t) - len(w) <= 3 for t in tags) for w in wanted)
-        if wanted and not hits:
-            continue
+        hits = sum(any(_same_tag(w, t) for t in tags) for w in wanted)
+        if hits < min(2, len(wanted)):
+            continue  # tek ortak sözcük yetmiyor: "burning steamships" -> mum
         files = [
             f for f in (video.get("videos") or {}).values()
             if f.get("url") and min(f.get("width") or 0, f.get("height") or 0) >= 720

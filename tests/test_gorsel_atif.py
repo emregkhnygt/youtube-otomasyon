@@ -76,14 +76,14 @@ def test_pixabay_konuyla_ilgisiz_videoyu_atar_en_uygunu_one_alir(monkeypatch):
     yanit.status_code = 200
     yanit.json = lambda: {"hits": [
         _pixabay(1, 1080, 1920, "carpenter, wood, plane"), _pixabay(2, 1080, 1920, "factory, smoke"),
-        _pixabay(3, 1920, 1080, "watches, factory, gears")]}
+        _pixabay(3, 1920, 1080, "watches, factory, gears"), _pixabay(4, 1080, 1920, "watch, factory")]}
     sorulan = {}
 
     def get(url, **k):
         sorulan.update(k["params"])
         return yanit
     monkeypatch.setattr(visuals.requests, "get", get)
-    assert [k for k, _ in visuals._pixabay_videos("watch factory 1983", 1080, 1920)] == ["pixabay:3", "pixabay:2"]
+    assert [k for k, _ in visuals._pixabay_videos("watch factory 1983", 1080, 1920)] == ["pixabay:4", "pixabay:3"]
     assert sorulan["q"] == "watch factory"
 
 

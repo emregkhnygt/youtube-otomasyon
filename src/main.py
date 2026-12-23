@@ -212,6 +212,15 @@ def _same_word(a: str, b: str) -> bool:
     return size >= 4 and a[size:] in endings and b[size:] in endings
 
 
+def _sensitive_subject(topic: str, cfg: dict[str, Any]) -> str | None:
+    """Kendiliğinden seçilmemesi gereken acı/hassas konu (config.yaml > content.avoid_topics)."""
+    words = re.findall(r"[^\W\d_]+", sources_mod._fold(topic))
+    for stem in (cfg.get("content") or {}).get("avoid_topics") or []:
+        if any(w.startswith(sources_mod._fold(str(stem))) for w in words):
+            return str(stem)
+    return None
+
+
 def _repeated_subject(topic: str, st: dict[str, Any], now: datetime | None = None) -> str | None:
     """Konunun ana sözcüğü son günlerde işlendiyse o sözcüğü döndür (ör. "altın")."""
     since = (now or datetime.now(timezone.utc)) - timedelta(days=TOPIC_REPEAT_DAYS)
@@ -251,17 +260,21 @@ def _pick_sourced_topic(
         use_cfg = cfg if attempt < TOPIC_TRIES else {**cfg, "trends": {**(cfg.get("trends") or {}), "enabled": False}}
         topic, source, meta = _pick_topic(args, trial, use_cfg, kind, "realistic")
         if source != "manual":
-            repeated = _repeated_subject(topic, st)
+            sensitive = _sensitive_subject(topic, cfg)
+            repeated = sensitive or _repeated_subject(topic, st)
             if repeated and attempt == TOPIC_TRIES:
                 fresh = next((t for t in state_mod.load_topic_queue()
-                              if t not in trial["used_topics"] and not _repeated_subject(t, st)), None)
+                              if t not in trial["used_topics"] and not _repeated_subject(t, st)
+                              and not _sensitive_subject(t, cfg)), None)
                 if fresh:
                     topic, source, meta = fresh, "queue", {}
+                elif sensitive:
+                    raise YetersizKaynak(f"Uygun konu bulunamadı ('{topic}' hassas konu). topics.yaml'a konu ekle.")
                 else:
                     log.warning("Tekrar etmeyen konu kalmadı, '%s' kullanılıyor (topics.yaml'a konu ekle).", topic)
             elif repeated:
-                log.info("Konu denemesi %d: '%s' atlandı, '%s' son %d günde işlendi",
-                         attempt, topic, repeated, TOPIC_REPEAT_DAYS)
+                why = "hassas konu" if sensitive else f"son {TOPIC_REPEAT_DAYS} günde işlendi"
+                log.info("Konu denemesi %d: '%s' atlandı, '%s' %s", attempt, topic, repeated, why)
                 trial["used_topics"].append(topic)
                 continue
         research = _research(topic, cfg)

@@ -60,6 +60,10 @@ content:
   # false: video yayınlanır, kaynak durumu açıklamada belirtilir.
   require_min_sources: false
   max_sources: 5
+  # Sistem bu köklerle başlayan sözcük geçen konuyu kendiliğinden seçmez; elle verilen konuya karışmaz.
+  # Acı ve hassas konularda küçük bir bilgi hatası veya alakasız görüntü bile ayıptır.
+  avoid_topics: [savaş, harekât, cephe, şehit, katliam, soykırım, terör, deprem, felaket, facia, trajik, trajedi,
+                 cinayet, intihar, ölüm, öldü, idam, işkence, mübadele]
   # LLM'in önerdiği ek kaynak adresleri açılıp okunur; açılmayan veya konudan söz etmeyenler atılır
   verify_source_urls: true
 
