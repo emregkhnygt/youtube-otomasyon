@@ -221,3 +221,26 @@ def test_kaynaksiz_11_yuzunden_2011_cumlesi_silinmez():
     script = _senaryo("Olay 2011 yılında büyük bir şehirde yaşandı. Tam 11 bin kişi bunu izledi.")
     llm.drop_unsupported(script, [{"title": "Olay", "extract": "2011", "facts": []}])
     assert script["scenes"][0]["narration"] == "Olay 2011 yılında büyük bir şehirde yaşandı."
+
+
+def test_uzun_videoda_rakam_yigini_isaretlenir():
+    dolu = _senaryo("1857 yılında 275 ton, 1860 yılında 15 milyon litre, 1891 yılında 40 dolar oldu.", "Sakin bir sahne.")
+    assert "Rakam yığını" in " ".join(llm.quality_issues(dolu, "long", "fiction", []))
+    assert "Rakam yığını" not in " ".join(llm.quality_issues(dolu, "short", "fiction", []))
+    sade = _senaryo("1857 yılında bir adam toprağı kazdı.", "Sonra her şey değişti.")
+    assert "Rakam yığını" not in " ".join(llm.quality_issues(sade, "long", "fiction", []))
+
+
+def test_uzun_senaryo_hikaye_omurgasiyla_yazilir(monkeypatch):
+    from src.config import load_config
+    research = [{"title": "Altın", "url": "https://tr.wikipedia.org/wiki/Alt%C4%B1n", "facts": ["1933'te yasaklandı."]}]
+    plan = {"question": "Neden yasaklandı?", "thread": "bir kuyumcu", "opening": "kapı çalar", "answer": "para bitti",
+            "beats": [{"event": f"olay {i}", "because": "önceki", "fact": ""} for i in range(5)]}
+    monkeypatch.setattr(llm, "_generate_json", lambda *a, **k: plan)
+    prompt = llm._long_prompt("Altın", load_config(), research=research)
+    assert "HİKÂYE OMURGASI" in prompt and "bir kuyumcu" in prompt and "TEK HİKÂYE" in prompt
+
+    def hata(*a, **k):
+        raise RuntimeError("503")
+    monkeypatch.setattr(llm, "_generate_json", hata)
+    assert "HİKÂYE OMURGASI" not in llm._long_prompt("Altın", load_config(), research=research)
