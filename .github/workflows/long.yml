@@ -97,7 +97,8 @@ jobs:
           fi
 
       - name: Durumu kaydet
-        if: always()
+        # Yalnız main: deneme dallarındaki çalışma durum yazmaz, bu adımda hataya da düşmez.
+        if: always() && github.ref_name == 'main'
         run: |
           git config user.name "otomasyon-bot"
           git config user.email "otomasyon-bot@users.noreply.github.com"
