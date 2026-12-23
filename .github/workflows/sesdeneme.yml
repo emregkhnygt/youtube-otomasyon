@@ -1,15 +1,17 @@
-name: Ses denemesi
+name: Seslendirme
 on:
   push:
     branches: ['ses/**']
 permissions:
   contents: read
 jobs:
-  dene:
+  ses:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q faster-whisper && python sesdeneme/yaz.py
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q requests faster-whisper && python sesdeneme/uret.py b1
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - uses: actions/upload-artifact@v4
-        with: {name: yazilar, path: cikti, retention-days: 3}
+        with: {name: sesler, path: cikti, retention-days: 7}
