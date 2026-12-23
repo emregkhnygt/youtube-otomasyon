@@ -1,0 +1,159 @@
+{
+ "title": "NASA Uzaya Neden Müzik Gönderdi?",
+ "description": "1977'de NASA, uzaylılara altın bir plak yolladı: 115 görüntü, 55 dilde selam ve doğanın sesleri. Üstelik 1500 dolar bütçeyle, altı haftada.\n\nSeslendirme yapay zekâ ile üretilmiştir.",
+ "hashtags": [
+  "#shorts",
+  "#uzay",
+  "#nasa",
+  "#voyager",
+  "#keşfet",
+  "#bilgi",
+  "#ilginçbilgiler"
+ ],
+ "tags": [
+  "nasa",
+  "uzay",
+  "voyager",
+  "müzik",
+  "altın plak",
+  "carl sagan",
+  "bilim",
+  "güneş sistemi",
+  "yıldızlararası",
+  "keşif",
+  "tarih",
+  "fizik",
+  "teknoloji"
+ ],
+ "scenes": [
+  {
+   "narration": "1977 yılında fırlatılan Voyager araçlarına insanlığın sesini duyurmak için özel gramofon kayıtları konuldu. Dünya dışı olası varlıklara mesaj bırakmak için fırlatılan bu araçlar, şu an evrendeki en uzak insan yapımı nesneler konumunda.",
+   "visual_prompt": "Cinematic wide shot of a Voyager spacecraft floating in space with Earth in the distant background, bright sun lighting the golden record mounted on the probe, highly detailed, 4k.",
+   "visual_type": "image",
+   "text_overlay": "Voyager Araçları",
+   "stock_query": "",
+   "source_note": "Kaynak: Voyager Altın Plakları",
+   "shots": [
+    {
+     "type": "image",
+     "cue": "1977 yılında",
+     "query": "voyager spacecraft space",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    },
+    {
+     "type": "card",
+     "cue": "1977 yılında",
+     "query": "",
+     "prompt": "",
+     "card": "1977",
+     "card_sub": "fırlatıldığı yıl"
+    }
+   ]
+  },
+  {
+   "narration": "Araçların taşıdığı bu altın plakta dünyadaki hayatı anlatmak için 115 görüntü var. Rüzgar dalga ve hayvan sesleri gibi doğanın ortasından seslerin yanında elli beş farklı dilde selamlama da bu plağın içinde yer alıyor.",
+   "visual_prompt": "Close-up shot of a golden phonograph record spinning on a turntable in a clean laboratory, soft studio lighting reflecting off the metallic grooves, detailed texture.",
+   "visual_type": "image",
+   "text_overlay": "Altın Plak",
+   "stock_query": "",
+   "source_note": "Kaynak: Voyager Altın Plakları",
+   "shots": [
+    {
+     "type": "image",
+     "cue": "özel kayıtta",
+     "query": "golden record vinyl",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    },
+    {
+     "type": "card",
+     "cue": "115 görüntü",
+     "query": "",
+     "prompt": "",
+     "card": "115",
+     "card_sub": "görüntü sayısı"
+    }
+   ]
+  },
+  {
+   "narration": "Bütçe inanılmaz derecede kısıtlıydı ve ekip bu devasa çalışma için sadece 1500 dolarlık bir parayla altı hafta çalıştı. Carl Sagan ve ekibi ceplerinden de para harcayarak bu zaman kapsülünü tam zamanında yetiştirmeyi başardı.",
+   "visual_prompt": "Medium shot of scientists working in a 1970s NASA control room surrounded by large computers, warm vintage lighting, authentic retro atmosphere.",
+   "visual_type": "image",
+   "text_overlay": "Kısıtlı Bütçe",
+   "stock_query": "",
+   "source_note": "Kaynak: Voyager Golden Record",
+   "shots": [
+    {
+     "type": "image",
+     "cue": "kısıtlıydı ve",
+     "query": "nasa control room 1970s",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    },
+    {
+     "type": "card",
+     "cue": "1500 dolarlık",
+     "query": "",
+     "prompt": "",
+     "card": "1500 USD",
+     "card_sub": "ayrılan bütçe"
+    }
+   ]
+  },
+  {
+   "narration": "Dünya dışı akıllı yaşam formlarının bulması umulan bu plaklar insanlığın hikayesini yıldızların ötesine taşıyor. Araç en yakın yıldıza ulaşsa bile bu binlerce yıl sürecek ve sessiz uzayda sonsuza kadar yol alacak.",
+   "visual_prompt": "Cinematic medium shot of the golden record attached to the side of the Voyager probe, glowing cosmic nebula in the background, sharp focus.",
+   "visual_type": "image",
+   "text_overlay": "Yıldızların Ötesinde",
+   "stock_query": "",
+   "source_note": "Kaynak: Voyager Altın Plakları",
+   "shots": [
+    {
+     "type": "image",
+     "cue": "yaşam formlarının",
+     "query": "golden record space",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    }
+   ]
+  }
+ ],
+ "evidence": [],
+ "sources": [
+  {
+   "title": "Voyager Altın Plakları",
+   "url": "https://tr.wikipedia.org/wiki/Voyager_Alt%C4%B1n_Plaklar%C4%B1",
+   "publisher": "Wikipedia"
+  },
+  {
+   "title": "Voyager Golden Record",
+   "url": "https://en.wikipedia.org/wiki/Voyager_Golden_Record",
+   "publisher": "Wikipedia"
+  },
+  {
+   "title": "Voyager 1",
+   "url": "https://tr.wikipedia.org/wiki/Voyager_1",
+   "publisher": "Wikipedia"
+  },
+  {
+   "title": "Voyager programı",
+   "url": "https://tr.wikipedia.org/wiki/Voyager_program%C4%B1",
+   "publisher": "Wikipedia"
+  }
+ ],
+ "story": null,
+ "mode": "realistic",
+ "unresolved_errors": [],
+ "unverified_numbers": [],
+ "topic": "NASA derin uzaya gönderdiği mesajda neden insan müziği kullandı?",
+ "kind": "short",
+ "trend_ref": "nasa",
+ "photo_credits": [
+  "Stok videolar: Pixabay"
+ ]
+}
