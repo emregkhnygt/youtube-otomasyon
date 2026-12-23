@@ -224,6 +224,11 @@ def build_description(script: dict[str, Any], kind: str, cfg: dict[str, Any]) ->
                 lines.append(f"{index}. {title}{meta}: {url}")
             parts.append("\n".join(lines))
 
+    # CC BY fotoğraflar yazar adı ve bağlantı ister
+    credits = [str(c).strip() for c in script.get("photo_credits") or [] if str(c).strip()]
+    if credits:
+        parts.append("Fotoğraflar:\n" + "\n".join(credits[:12]))
+
     # show_sources kapalı olsa da izleyici kaynak eksikliğini bilmeli
     if mode == "realistic" and script.get("sources_insufficient"):
         parts.append(

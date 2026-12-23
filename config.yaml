@@ -19,7 +19,7 @@ channel:
   pitch: "+0Hz"
 
   # Konuşma hızı. Shorts için "+8%" enerjik durur, uzun video için "+0%".
-  voice_rate_short: "+8%"
+  voice_rate_short: "+14%"
   voice_rate_long: "+0%"
 
   # YouTube kategori kimlikleri:
@@ -124,6 +124,12 @@ visuals:
   # Ücretsiz POLLINATIONS_API_KEY ortam değişkeni eklenirse kota beklemesi tamamen kalkar.
   ai_min_interval_seconds: 50
   ai_max_attempts: 5
+  # Görsel en geç bu kadar saniyede bir değişir (plan süresi).
+  shot_seconds: {short: 2.8, long: 5.0}
+  # Video başına en çok AI görsel; her biri ücretsiz katmanda ~50 sn üretim süresi ekler.
+  max_ai_images: {short: 8, long: 14}
+  # Telifsiz gerçek fotoğraf (Openverse / Wikimedia Commons; PD, CC0 ve CC BY). Atıf açıklamaya yazılır.
+  photos_enabled: true
   pexels_enabled: true
   # Pexels yoksa veya sonuç bulunamazsa otomatik olarak AI görsele düşer.
 
@@ -142,7 +148,7 @@ subtitles:
   # Shorts'ta kelime öbeği başına kelime sayısı
   short_chunk_words: 3
   long_chunk_words: 7
-  short_font_size: 78
+  short_font_size: 104
   long_font_size: 54
 
 upload:

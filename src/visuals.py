@@ -7,9 +7,11 @@ video üretimi hiçbir zaman tek bir servise bağlı kalmaz.
 from __future__ import annotations
 
 import hashlib
+import html
 import logging
 import math
 import random
+import re
 import textwrap
 import threading
 import time
@@ -145,8 +147,8 @@ def ai_image(
     biterse hata fırlatır (çağıran stok videoya ya da yazı kartına düşer).
     """
     style = (
-        ", cinematic lighting, shallow depth of field, high detail, "
-        "professional color grading, no text, no watermark"
+        ", bright clear lighting, vivid natural colors, one clear subject, sharp focus, "
+        "documentary photography, high detail, no text, no letters, no watermark"
     )
     full_prompt = (prompt + style).strip()
     seed = int(hashlib.sha256(full_prompt.encode()).hexdigest()[:8], 16) % 1_000_000
@@ -289,6 +291,118 @@ def stock_clip(query: str, width: int, height: int, out_path: Path) -> Path | No
         except Exception as exc:  # noqa: BLE001
             log.warning("Stok video indirilemedi: %s", exc)
 
+    return None
+
+
+# --------------------------------------------------------------------------
+# Telifsiz gerçek fotoğraf (Openverse -> Wikimedia Commons, anahtar gerektirmez)
+# --------------------------------------------------------------------------
+
+OPENVERSE = "https://api.openverse.org/v1/images/"
+COMMONS = "https://commons.wikimedia.org/w/api.php"
+PHOTO_UA = {"User-Agent": "youtube-otomasyon/1.0 (https://github.com/emregkhnygt/youtube-otomasyon)"}
+_photo_off: set[str] = set()  # kotası dolan servis bu çalışmada yeniden denenmez
+
+
+def _plain(text: Any) -> str:
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", str(text or ""))).split())
+
+
+def _photo_get(service: str, url: str, params: dict[str, Any]) -> dict[str, Any]:
+    if service in _photo_off:
+        return {}
+    for attempt in range(3):
+        resp = requests.get(url, params=params, headers=PHOTO_UA, timeout=25)
+        if resp.status_code == 200:
+            return resp.json()
+        wait = resp.headers.get("Retry-After", "")
+        if resp.status_code not in (429, 503) or (wait.isdigit() and int(wait) > 30):
+            break
+        time.sleep(int(wait) if wait.isdigit() else 4 * (attempt + 1))
+    _photo_off.add(service)
+    log.warning("%s yanıt vermiyor (HTTP %s), bu videoda atlanacak", service, resp.status_code)
+    return {}
+
+
+def _openverse_photos(query: str) -> list[dict[str, Any]]:
+    data = _photo_get("Openverse", OPENVERSE, {
+        "q": query, "license": "cc0,pdm,by", "category": "photograph", "size": "large",
+        "mature": "false", "page_size": 15,
+    })
+    out = []
+    for item in data.get("results") or []:
+        licence = str(item.get("license") or "").lower()
+        title, author = _plain(item.get("title")), _plain(item.get("creator"))
+        credit = f"{title[:60]} / {author[:40]} (CC BY {item.get('license_version') or ''}) {item.get('foreign_landing_url') or ''}"
+        out.append({
+            "url": item.get("url"), "title": title, "width": item.get("width") or 0, "height": item.get("height") or 0,
+            "credit": " ".join(credit.split()) if licence == "by" else "",
+            "tags": " ".join(str(t.get("name") or "") for t in item.get("tags") or []),
+        })
+    return out
+
+
+def _commons_photos(query: str) -> list[dict[str, Any]]:
+    data = _photo_get("Wikimedia Commons", COMMONS, {
+        "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 15,
+        "gsrsearch": f"{query} filetype:bitmap", "prop": "imageinfo",
+        "iiprop": "url|size|extmetadata", "iiurlwidth": 1600,
+    })
+    pages = sorted(((data.get("query") or {}).get("pages") or {}).values(), key=lambda p: p.get("index", 99))
+    out = []
+    for page in pages:
+        info = (page.get("imageinfo") or [{}])[0]
+        meta = info.get("extmetadata") or {}
+        licence = _plain((meta.get("LicenseShortName") or {}).get("value"))
+        public = licence.lower().startswith(("public domain", "cc0", "pd"))
+        # BY-SA videonun tamamına koşul getirebilir; yalnız PD / CC0 / CC BY alınır
+        if not public and not re.fullmatch(r"cc by \d\.\d.*", licence.lower()):
+            continue
+        title = re.sub(r"^File:|\.\w+$", "", str(page.get("title") or ""))
+        author = _plain((meta.get("Artist") or {}).get("value"))
+        out.append({
+            "url": info.get("thumburl") or info.get("url"), "title": title,
+            "width": info.get("width") or 0, "height": info.get("height") or 0,
+            "credit": "" if public else f"{title[:60]} / {author[:40]} ({licence}) {info.get('descriptionurl') or ''}".strip(),
+            "tags": _plain((meta.get("ImageDescription") or {}).get("value"))[:400],
+        })
+    return out
+
+
+def free_photo(query: str, out_path: Path, used: set[str]) -> dict[str, Any] | None:
+    """Aramayla gerçekten örtüşen, yeniden kullanıma açık bir fotoğraf indir."""
+    needles = [w for w in re.findall(r"[a-z0-9]+", query.lower()) if len(w) > 2]
+    for search in (_openverse_photos, _commons_photos):
+        try:
+            candidates = search(query)
+        except Exception as exc:  # noqa: BLE001
+            log.warning("Fotoğraf araması başarısız (%s): %s", query, exc)
+            continue
+        for photo in candidates:
+            url = str(photo.get("url") or "")
+            text = f"{photo['title']} {photo['tags']}".lower()
+            hits = sum(1 for word in needles if word.rstrip("s") in text)
+            if not url or url in used or min(photo["width"], photo["height"]) < 700 or hits < min(2, len(needles)):
+                continue
+            used.add(url)
+            try:
+                resp = requests.get(url, headers=PHOTO_UA, timeout=60)
+                resp.raise_for_status()
+                out_path.write_bytes(resp.content)
+                with Image.open(out_path) as img:
+                    img = img.convert("RGB")
+                    # Belge taraması, logo ve çizimler: neredeyse tek renk zemin
+                    small = img.resize((64, 64))
+                    common = max(count for count, _ in small.quantize(16).getcolors())
+                    if common > 64 * 64 * 0.6:
+                        continue
+                    img.thumbnail((2400, 2400))
+                    img.save(out_path, "JPEG", quality=93)
+                log.info("Fotoğraf: '%s' -> %s", query, photo["title"][:70])
+                return {"path": out_path, "credit": photo["credit"]}
+            except Exception as exc:  # noqa: BLE001
+                log.info("Fotoğraf indirilemedi (%s): %s", url[:70], exc)
+    log.info("Fotoğraf bulunamadı: %s", query)
     return None
 
 

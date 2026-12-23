@@ -8,8 +8,11 @@ from __future__ import annotations
 
 import logging
 import subprocess
+import tempfile
 from pathlib import Path
 from typing import Any
+
+from .config import ASSETS_DIR
 
 log = logging.getLogger(__name__)
 
@@ -78,35 +81,62 @@ def build_scene_clip(
         )
         return out_path
 
-    # Fotoğraf: Ken Burns (yavaş zoom) efekti
+    # Fotoğraf: her kesmede kısa bir "vurma", ardından plan plan değişen kamera hareketi
     frames = max(1, int(round(duration * fps)))
-    zoom_max = 1.14
-    step = (zoom_max - 1.0) / frames
-    if index % 2 == 0:
-        zexpr = f"min(1.0+{step:.6f}*on,{zoom_max})"
-    else:
-        zexpr = f"max({zoom_max}-{step:.6f}*on,1.0)"
+    progress = f"(on/{frames})"
+    punch = "0.07*exp(-on/4)"
+    center_x, center_y = "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
+    moves = [
+        (f"1.02+0.13*{progress}+{punch}", center_x, center_y),                         # içeri
+        (f"1.16+{punch}", f"(iw-iw/zoom)*{progress}", center_y),                       # sağa
+        (f"1.16-0.13*{progress}+{punch}", center_x, center_y),                         # dışarı
+        (f"1.16+{punch}", center_x, f"(ih-ih/zoom)*(1-{progress})"),                   # yukarı
+        (f"1.16+{punch}", f"(iw-iw/zoom)*(1-{progress})", center_y),                   # sola
+    ]
+    zexpr, xexpr, yexpr = moves[index % len(moves)]
 
     up_w, up_h = width * 2, height * 2
     vf = (
         f"scale={up_w}:{up_h}:force_original_aspect_ratio=increase,"
         f"crop={up_w}:{up_h},"
-        f"zoompan=z='{zexpr}':d=1:"
-        f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+        f"zoompan=z='{zexpr}':d={frames}:x='{xexpr}':y='{yexpr}':"
         f"s={width}x{height}:fps={fps},"
         f"format=yuv420p"
     )
     _run(
         [
             "ffmpeg", "-y",
-            "-loop", "1", "-framerate", str(fps), "-i", str(visual["path"]),
-            "-t", f"{duration:.3f}",
+            "-i", str(visual["path"]),
+            "-frames:v", str(frames),
             "-vf", vf, "-an",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-            "-pix_fmt", "yuv420p", "-g", str(fps * 2),
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
+            "-pix_fmt", "yuv420p", "-g", str(fps * 2), "-r", str(fps),
             str(out_path),
         ]
     )
+    return out_path
+
+
+def encode_frames(images: Any, frames: int, moving: int, out_path: Path, width: int, height: int, fps: int) -> Path:
+    """PIL karelerini klibe çevir; hareket bitince son kare `frames` sayısına dek durur."""
+    cmd = [
+        "ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{width}x{height}", "-r", str(fps), "-i", "-",
+        "-vf", f"tpad=stop_mode=clone:stop={max(0, frames - moving)},format=yuv420p",
+        "-frames:v", str(frames), "-an",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-g", str(fps * 2), "-r", str(fps),
+        str(out_path),
+    ]
+    with tempfile.TemporaryFile() as errors:
+        process = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=errors)
+        try:
+            for image in images:
+                process.stdin.write(image.tobytes())
+            process.stdin.close()
+        except BrokenPipeError:
+            pass
+        if process.wait() != 0:
+            errors.seek(0)
+            raise RuntimeError("ffmpeg (kart) hatası:\n" + errors.read().decode("utf-8", "ignore")[-1500:])
     return out_path
 
 
@@ -230,16 +260,19 @@ def finalize(
     """Altyazıyı yak, baş/son karartması ekle, sesi birleştir ve encode et."""
     vf: list[str] = []
     if ass_path and ass_path.exists():
-        vf.append(f"ass={_filter_path(ass_path)}")
+        vf.append(f"ass={_filter_path(ass_path)}:fontsdir={_filter_path(ASSETS_DIR / 'brand')}")
 
-    fade_in = 0.35 if kind == "short" else 1.0
-    fade_out = 0.45 if kind == "short" else 1.2
+    # Shorts'ta ilk kare kancanın kendisi: siyahtan açılma izleyiciyi kaçırır
+    fade_in = 0.0 if kind == "short" else 0.6
+    fade_out = 0.15 if kind == "short" else 1.2
     fade_out_start = max(0.0, duration - fade_out)
 
-    vf.append(f"fade=t=in:st=0:d={fade_in}")
+    if fade_in:
+        vf.append(f"fade=t=in:st=0:d={fade_in}")
     vf.append(f"fade=t=out:st={fade_out_start:.2f}:d={fade_out}")
 
-    af = f"afade=t=out:st={max(0.0, duration - 0.6):.2f}:d=0.6"
+    # YouTube -14 LUFS'a göre oynatır; kısık ses telefonda kaybolur
+    af = f"loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st={max(0.0, duration - 0.4):.2f}:d=0.4"
 
     _run(
         [

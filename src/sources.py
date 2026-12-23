@@ -276,6 +276,46 @@ def fetch_wikipedia_sources(
     return results[:limit]
 
 
+def _article_facts(title: str, lang: str, topic: str, limit: int = 9, timeout: float = 15.0) -> list[str]:
+    """Maddenin tam metninden yıl, rakam ve olay içeren cümleler (giriş özeti çok genel kalıyor)."""
+    try:
+        resp = _get(
+            WIKI_API.format(lang=lang),
+            params={"action": "query", "prop": "extracts", "explaintext": 1, "redirects": 1,
+                    "titles": title, "format": "json", "formatversion": 2},
+            timeout=timeout,
+        )
+        resp.raise_for_status()
+        text = str(((resp.json().get("query") or {}).get("pages") or [{}])[0].get("extract") or "")
+    except Exception as exc:  # noqa: BLE001
+        log.warning("Madde metni alınamadı (%s): %s", title, exc)
+        return []
+    return pick_facts(text, topic, limit)
+
+
+def pick_facts(text: str, topic: str, limit: int = 9) -> list[str]:
+    text = re.split(r"\n=+ *(?:Kaynakça|Ayrıca bakınız|Dış bağlantılar|References|See also|Notes|External links)", text)[0]
+    keys = _stems(topic)
+    scored: list[tuple[float, int, str]] = []
+    position = 0
+    for line in text.split("\n"):
+        if line.startswith("="):
+            continue
+        for sentence in re.split(r"(?<=[^\d\W][.!?])\s+(?=[A-ZÇĞİÖŞÜ0-9])", line):
+            sentence = _clean(sentence)
+            position += 1
+            if not 45 <= len(sentence) <= 330 or not re.search(r"\d", sentence):
+                continue
+            stems = _stems(sentence)
+            score = 2.0 * sum(1 for key in keys if any(_same(key, s) for s in stems))
+            score += 1.0 if re.search(r"\b1\d{3}\b|\b20\d{2}\b", sentence) else 0.0
+            score += 1.0 if re.search(r"%|yüzde|percent|milyon|milyar|million|billion|ton|\$|£|€|kez|kat\b", sentence, re.I) else 0.0
+            score -= 1.0 if len(re.findall(r"\d+", sentence)) > 6 else 0.0
+            scored.append((score, position, sentence))
+    best = sorted(scored, key=lambda item: (-item[0], item[1]))[:limit]
+    return [sentence for _score, _pos, sentence in sorted(best, key=lambda item: item[1])]
+
+
 def verify_url(url: str, topic: str = "", timeout: float = 8.0) -> bool:
     """Adres gerçekten açılıyor ve (konu verildiyse) sayfa konudan söz ediyor mu?
 
@@ -330,5 +370,11 @@ def fetch_research(
     results = fetch_wikipedia_sources(
         topic, language=_wiki_language(cfg), limit=count, queries=queries, queries_en=queries_en
     )
-    log.info("Araştırma: %d doğrulanmış Wikipedia kaynağı bulundu", len(results))
+    for item in results:
+        host_lang = re.sub(r"^https?://([a-z-]+)\..*$", r"\1", item["url"])
+        item["facts"] = _article_facts(item["title"], host_lang, topic)
+    log.info(
+        "Araştırma: %d doğrulanmış Wikipedia kaynağı, %d somut bilgi",
+        len(results), sum(len(item["facts"]) for item in results),
+    )
     return results

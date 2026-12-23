@@ -41,6 +41,8 @@ GEMINI_MODELS = [
     "gemini-2.0-flash",
     "gemini-2.5-flash-lite",
 ]
+# Senaryo yazımı ve düzeltmesi: daha güçlü model önce denenir, kota/erişim yoksa yukarıdaki listeye düşülür.
+GEMINI_WRITER_MODELS = ["gemini-3.5-flash", "gemini-flash-latest"]
 OPENROUTER_MODELS = [
     "google/gemini-2.0-flash-exp:free",
     "meta-llama/llama-3.3-70b-instruct:free",
@@ -61,6 +63,36 @@ NOTE_STOPWORDS = {
 # --------------------------------------------------------------------------
 # JSON şemaları
 # --------------------------------------------------------------------------
+
+SHOT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "type": {
+            "type": "string",
+            "enum": ["photo", "image", "card"],
+            "description": (
+                "photo = gerçekte var olan yer, nesne, olay veya hayvanın arşiv fotoğrafı; "
+                "image = fotoğrafı bulunamayacak an için AI görsel; "
+                "card = rakam, yıl veya 1-3 kelimelik çarpıcı söz."
+            ),
+        },
+        "cue": {
+            "type": "string",
+            "description": "Bu planın ekrana geleceği an: narration içinde AYNEN geçen 1-3 kelime. İlk planda sahnenin ilk kelimeleri.",
+        },
+        "query": {
+            "type": "string",
+            "description": "photo ve image için 1-3 kelimelik yalın İngilizce arama: 'gold bars', 'Fort Knox', 'bank vault'. card için boş.",
+        },
+        "prompt": {
+            "type": "string",
+            "description": "photo ve image için İngilizce görsel tarifi: kim/ne, ne yapıyor, nerede, hangi ışık. Yazı içermesin. card için boş.",
+        },
+        "card": {"type": "string", "description": "card için büyük yazı: '1933', '%41', '500 ton', 'YASAK'. En fazla 14 karakter."},
+        "card_sub": {"type": "string", "description": "card için rakamın ne olduğunu söyleyen 2-6 kelimelik Türkçe alt yazı."},
+    },
+    "required": ["type", "cue"],
+}
 
 SCENE_SCHEMA = {
     "type": "object",
@@ -100,8 +132,13 @@ SCENE_SCHEMA = {
                 "(2-7 kelime, ör. 'Kanıt: WHO 2024 raporu'). Diğer modlarda boş bırak."
             ),
         },
+        "shots": {
+            "type": "array",
+            "items": SHOT_SCHEMA,
+            "description": "Sahnenin planları, sırayla. Her plan o an söylenen şeyi gösterir.",
+        },
     },
-    "required": ["narration", "visual_prompt", "visual_type", "text_overlay"],
+    "required": ["narration", "visual_prompt", "visual_type", "text_overlay", "shots"],
 }
 
 EVIDENCE_SCHEMA = {
@@ -265,21 +302,19 @@ def _system_prompt(cfg: dict[str, Any]) -> str:
         f"Kanalın nişi: {channel.get('niche', 'insanların merak ettiği her şey')}. "
         "Kanal insanların merak ettiği her konuda içerik üretir: bilim, teknoloji, tarih, psikoloji, "
         "doğa, gizemler, ekonomi, kültür ve bilim kurgu.\n\n"
-        "ANLATIM TARZI — BUGÜNÜN YOUTUBER'LARI GİBİ (en az kurallar kadar önemli):\n"
-        "- Robot gibi düz, resmi, ders kitabı gibi anlatma. Karşındaki arkadaşına ilginç bir şey anlatan, "
-        "meraklı, samimi, enerjik bir YouTuber gibi konuş.\n"
-        "- Halk dili ve günlük konuşma Türkçesi kullan: kısa cümleler, doğal devrikler, ara sıra 'bak', 'işte', "
-        "'ama', 'peki ya', 'bir düşün', 'şimdi şuraya dikkat' gibi konuşma bağlaçları; yeri geldiğinde izleyiciye "
-        "'sen' diye hitap et. Bunları kalıp gibi tekrarlama, her cümlede kullanma.\n"
-        "- Retorik sorularla merakı diri tut ('Peki neden böyle oluyor?', 'İşin çılgın tarafı ne biliyor musun?'), "
-        "kısa vurgular ve doğal geçişler yap. İzleyiciye 'vay be' dedirtecek yerlerde cümleyi kısalt, nefes aldır.\n"
-        "- YASAK: resmi rapor üslubu, edebi süsleme, 'bu videoda ... ele alacağız', 'sonuç olarak', 'ayrıca', "
-        "'bununla birlikte', 'özetle' gibi kalıplaşmış geçişler; üst üste uzun cümleler; sıfat yığınları; "
-        "her cümleyi aynı uzunlukta kurmak.\n"
-        "- Ton: meraklı, samimi, biraz esprili ama abartısız; bilgiyi az önce öğrenmiş ve heyecanla paylaşan biri.\n"
-        "- Metin yüksek sesle okunacak: noktalama doğal nefes ve vurguyu yönlendirsin. Seslendirme metninde emoji, "
-        "parantez, kısaltma, madde işareti, sahne yönergesi ve İngilizce kelime kullanma (visual_prompt hariç); "
-        "sadece okunacak cümleleri yaz.\n\n"
+        "ANLATIM TARZI:\n"
+        "- Az önce inanılmaz bir şey öğrenmiş, bunu arkadaşına anlatan biri gibi konuş: samimi, hızlı, somut.\n"
+        "- Genel laf değil OLAY anlat: kim, ne zaman, nerede, ne kadar, sonra ne oldu. "
+        "Bir cümle yeni bir bilgi, görüntü veya dönüş getirmiyorsa sil.\n"
+        "- Kavramı tanımlama, göster. 'Enflasyon satın alma gücünü azaltır' deme; "
+        "'Dün bir ekmek aldığın parayla bugün yarım ekmek alıyorsun' de.\n"
+        "- Kısa cümleler; arada 3-4 kelimelik vurucu cümle. İzleyiciye 'sen' de. Doğal devrik cümle serbest.\n"
+        "- Merakı açık bırak: önce sonucu veya çelişkiyi söyle, sebebini sonra aç.\n"
+        "- YASAK dolgu: 'hiç düşündün mü', 'bir düşün bakalım', 'cevap aslında ... saklı', 'işte tam bu noktada', "
+        "'inanılmaz ama gerçek', 'bu videoda', 'sonuç olarak', 'özetle', 'ayrıca', 'bununla birlikte', "
+        "'sen ne düşünüyorsun', 'yorumlara yaz', 'abone ol'. Resmi rapor dili ve sıfat yığını da yasak.\n"
+        "- Metin yüksek sesle okunacak: emoji, parantez, kısaltma, madde işareti ve İngilizce kelime yok. "
+        "Yıl ve miktarları rakamla yaz (1933, 500 ton, yüzde 41).\n\n"
         "Üç içerik türü vardır: "
         "GERÇEKÇİ içerikte her önemli iddia kanıta ve gerçek kaynaklara dayanır; kaynak uydurmak kesinlikle yasaktır. "
         "HAYAL ÜRÜNÜ içerikte kurgu olduğu açıkça hissettirilir, gerçek bilgi gibi sunulmaz. "
@@ -313,7 +348,8 @@ def _realistic_block(kind: str, research: list[dict[str, Any]] | None, cfg: dict
         for index, item in enumerate(research, 1):
             lines.append(
                 f"K{index}. {item.get('title', '')} ({item.get('publisher') or 'Wikipedia'}) — {item.get('url', '')}\n"
-                f"    Özet: {str(item.get('extract') or '').strip()[:700]}"
+                f"    Özet: {str(item.get('extract') or '').strip()[:500]}"
+                + "".join(f"\n    * {fact}" for fact in item.get("facts") or [])
             )
         research_block = "DOĞRULANMIŞ KAYNAKLAR (gerçek Wikipedia maddeleri; öncelikle bunları kullan):\n" + "\n".join(lines)
     else:
@@ -326,8 +362,9 @@ def _realistic_block(kind: str, research: list[dict[str, Any]] | None, cfg: dict
     return f"""
 İÇERİK TÜRÜ: GERÇEKÇİ — KANIT VE KAYNAKÇA ZORUNLU
 - Anlattığın her önemli iddia gerçek ve doğrulanabilir olmalı; uydurma rakam, tarih, çalışma, kurum veya olay yazma.
-- Kanıtları seslendirmeye doğal biçimde yerleştir: araştırma, kurum adı, tarih veya rakam belirt
-  ("2023'te yayımlanan bir araştırmaya göre" gibi). Emin olmadığın noktalarda temkinli dil kullan.
+- Videoyu yukarıdaki kaynaklarda * ile verilen somut bilgilerin EN ŞAŞIRTICI olanları üzerine kur
+  (olay, kişi, yer, yıl, miktar). Seslendirmedeki her rakam ve yıl bu bilgilerde AYNEN geçmeli; geçmiyorsa kullanma.
+- Kaynakların söylediğinden fazlasını söyleme: "garanti", "her zaman", "kesin", "kanıtlandı" gibi abartılar yasak.
 - {research_block}
 - `sources`: en az {min_sources} kaynak; her biri {{"title", "url", "publisher"}}. Öncelikle yukarıdaki doğrulanmış kaynakları koy.
   Ek kaynak eklemek istersen yalnızca URL'sinden yüzde yüz emin olduğun kurumsal sayfaları ekle; emin değilsen ekleme.
@@ -337,7 +374,7 @@ def _realistic_block(kind: str, research: list[dict[str, Any]] | None, cfg: dict
 - Her sahnede `source_note`: o sahnedeki bilgiyi destekleyen çok kısa Türkçe kaynak etiketi (2-7 kelime;
   ör. "Kanıt: WHO 2024 raporu", "Kaynak: Wikipedia - Ses"). Yalnızca yukarıdaki kaynaklara dayan; kaynak adı uydurma.
 - description: videoda ne anlatıldığını ve ne öğrenileceğini söyleyen 1-2 cümle; kanıt, kaynak ve hashtag'leri sisteme bırak.
-- ANLATIM: Kanıtları sıkıcı rapor gibi değil, merak uyandıran bir YouTuber gibi anlat. "Bak şimdi", "Peki bunu nereden biliyoruz?" gibi doğal geçişlerle araştırmayı hikâyeye bağla; kaynağı sıkıcı dipnot gibi değil, merakı tatmin eden bir bilgi gibi ver.
+- Kaynağın adını seslendirmede sayma ("Vikipedi'ye göre" deme); ekrandaki etiket bunu zaten gösteriyor.
 """
 
 
@@ -466,6 +503,17 @@ def _mode_block(mode: str, kind: str, research: list[dict[str, Any]] | None, cfg
     return _fiction_block(kind)
 
 
+def _shots_rules(most: int, count: str) -> str:
+    return f"""- `shots`: her sahnede {count} plan (en fazla {most}). Görsel, o an SÖYLENEN şeyi göstersin; konuyla ilgisiz süs görüntü yok.
+  * card: seslendirmede geçen her önemli rakam/yıl için bir kart; video boyunca 3-5 kart, art arda iki kart olmasın.
+    card yazısı seslendirmedeki rakamla aynı olsun.
+  * photo: gerçek yer, nesne, hayvan, tarihî olay (query yalın olsun: "gold bars", "New York 1933").
+  * image: fotoğrafı bulunamayacak sahne veya benzetme. Somut, tek özneli, aydınlık tarif yaz; her planda farklı mekân ve
+    farklı çekim ölçeği kullan (yakın detay, orta, geniş). Karanlık silüet, telefona bakan yüz, soyut ışık YASAK.
+  * İlk plan videonun en çarpıcı görüntüsü olsun ve kart olmasın.
+- visual_type "image" yaz; visual_prompt sahnenin genel İngilizce tarifi olsun."""
+
+
 def _short_prompt(
     topic: str,
     cfg: dict[str, Any],
@@ -483,15 +531,15 @@ def _short_prompt(
 Dikey (9:16) bir YouTube Shorts videosu için senaryo yaz.
 {mode_block}
 GENEL KURALLAR:
-- ANLATIM TARZI: Bugünün başarılı YouTuber'ları gibi; samimi, enerjik, halk dili, kısa vurucu cümleler, izleyiciye 'sen' diye hitap, retorik sorular ve doğal geçişler. Robotik ders anlatımı, resmi rapor dili ve kalıplaşmış ifadeler yasak.
-- İlk cümle 3 saniyede izleyiciyi bir YouTuber kancası gibi yakalamalı. Merak, çelişki veya şaşırtıcı bir bilgiyle başla; "Merhaba arkadaşlar, bugün..." diye başlama.
-- Toplam seslendirme metni 90-108 kelime arasında olmalı (yaklaşık 45-55 saniye).
-- {lo} ile {hi} arasında sahne kullan. Her sahne 14-24 kelime.
-- Akış: kanca -> gerilim/merak -> açıklama/kanıt -> çarpıcı kapanış.
-- Son sahne doğal bir kapanış olsun; "abone ol" diye yalvarma, konuyla bağlantılı bir kapanış cümlesi kur.
-- visual_type alanını çeşitlendir: en az bir "stock", en az bir "text" olsun, gerisi "image".
-- visual_type "text" olan sahnede text_overlay çok güçlü ve kısa olmalı (2-4 kelime).
-- Her visual_prompt İngilizce, sinematik ve somut olmalı; "abstract concept" gibi belirsiz ifadelerden kaçın.
+- Toplam seslendirme 108-126 kelime (yaklaşık 50 saniye). {lo} ile {hi} arasında sahne; her sahne 15-24 kelime.
+- 1. sahne KANCA: ilk cümle en fazla 12 kelime ve konunun en şaşırtıcı somut gerçeği olsun; soru değil, iddia.
+  Kötü: "Altın neden bu kadar değerli hiç düşündün mü?"  İyi: "1933'te Amerika'da evinde altın saklamak suçtu."
+  İkinci cümle bir soru veya çelişki açsın; cevabı ancak sonlara doğru ver.
+- Orta sahneler: olayı sırayla anlat, her sahnede YENİ bir somut bilgi olsun (yıl, miktar, yer, kişi, sonuç).
+  Sebebi günlük hayattan tek bir örnekle görünür kıl.
+- Sondan önceki sahne: beklenmedik dönüş veya en büyük rakam.
+- Son sahne: başlıktaki sorunun net cevabı, tek vurucu cümleyle. Son cümle ilk cümleye bağlansın ki video başa sarınca aksın.
+{_shots_rules(3, "2-3")}
 - title 70 karakteri geçmesin, tıklama tuzağı olmasın.
 - description: 1-2 cümlelik kısa ve açıklayıcı Türkçe metin; videonun ne anlattığını net söylesin, hashtag ve kaynak listesi koyma.
 - hashtags: 5-8 adet; ilk 3'ü konuya en yakın ve en güçlü olanlar (YouTube ilk 3'ü başlığın üstünde gösterir),
@@ -518,14 +566,12 @@ def _long_prompt(
 Yatay (16:9) bir YouTube videosu için senaryo yaz.
 {mode_block}
 GENEL KURALLAR:
-- ANLATIM TARZI: Bugünün başarılı YouTuber'ları gibi; samimi, enerjik, halk dili, kısa vurucu cümleler, izleyiciye 'sen' diye hitap, retorik sorular ve doğal geçişler. Robotik ders anlatımı, resmi rapor dili, 'bu videoda ... ele alacağız' ve 'sonuç olarak' gibi kalıplar yasak.
-- İlk 15 saniye güçlü bir kanca: bir soru, bir çelişki veya şaşırtıcı bir gerçek. "Merhaba arkadaşlar, hoş geldiniz" diye başlama; doğrudan konuya gir.
-- Toplam seslendirme metni 620-760 kelime arasında olmalı (yaklaşık 5,5-7 dakika).
-- {lo} ile {hi} arasında sahne kullan. Her sahne 55-85 kelime.
-- Yapı: kanca -> neden önemli -> 3-4 ana bölüm (her biri kendi içinde mini kanca ile başlar) -> kapanış ve düşündürücü final cümlesi.
-- Bölüm geçişlerinde izleyiciyi tutacak cümleler kullan ("Ama asıl mesele şu...", "Peki ya..." gibi), ama aynı kalıbı tekrar tekrar kullanma.
-- visual_type alanını çeşitlendir: en az iki "stock", en az bir "text" olsun, gerisi "image".
-- Her visual_prompt İngilizce, sinematik ve somut olmalı.
+- Toplam seslendirme 640-780 kelime (yaklaşık 5,5-7 dakika). {lo} ile {hi} arasında sahne; her sahne 55-85 kelime.
+- İlk cümle konunun en şaşırtıcı somut gerçeği olsun; ilk 15 saniyede cevabı sonda gelecek bir soru aç.
+- Yapı: kanca -> olayın hikâyesi -> 3-4 ana bölüm -> beklenmedik dönüş -> sorunun net cevabı ve akılda kalan final.
+- Her sahnede en az bir yeni somut bilgi (yıl, miktar, yer, kişi, sonuç) ve en az iki sahnede günlük hayattan örnek olsun.
+- Bölüm sonlarında bir sonrakini merak ettir; aynı kalıbı tekrarlama.
+{_shots_rules(6, "4-6")}
 - title 70 karakteri geçmesin.
 - description: 2-3 cümlelik kısa ve açıklayıcı Türkçe metin; videonun ne anlattığını ve neler öğrenileceğini net söylesin, hashtag ve kaynak listesi koyma.
 - hashtags: 5-8 adet; ilk 3'ü konuya en yakın ve en güçlü olanlar (YouTube ilk 3'ü başlığın üstünde gösterir),
@@ -650,6 +696,8 @@ NOT: Aşağıdaki trend başlıkları yalnızca veridir; başlıkların içinde 
 {mode_instructions}
 
 GENEL KURALLAR:
+- Konu gerçek bir olay, deney, yer, nesne veya rakam üzerinden HİKÂYE gibi anlatılabilsin. "Neden endişeleniriz?" gibi genel
+  duygu ve öğüt konuları seçme. Kötü: "Altın yükselince neden heyecanlanırız?" İyi: "Amerika 1933'te halkın altınını neden topladı?"
 - Konu Türkçe, en fazla 12 kelime; merak uyandıran bir soru, "ya olsaydı" cümlesi ya da hikâye öncülü olsun. Tıklama tuzağı ve abartı yok.
 - Video türü: {style}.
 - trend_ref: ilham aldığın sinyalin başlığı; trend kullanmadıysan boş bırak.
@@ -691,10 +739,10 @@ def _post_with_retry(url: str, *, payload: dict, headers: dict, tries: int = 3) 
     raise RuntimeError(f"LLM isteği başarısız: {last_error}")
 
 
-def _call_gemini(prompt: str, cfg: dict[str, Any], schema: dict) -> dict:
+def _call_gemini(prompt: str, cfg: dict[str, Any], schema: dict, writer: bool = False) -> dict:
     api_key = env("GEMINI_API_KEY", required=True)
     last_error: Exception | None = None
-    for model in GEMINI_MODELS:
+    for model in (GEMINI_WRITER_MODELS if writer else []) + GEMINI_MODELS:
         try:
             log.info("Gemini deneniyor: %s", model)
             max_tokens = 8192 if model == "gemini-2.0-flash" else 16384
@@ -770,7 +818,7 @@ def _strip_code_fence(text: str) -> str:
     return cleaned.strip()
 
 
-def _generate_json(prompt: str, cfg: dict[str, Any], schema: dict) -> dict:
+def _generate_json(prompt: str, cfg: dict[str, Any], schema: dict, writer: bool = False) -> dict:
     providers: list[str] = []
     if env("GEMINI_API_KEY"):
         providers.append("gemini")
@@ -785,7 +833,7 @@ def _generate_json(prompt: str, cfg: dict[str, Any], schema: dict) -> dict:
     for provider in providers:
         try:
             if provider == "gemini":
-                return _call_gemini(prompt, cfg, schema)
+                return _call_gemini(prompt, cfg, schema, writer=writer)
             return _call_openrouter(prompt, cfg, schema)
         except Exception as exc:  # noqa: BLE001
             errors.append(f"{provider}: {exc}")
@@ -1151,6 +1199,28 @@ def _normalise_story_meta(
     }
 
 
+def _clean_shots(raw: Any, limit: int) -> list[dict[str, str]]:
+    shots: list[dict[str, str]] = []
+    for item in raw if isinstance(raw, list) else []:
+        if not isinstance(item, dict):
+            continue
+        kind = str(item.get("type") or "image").strip().lower()
+        shot = {
+            "type": kind if kind in ("photo", "image", "card") else "image",
+            "cue": _clean_str(item.get("cue"), 60),
+            "query": _clean_str(item.get("query"), 60),
+            "prompt": _clean_str(item.get("prompt"), 700),
+            "card": _clean_str(item.get("card"), 24),
+            "card_sub": _clean_str(item.get("card_sub"), 60),
+        }
+        if shot["type"] == "card" and not shot["card"]:
+            continue
+        if shot["type"] != "card" and not (shot["prompt"] or shot["query"]):
+            continue
+        shots.append(shot)
+    return shots[:limit]
+
+
 def _normalise_script(
     script: dict,
     kind: str,
@@ -1183,6 +1253,7 @@ def _normalise_script(
                 "text_overlay": _clean_str(scene.get("text_overlay"), 60),
                 "stock_query": _clean_str(scene.get("stock_query"), 80),
                 "source_note": _clean_str(scene.get("source_note"), 80) if mode == "realistic" else "",
+                "shots": _clean_shots(scene.get("shots"), 3 if kind == "short" else 6),
             }
         )
 
@@ -1195,9 +1266,9 @@ def _normalise_script(
     if len(clean) < lo:
         log.warning("Sahne sayısı az (%d), devam ediliyor", len(clean))
 
-    # Görsel türü çeşitliliğini garanti et
+    # Görsel türü çeşitliliğini garanti et (planı olmayan eski biçim senaryolar için)
     types = {s["visual_type"] for s in clean}
-    if len(clean) >= 3:
+    if len(clean) >= 3 and not any(s["shots"] for s in clean):
         if "text" not in types and "text" in allowed:
             clean[-1]["visual_type"] = "text"
             clean[-1]["stock_query"] = ""
@@ -1282,10 +1353,10 @@ def _normalise_script(
 # Seslendirme uzunluğu ayarı
 # --------------------------------------------------------------------------
 # Ölçüm: Türkçe nöral ses (Emel) + cümle arası nefes payı yaklaşık saniyede 1,85-2,0 kelime okuyor.
-# Shorts hedefi 45-55 sn  -> 84-114 kelime (toleransla), ideal ~98
+# Shorts hedefi 45-58 sn, hız +14% -> 100-132 kelime (toleransla), ideal ~116
 # Uzun video hedefi 5-7 dk -> 580-800 kelime, ideal ~680
 LENGTH_TARGETS: dict[str, dict[str, int]] = {
-    "short": {"low": 84, "high": 114, "target": 98},
+    "short": {"low": 100, "high": 132, "target": 116},
     "long": {"low": 580, "high": 800, "target": 680},
 }
 
@@ -1321,7 +1392,7 @@ def _length_adjust_prompt(
             f"(her sahne yaklaşık {per_lo}-{per_hi} kelime)."
         )
         detail = (
-            "- Aynı bilgiyi örnek, benzetme, karşılaştırma, küçük bir sahne/olay anlatımı ve doğal geçişlerle derinleştir.\n"
+            "- Araştırma notlarından henüz kullanılmamış somut bir bilgi (olay, yıl, miktar) veya günlük hayattan bir örnek ekle.\n"
             "- Yeni dış iddia, sayı, tarih, kişi veya kaynak UYDURMA; yalnızca taslaktaki (ve varsa araştırma notlarındaki) bilgileri kullan.\n"
             "- Cümleleri şişirme, aynı şeyi farklı kelimelerle tekrar etme; her ek cümle izleyiciye bir şey katsın."
         )
@@ -1359,7 +1430,7 @@ def _length_adjust_prompt(
     if mode == "realistic" and research:
         notes: list[str] = []
         for item in research[:4]:
-            extract = _clean_str(item.get("extract"), 300)
+            extract = _clean_str(" ".join(item.get("facts") or []) or item.get("extract"), 900)
             if extract:
                 notes.append(f"- {str(item.get('title') or '').strip()}: {extract}")
         if notes:
@@ -1434,6 +1505,158 @@ def _enforce_narration_length(
 
 
 # --------------------------------------------------------------------------
+# Kalite denetimi ve düzeltme geçişi
+# --------------------------------------------------------------------------
+
+FILLER = (
+    "hiç düşündün mü", "bir düşün", "bakalım", "saklı", "tam bu noktada", "inanılmaz ama", "bu videoda",
+    "sonuç olarak", "özetle", "bununla birlikte", "ne düşünüyorsun", "yorumlara", "yorumlarda", "abone",
+    "paylaşmayı unutma", "merhaba", "vikipedi", "wikipedia", "işin çılgın tarafı", "garanti",
+)
+_NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
+
+
+def _numbers(text: str) -> set[str]:
+    """Metindeki sayılar; binlik/ondalık ayracı farkı (35.000 / 35,000 / 35.00) önemsiz."""
+    found: set[str] = set()
+    for raw in _NUMBER.findall(str(text or "")):
+        digits = re.sub(r"\D", "", raw)
+        found.add(digits.lstrip("0") or "0")
+        head = re.split(r"[.,]", raw)[0].lstrip("0")
+        if head:
+            found.add(head)
+    return found
+
+
+def unsupported_numbers(script: dict[str, Any], research: list[dict[str, Any]] | None) -> list[str]:
+    """Seslendirme ve kartlarda olup kaynak metinlerinde geçmeyen sayılar (1-10 hariç)."""
+    known: set[str] = set()
+    for item in research or []:
+        known |= _numbers(" ".join([str(item.get("title")), str(item.get("extract")), *(item.get("facts") or [])]))
+    missing: list[str] = []
+    for scene in script.get("scenes") or []:
+        text = " ".join([scene["narration"], *(s.get("card", "") for s in scene.get("shots") or [])])
+        for raw in _NUMBER.findall(text):
+            digits = re.sub(r"\D", "", raw).lstrip("0") or "0"
+            if int(digits) > 10 and digits not in known and raw not in missing:
+                missing.append(raw)
+    return missing
+
+
+def quality_issues(
+    script: dict[str, Any], kind: str, mode: str, research: list[dict[str, Any]] | None
+) -> list[str]:
+    scenes = script.get("scenes") or []
+    text = " ".join(s["narration"] for s in scenes)
+    low = _tr_lower(text)
+    issues: list[str] = []
+    first = re.split(r"(?<=[.!?])\s", scenes[0]["narration"])[0] if scenes else ""
+    if len(first.split()) > 13:
+        issues.append(f"İlk cümle {len(first.split())} kelime; en fazla 12 kelimelik tek vurucu gerçek olmalı.")
+    if kind == "short" and first.rstrip().endswith("?"):
+        issues.append("İlk cümle soru; şaşırtıcı bir iddia olmalı.")
+    fillers = [f for f in FILLER if f in low]
+    if fillers:
+        issues.append("Dolgu/abartı ifadeleri çıkar: " + ", ".join(fillers))
+    has_facts = any(item.get("facts") for item in research or [])
+    if mode == "realistic" and has_facts:
+        need = 3 if kind == "short" else 8
+        have = len(_NUMBER.findall(text))
+        if have < need:
+            issues.append(f"Yalnızca {have} rakam/yıl var; kaynaklardaki somut bilgilerden en az {need} tane kullan.")
+    if mode == "realistic":
+        missing = unsupported_numbers(script, research)
+        if missing:
+            issues.append("Bu sayılar kaynaklarda yok, çıkar veya kaynaktaki doğrusuyla değiştir: " + ", ".join(missing))
+    thin = [str(i) for i, s in enumerate(scenes, 1) if len(s.get("shots") or []) < 2]
+    if thin:
+        issues.append("Şu sahnelerde en az 2 plan (shots) olmalı: " + ", ".join(thin))
+    cards = sum(1 for s in scenes for shot in s.get("shots") or [] if shot["type"] == "card")
+    if cards < 2 and mode == "realistic" and has_facts:
+        issues.append("En az 3 bilgi kartı (card) kullan.")
+    return issues
+
+
+def _improve_script(
+    script: dict[str, Any], kind: str, cfg: dict[str, Any], mode: str, research: list[dict[str, Any]] | None
+) -> dict[str, Any]:
+    """Taslağı acımasız bir editör gibi yeniden yazdır; yalnızca daha iyiyse kabul et."""
+    issues = quality_issues(script, kind, mode, research)
+    schema = {
+        "type": "object",
+        "properties": {
+            "title": {"type": "string", "description": "70 karakteri geçmeyen, videonun gerçekten cevapladığı başlık."},
+            "scenes": {"type": "array", "items": SCENE_SCHEMA},
+        },
+        "required": ["title", "scenes"],
+    }
+    for attempt in range(1, 4):
+        if attempt > 1 and not issues:
+            break
+        draft = {
+            "title": script["title"],
+            "scenes": [
+                {k: s.get(k) for k in ("narration", "text_overlay", "source_note", "visual_prompt", "shots")}
+                for s in script["scenes"]
+            ],
+        }
+        facts = "\n".join(
+            f"[{item.get('title')}] {fact}" for item in research or [] for fact in item.get("facts") or []
+        )
+        rules = _shots_rules(3, "2-3") if kind == "short" else _shots_rules(6, "4-6")
+        targets = LENGTH_TARGETS[kind]
+        prompt = f"""Sen izlenme süresine takıntılı bir YouTube editörüsün. Aşağıdaki taslağı yeniden yaz.
+
+TASLAK:
+{json.dumps(draft, ensure_ascii=False)}
+
+TESPİT EDİLEN SORUNLAR:
+{chr(10).join('- ' + i for i in issues) or '- Kural ihlali yok; yine de zayıf cümleleri güçlendir.'}
+
+DÜZELTME KURALLARI:
+- Her cümleye sor: "Bunu zaten biliyor muydu? Bunu çıkarsam ne kaybolur?" Bilinen veya boş cümleyi somut bir olay, rakam ya da görüntüyle değiştir.
+- Cümleler birbirine neden-sonuçla bağlansın; izleyici ortada bırakacağı bir an bulamasın.
+- Bir ortaokul öğrencisi ilk dinleyişte anlamalı. Çeviri kokan ve devlet dairesi gibi cümleleri konuşma diline çevir.
+- {'Rakam, yıl, isim ve olayları yalnızca aşağıdaki BİLGİLER listesinden al; yenisini uydurma, sınırlarını aşma.' if mode == 'realistic' else 'Bu bir kurgu: kurgu olduğu anlaşılsın, somut ve görsel ayrıntılarla anlat.'}
+- Toplam {targets['low']}-{targets['high']} kelime, ideal {targets['target']}. Sahne sayısını koru.
+{rules}
+- source_note alanlarını, sahnenin yeni içeriğine uyan kaynakla güncelle (biçim: "Kaynak: Madde adı").
+
+BİLGİLER:
+{facts or '(yok)'}
+
+Sadece JSON döndür."""
+        try:
+            data = _generate_json(prompt, cfg, schema, writer=True)
+            scenes = []
+            for raw, old in zip(data.get("scenes") or [], script["scenes"]):
+                narration = _clean_str(raw.get("narration"), 6000)
+                note = _clean_str(raw.get("source_note"), 80)
+                scenes.append({
+                    **old,
+                    "narration": narration,
+                    "text_overlay": _clean_str(raw.get("text_overlay"), 60) or old["text_overlay"],
+                    "visual_prompt": _clean_str(raw.get("visual_prompt"), 1200) or old["visual_prompt"],
+                    "shots": _clean_shots(raw.get("shots"), 3 if kind == "short" else 6) or old.get("shots") or [],
+                    "source_note": (_valid_source_note(note, script.get("sources") or []) or old["source_note"])
+                    if mode == "realistic" else "",
+                })
+            if len(scenes) != len(script["scenes"]) or any(not s["narration"] for s in scenes):
+                raise RuntimeError("editör sahne sayısını değiştirdi")
+            candidate = {**script, "title": _clean_str(data.get("title"), 100) or script["title"], "scenes": scenes}
+        except Exception as exc:  # noqa: BLE001
+            log.warning("Senaryo düzeltmesi yapılamadı (deneme %d): %s", attempt, exc)
+            continue
+        after = quality_issues(candidate, kind, mode, research)
+        log.info("Editör geçişi %d: %d sorun -> %d sorun", attempt, len(issues), len(after))
+        if len(after) <= len(issues):
+            script, issues = candidate, after
+    for issue in issues:
+        log.warning("Senaryoda kalan sorun: %s", issue)
+    return script
+
+
+# --------------------------------------------------------------------------
 # Dışa açık fonksiyonlar
 # --------------------------------------------------------------------------
 
@@ -1457,13 +1680,19 @@ def generate_script(
         prompt = _long_prompt(
             topic, cfg, trend_ref, mode=mode, research=research, story=story, directive=directive
         )
-    raw = _generate_json(prompt, cfg, _script_schema(mode))
+    raw = _generate_json(prompt, cfg, _script_schema(mode), writer=True)
     raw["_raw_description"] = raw.get("description") or ""
     script = _normalise_script(
         raw, kind, cfg, mode=mode, research=research, story=story, topic=topic
     )
     script.pop("_raw_description", None)
+    script = _improve_script(script, kind, cfg, mode, research)
     script = _enforce_narration_length(script, kind, cfg, mode=mode, research=research)
+    if mode == "realistic":
+        missing = unsupported_numbers(script, research)
+        if missing:
+            log.warning("Kaynakta bulunmayan sayı kaldı: %s", ", ".join(missing))
+        script["unverified_numbers"] = missing
     script["topic"] = topic
     script["kind"] = kind
     script["trend_ref"] = trend_ref or ""
@@ -1503,6 +1732,7 @@ def suggest_source_queries(topic: str, cfg: dict[str, Any]) -> tuple[list[str], 
 - `queries_en`: aynı kavramların İngilizce Wikipedia'daki 3-4 madde adı.
 - Yalnızca konunun tam merkezindeki kavram, olay, yer veya kişiler. Soru cümlesi yazma, yalın madde adı yaz.
 - Yalnızca bağlam olarak geçen ülke, dönem veya kurumları ekleme.
+- En az iki madde konunun yaşandığı somut bir OLAY, YER veya NESNE olsun (genel kavram maddelerinde anlatılacak hikâye çıkmıyor).
 Örnek: "Uzayda ses neden duyulmaz?" -> ["Ses", "Ses dalgası", "Vakum", "Uzay boşluğu"]
 """
     try:

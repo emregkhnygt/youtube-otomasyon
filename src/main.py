@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from . import assemble, audiofx, llm, music, subtitles, thumbnail, trends, tts, upload, visuals
+from . import assemble, audiofx, llm, music, shots, subtitles, thumbnail, trends, tts, upload
 from . import sources as sources_mod
 from . import state as state_mod
 from . import storage as storage_mod
@@ -276,7 +276,7 @@ def _thumbnail_background(
 
     Öncelik: AI görsel -> stok video karesi -> yazı kartı (bulanıklaştırılır).
     """
-    for source in ("ai", "stock"):
+    for source in ("photo", "ai", "stock"):
         for visual in scene_visuals:
             if visual.get("source") != source:
                 continue
@@ -458,6 +458,7 @@ def run(args: argparse.Namespace) -> int:
     scene_visuals: list[dict[str, Any]] = []
     scene_durations: list[float] = []
 
+    builder = shots.ShotBuilder(cfg, kind, width, height, fps, scenes_dir)
     total_scenes = len(script["scenes"])
     for index, scene in enumerate(script["scenes"]):
         log.info("--- Sahne %d/%d ---", index + 1, total_scenes)
@@ -483,16 +484,17 @@ def run(args: argparse.Namespace) -> int:
             word_count = len(text.split())
             log.info("Ses: %.1fs (%d kelime)", audio_duration, word_count)
 
-        visual = visuals.fetch_scene_visual(scene, index, width, height, scenes_dir, cfg)
-        clip_path = scenes_dir / f"clip-{index:02d}.mp4"
-        assemble.build_scene_clip(visual, clip_duration, clip_path, width, height, fps, index)
+        clips, used = builder.build_scene(scene, words, clip_duration, index)
 
         scene_words.append(words)
         scene_audio.append(audio_path)
         scene_tails.append(tail)
-        scene_clips.append(clip_path)
-        scene_visuals.append(visual)
+        scene_clips.extend(clips)
+        scene_visuals.extend(used)
         scene_durations.append(clip_duration)
+
+    script["photo_credits"] = builder.credits
+    log.info("Planlar: %d klip %s", len(scene_clips), builder.stats)
 
     # Zaman çizelgesi
     scene_starts: list[float] = []
