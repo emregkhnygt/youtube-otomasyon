@@ -74,3 +74,8 @@ def test_fotograf_aranan_nesneyi_gostermeli():
     assert visuals.photo_matches("gold vault", "Kennett, California. Old bank vault", "gold mining town")
     assert visuals.photo_matches("gold bars", "Gold bar", "bullion bars")
     assert not visuals.photo_matches("1933", "Chicago 1933", "")
+
+
+def test_haber_dili_yakalanir():
+    issues = " ".join(llm.quality_issues(_script("Küresel çarklar kilitlendi, üretim felç oldu."), "short", "fiction", []))
+    assert "plaza dili" in issues

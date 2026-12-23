@@ -194,6 +194,11 @@ def title_matches(title: str, query: str) -> bool:
     query_stems = _stems(query)
     if not _contains(title_stems, query_stems):
         return False
+    # Fazladan sözcük maddeyi başka konuya çevirir ("Supply chain" -> "Supply chain attack");
+    # yalnız yıl ve "as/an/ve" gibi kısa sözcükler serbest.
+    extra = [t for t in title_stems if not any(_same(t, q) for q in query_stems)]
+    if any(not t.isdigit() and len(t) > 2 for t in extra):
+        return False
     return len(query_stems) >= 2 or len(title_stems) == len(query_stems)
 
 

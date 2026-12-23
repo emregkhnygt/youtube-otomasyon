@@ -310,6 +310,10 @@ def _system_prompt(cfg: dict[str, Any]) -> str:
         "'Dün bir ekmek aldığın parayla bugün yarım ekmek alıyorsun' de.\n"
         "- Kısa cümleler; arada 3-4 kelimelik vurucu cümle. İzleyiciye 'sen' de. Doğal devrik cümle serbest.\n"
         "- Merakı açık bırak: önce sonucu veya çelişkiyi söyle, sebebini sonra aç.\n"
+        "- HALK DİLİ: mahallede, çay ocağında anlatır gibi. Haber bülteni ve plaza dili yasak. "
+        "'Piyasayı ele geçirdi' deme, 'Dünyaya bunu neredeyse tek başına o satıyor' de. "
+        "'Arz açığı' deme, 'herkese yetmiyor' de. 'Üretim felç olur' deme, 'telefon fabrikası durur, eldeki telefon da pahalanır' de. "
+        "Yabancı kişi adını yalnız hikâye için şartsa söyle.\n"
         "- YASAK dolgu: 'hiç düşündün mü', 'bir düşün bakalım', 'cevap aslında ... saklı', 'işte tam bu noktada', "
         "'inanılmaz ama gerçek', 'bu videoda', 'sonuç olarak', 'özetle', 'ayrıca', 'bununla birlikte', "
         "'sen ne düşünüyorsun', 'yorumlara yaz', 'abone ol'. Resmi rapor dili ve sıfat yığını da yasak.\n"
@@ -538,7 +542,7 @@ GENEL KURALLAR:
 - Orta sahneler: olayı sırayla anlat, her sahnede YENİ bir somut bilgi olsun (yıl, miktar, yer, kişi, sonuç).
   Sebebi günlük hayattan tek bir örnekle görünür kıl.
 - Sondan önceki sahne: beklenmedik dönüş veya en büyük rakam.
-- Son sahne: başlıktaki sorunun net cevabı, tek vurucu cümleyle. Son cümle ilk cümleye bağlansın ki video başa sarınca aksın.
+- Son sahne: başlıktaki sorunun net cevabı, tek vurucu cümleyle; izleyicinin evindeki, cebindeki bir şey üzerinden söyle (telefon, araba, ekmek). Son cümle ilk cümleye bağlansın ki video başa sarınca aksın.
 {_shots_rules(3, "2-3")}
 - title 70 karakteri geçmesin, tıklama tuzağı olmasın.
 - description: 1-2 cümlelik kısa ve açıklayıcı Türkçe metin; videonun ne anlattığını net söylesin, hashtag ve kaynak listesi koyma.
@@ -1513,6 +1517,12 @@ FILLER = (
     "sonuç olarak", "özetle", "bununla birlikte", "ne düşünüyorsun", "yorumlara", "yorumlarda", "abone",
     "paylaşmayı unutma", "merhaba", "vikipedi", "wikipedia", "işin çılgın tarafı", "garanti",
 )
+# Haber/plaza dili: izleyici bunları konuşurken kullanmaz
+STIFF = (
+    "devreye sok", "ele geçirdi", "küresel", "arz açığı", "metrik ton", "felç ol", "bağımlılığı", "hakimiyet",
+    "ihracat vana", "çarklar", "tesisi haline", "stratejik", "potansiyel", "önem arz", "söz konusu", "gerçekleştir",
+    "bulunmaktadır", "sağlamaktadır", "olarak bilin", "dinamik", "süreç", "kapsamında", "itibarıyla", "tarihinde",
+)
 _NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 
 
@@ -1582,6 +1592,9 @@ def quality_issues(
     fillers = [f for f in FILLER if f in low]
     if fillers:
         issues.append("Dolgu/abartı ifadeleri çıkar: " + ", ".join(fillers))
+    stiff = [s for s in STIFF if s in low]
+    if stiff:
+        issues.append("Haber/plaza dili var, gündelik konuşmayla söyle: " + ", ".join(stiff))
     has_facts = any(item.get("facts") for item in research or [])
     if mode == "realistic" and has_facts:
         need = 3 if kind == "short" else 8

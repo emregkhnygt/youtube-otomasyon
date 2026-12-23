@@ -77,6 +77,7 @@ def test_ilgili_baslik_kabul(title, query):
         ("İsveç ekonomisi", "maaş artışı"),
         ("Altın Kelebek Ödülleri", "Altın"),
         ("Liman", "güvenli liman"),
+        ("Supply chain attack", "Supply chain"),
     ],
 )
 def test_ilgisiz_baslik_red(title, query):
