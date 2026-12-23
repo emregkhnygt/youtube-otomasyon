@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 import logging
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone, tzinfo
 from pathlib import Path
 from typing import Any
 
@@ -67,6 +67,27 @@ def record_video(state: dict[str, Any], record: dict[str, Any]) -> None:
     # Geçmişi şişirmemek için son 500 kaydı tut
     if len(state["videos"]) > 500:
         state["videos"] = state["videos"][-500:]
+
+
+def record_upload(state: dict[str, Any], kind: str, video_id: str, publish_at_utc: str) -> None:
+    """Yükleme biter bitmez yazılan kısa kayıt; sonraki adımlar çökse de tekrar yüklemeyi önler."""
+    uploads = state.setdefault("uploads", [])
+    uploads.append({"type": kind, "video_id": video_id, "publish_at_utc": publish_at_utc})
+    state["uploads"] = uploads[-100:]
+
+
+def uploaded_for_day(state: dict[str, Any], kind: str, day: date, tz: tzinfo) -> str | None:
+    """Bu türden, yayın günü `day` olan yüklenmiş videonun kimliği (yoksa None). Denemeler sayılmaz."""
+    for item in [*(state.get("uploads") or []), *(state.get("videos") or [])]:
+        if item.get("type") != kind or item.get("dry_run") or not item.get("video_id"):
+            continue
+        try:
+            published = datetime.fromisoformat(str(item.get("publish_at_utc")).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if published.astimezone(tz).date() == day:
+            return str(item["video_id"])
+    return None
 
 
 def remaining_topics(state: dict[str, Any]) -> int:
