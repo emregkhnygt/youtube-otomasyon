@@ -503,7 +503,7 @@ def run(args: argparse.Namespace) -> int:
     topic_meta: dict[str, Any] = {}
     research: list[dict[str, Any]] = []
 
-    ready = _load_script(args.script, kind) if args.script else None
+    ready = _load_script(args.script, kind) if getattr(args, "script", None) else None
     if ready:
         mode, topic, topic_source = "realistic", ready["topic"], "senaryo"
         log.info("Hazır senaryo: %s", ready["title"])
