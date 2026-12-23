@@ -1,59 +1,74 @@
 {
-  "fetched_at": "2026-12-22T20:08:06Z",
+  "fetched_at": "2026-12-23T02:08:18Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "الإنتر ضد لاتسيو",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "hisse geri alımı",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "porto b",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "sultanlar ligi",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "ibrahim çelikkol",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "erzurumspor fk",
+      "title": "gram altın fiyatı",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "ardahan",
+      "title": "ogeday",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "kürdistan demokrat partisi",
+      "title": "gabriel sara",
       "source": "google_trends",
-      "meta": "100+"
+      "meta": "200+"
     },
     {
-      "title": "inter - lazio",
+      "title": "anne yarısı 13 bölüm",
       "source": "google_trends",
-      "meta": "5000+"
+      "meta": "1000+"
     },
     {
-      "title": "yenibelde neresi",
+      "title": "paribu",
       "source": "google_trends",
-      "meta": "500+"
+      "meta": "1000+"
     },
     {
-      "title": "Yeni asgari ücret belli oldu",
+      "title": "tv8 canlı",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "tv8 canlı izle",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "ez abde",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "sporting",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "battlestar galactica",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "2027 asgari ücret zammı belli oldu: 36.521 TL - CNBC-e",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Eisenkot'un Trump görüşmesinde Türkiye detayı! İsrail'in planı ortaya çıktı",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Cumhurbaşkanı Erdoğan'dan 'Türkiye sineması' tartışmasına ilişkin yorum",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Teknik Direktörümüz Emre Belözoğlu galibiyet hakkında konuştu",
       "source": "google_news",
       "meta": ""
     },
@@ -63,32 +78,7 @@
       "meta": ""
     },
     {
-      "title": "Cumhurbaşkanı Erdoğan'dan önemli açıklamalar",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Mehmet Şimşek’ten emekli aylığı açıklaması",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Kahramanmaraş okul saldırganının Discord yazışmaları ortaya çıktı: \"Her halükarda ünlü olmalıyım\"",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Son dakika... İmamoğlu'ndan İBB davası mütalaasına ilk tepki: 'Hem ihbar ediyorum, hem de ifşa ediyorum!'",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Van'a acil yardım ödeneği",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "TİM Başkanı Gültepe'den Made in EU çıkışı: Adil rekabet istiyoruz",
+      "title": "İmamoğlu Çıkar Amaçlı Suç Örgütü davasında 1234 sayfalık mütalaa",
       "source": "google_news",
       "meta": ""
     },
@@ -98,22 +88,22 @@
       "meta": ""
     },
     {
-      "title": "Özgür Özel, iktidarın asgari ücret planını açıkladı: Rakam paylaştı",
+      "title": "Bakan Çiftçi açıkladı... Van'da 517 artçı deprem! 1.620 personel ve 500 araç sahada",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Dışişleri Bakanlığı, Husileri 'en güçlü şekilde' kınadı | Dış Haberler",
+      "title": "TİM Başkanı Gültepe'den Made in EU çıkışı: Adil rekabet istiyoruz",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Trump, yeni İsrail Başbakanı Eisenkot ile ilk kez görüşecek",
+      "title": "Ali Tatar’ı intihara sürüklemekle suçlanan eski savcı, zaman aşımı nedeniyle hakkındaki davaların düşürülmesini istedi: ‘Kardeşimin kanı hâlâ ılık, zaman aşımı yok’",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İsrail Başbakanı Eisenkot'tan Netanyahu itirafı! 'Beni bilgilendirmedi'",
+      "title": "AK Parti Sözcüsü Çelik'ten Sudan'a taziye mesajı",
       "source": "google_news",
       "meta": ""
     },
@@ -123,34 +113,19 @@
       "meta": ""
     },
     {
-      "title": "Altında düşüş sürüyor: İşte son fiyatlar",
+      "title": "Kuzey Kore lideri Kim kararını duyurdu: Dünyaya tehdit dolu mesaj",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Ekim 2011 Van depremi",
-      "source": "wikipedia",
-      "meta": "11.247 görüntülenme"
+      "title": "Eşini uyuşturup tecavüz eden Philip Young'a müebbet hapis",
+      "source": "google_news",
+      "meta": ""
     },
     {
-      "title": "M12 (İstanbul Metrosu)",
-      "source": "wikipedia",
-      "meta": "7.908 görüntülenme"
-    },
-    {
-      "title": "Nardugan",
-      "source": "wikipedia",
-      "meta": "5.155 görüntülenme"
-    },
-    {
-      "title": "2023 Kahramanmaraş depremleri",
-      "source": "wikipedia",
-      "meta": "4.339 görüntülenme"
-    },
-    {
-      "title": "Feyyaz Duman",
-      "source": "wikipedia",
-      "meta": "4.202 görüntülenme"
+      "title": "Altında düşüş sürüyor: İşte son fiyatlar",
+      "source": "google_news",
+      "meta": ""
     }
   ]
 }

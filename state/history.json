@@ -3,7 +3,8 @@
     "Van depremleri neden sık oluyor ve sismik boşluk nedir?",
     "El Nino dünyadaki hava durumunu nasıl bu kadar hızlı değiştiriyor?",
     "Altın fiyatları neden küresel krizlerde hep en güvenli liman oluyor?",
-    "Enflasyon ve maaş artışları insan psikolojisini nasıl etkiler?"
+    "Enflasyon ve maaş artışları insan psikolojisini nasıl etkiler?",
+    "Ya asgari ücret tamamen dijital kripto paralardan ödenseydi ne olurdu?"
   ],
   "videos": [
     {
@@ -157,6 +158,28 @@
       "drive_link": null,
       "archive_path": null,
       "created_at": "2026-12-22T16:42:33.732424+00:00"
+    },
+    {
+      "type": "short",
+      "mode": "fiction",
+      "topic": "Ya asgari ücret tamamen dijital kripto paralardan ödenseydi ne olurdu?",
+      "topic_source": "scifi",
+      "topic_angle": "scifi",
+      "trend_ref": "2027 asgari ücret zammı belli oldu: 36.521 TL - CNBC-e",
+      "title": "Asgari Ücret Kripto Para Olsaydı Ne Olurdu?",
+      "video_id": null,
+      "url": null,
+      "publish_at_utc": "2026-12-23T18:30:00.000Z",
+      "duration_seconds": 43.7,
+      "scenes": 6,
+      "dry_run": true,
+      "sources_count": 0,
+      "evidence_count": 0,
+      "sources": [],
+      "story": null,
+      "drive_link": null,
+      "archive_path": null,
+      "created_at": "2026-12-23T02:12:42.664721+00:00"
     }
   ]
 }
