@@ -1,156 +1,131 @@
 {
-  "fetched_at": "2026-12-23T02:50:53Z",
+  "fetched_at": "2026-12-23T12:58:32Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "clint eastwood",
+      "title": "bonservis",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "erivan",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "gram altın fiyatı",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "ogeday",
+      "title": "22 aralık reyting sonuçları",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "gabriel sara",
+      "title": "ernest poku",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "mega haber",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "2027 engelli maaşı ne kadar oldu",
+      "source": "google_trends",
+      "meta": "2000+"
+    },
+    {
+      "title": "2027",
+      "source": "google_trends",
+      "meta": "5000+"
+    },
+    {
+      "title": "marco asensio",
+      "source": "google_trends",
+      "meta": "2000+"
+    },
+    {
+      "title": "masterchef 2. ceketi kim kazandı",
+      "source": "google_trends",
+      "meta": "2000+"
+    },
+    {
+      "title": "yumurta",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "anne yarısı 13 bölüm",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "paribu",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "tv8 canlı",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "tv8 canlı izle",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "ez abde",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "sporting",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "TÜRK-İŞ ve HAK-İŞ'ten asgari ücret açıklaması",
+      "title": "Son dakika: Asgari ücret belli oldu! İşte 2027 yılında milyonlarca çalışanın alacağı yeni maaş",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Eisenkot'un Trump görüşmesinde Türkiye detayı! İsrail'in planı ortaya çıktı",
+      "title": "Konya'da bir bina çöktü: 3 kişi hayatını kaybetti",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Teknik Direktörümüz Emre Belözoğlu galibiyet hakkında konuştu",
+      "title": "Erdoğan asgari ücreti pas geçti, muhalefeti hedef aldı: \"Proje siyasetinin önüne geçildi\"",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Son dakika... Konya'da 6 katlı binanın çöktüğü anlar kamerada! Enkazda 2 kişi hayatını kaybetti",
+      "title": "ABD'de 19 dakikalık kritik zirve! İsrail Başbakanı Eisenkot'tan Türkiye sorusuna ilk yanıt: Trump önerdi, Suriye adımı atıldı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İmamoğlu Çıkar Amaçlı Suç Örgütü davasında 1234 sayfalık mütalaa",
+      "title": "'Siyasi casusluk' davasında 4’üncü duruşma: Savcı, Merdan Yanardağ'ın ev hapsiyle tahliyesini istedi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Hürmüz’de Türk gemisi vuruldu",
+      "title": "Gürlek'ten Tayfun Kahraman açıklaması: AYM kararının gereği yerine getirildi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Asgari ücrette 3. toplantı bugün yapılacak",
+      "title": "Tekirdağ valisi Mustafa MASATLI, Kınalı Malkara Otoyolu’nda İncelemelerde Bulundu.",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Bakan Çiftçi açıkladı... Van'da 517 artçı deprem! 1.620 personel ve 500 araç sahada",
+      "title": "Bakan Bolat'tan asgari ücret sonrası fahiş fiyat uyarısı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "TİM Başkanı Gültepe'den Made in EU çıkışı: Adil rekabet istiyoruz",
+      "title": "Sevda Ayhan dosyasında 15 yıl sonra gelen itiraf: Samanlıkta saklanan gerçek ortaya çıktı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Ali Tatar’ı intihara sürüklemekle suçlanan eski savcı, zaman aşımı nedeniyle hakkındaki davaların düşürülmesini istedi: ‘Kardeşimin kanı hâlâ ılık, zaman aşımı yok’",
+      "title": "İsrail Başbakanı Eisenkot, hava saldırılarıyla İran'da yönetim değişikliğinin mümkün olmadığını söyledi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "AK Parti Sözcüsü Çelik'ten Sudan'a taziye mesajı",
+      "title": "Yunanistan’ın yeni başbakanı, eski düşmanlıkları… - Özay Şendir",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Eşini uyuşturup tecavüz eden Philip Young'a müebbet hapis",
+      "title": "11 asker öldü, hükümet alarma geçti: ABD çipleriyle yapılan silahlar ABD üslerini vurdu",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Eski Sırbistan Başbakanı Vucevic gözaltına alındı | Dış Haberler",
+      "title": "Lukaşenko, Paşinyan'ın eleştirileri üzerine Ermenistan'dan özür diledi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Bölgede sular ısınıyor: Pakistan’dan 2 ülkeye askeri müdahale sinyali",
+      "title": "Çin’den ABD’ye nadir toprak elementi misillemesi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Altında düşüş sürüyor: İşte son fiyatlar",
+      "title": "Ünlü Türk firması İsviçreli markayı satın alıyor",
       "source": "google_news",
       "meta": ""
-    },
-    {
-      "title": "Ekim 2011 Van depremi",
-      "source": "wikipedia",
-      "meta": "11.247 görüntülenme"
-    },
-    {
-      "title": "M12 (İstanbul Metrosu)",
-      "source": "wikipedia",
-      "meta": "7.908 görüntülenme"
-    },
-    {
-      "title": "Nardugan",
-      "source": "wikipedia",
-      "meta": "5.155 görüntülenme"
-    },
-    {
-      "title": "2023 Kahramanmaraş depremleri",
-      "source": "wikipedia",
-      "meta": "4.339 görüntülenme"
-    },
-    {
-      "title": "Feyyaz Duman",
-      "source": "wikipedia",
-      "meta": "4.202 görüntülenme"
     }
   ]
 }
