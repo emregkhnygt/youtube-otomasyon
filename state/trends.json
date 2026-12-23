@@ -1,7 +1,12 @@
 {
-  "fetched_at": "2026-12-23T02:22:52Z",
+  "fetched_at": "2026-12-23T02:50:53Z",
   "geo": "TR",
   "signals": [
+    {
+      "title": "clint eastwood",
+      "source": "google_trends",
+      "meta": "500+"
+    },
     {
       "title": "gram altın fiyatı",
       "source": "google_trends",
@@ -48,12 +53,7 @@
       "meta": "1000+"
     },
     {
-      "title": "battlestar galactica",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "2027 asgari ücret zammı belli oldu: 36.521 TL - CNBC-e",
+      "title": "TÜRK-İŞ ve HAK-İŞ'ten asgari ücret açıklaması",
       "source": "google_news",
       "meta": ""
     },
@@ -78,7 +78,7 @@
       "meta": ""
     },
     {
-      "title": "SGK uzmanı Murat Bal kulis bilgisini paylaştı! En düşük emekli maaşında 30 bin TL detayı",
+      "title": "Hürmüz’de Türk gemisi vuruldu",
       "source": "google_news",
       "meta": ""
     },
@@ -108,17 +108,17 @@
       "meta": ""
     },
     {
-      "title": "Eski Sırbistan Başbakanı Vucevic gözaltına alındı | Dış Haberler",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
       "title": "Eşini uyuşturup tecavüz eden Philip Young'a müebbet hapis",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Kuzey Kore lideri Kim kararını duyurdu: Dünyaya tehdit dolu mesaj",
+      "title": "Eski Sırbistan Başbakanı Vucevic gözaltına alındı | Dış Haberler",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Bölgede sular ısınıyor: Pakistan’dan 2 ülkeye askeri müdahale sinyali",
       "source": "google_news",
       "meta": ""
     },
