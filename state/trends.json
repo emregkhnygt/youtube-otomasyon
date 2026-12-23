@@ -1,69 +1,64 @@
 {
-  "fetched_at": "2026-12-23T12:58:32Z",
+  "fetched_at": "2026-12-23T19:46:13Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "bonservis",
+      "title": "emre belözoğlu",
       "source": "google_trends",
-      "meta": "200+"
+      "meta": "2000+"
     },
     {
-      "title": "erivan",
+      "title": "sasa",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "22 aralık reyting sonuçları",
+      "title": "nani",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "ernest poku",
+      "title": "türkiye kupası puan durumu",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "suat kılıç",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "ga",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "gıda",
       "source": "google_trends",
       "meta": "1000+"
     },
     {
-      "title": "mega haber",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "2027 engelli maaşı ne kadar oldu",
-      "source": "google_trends",
-      "meta": "2000+"
-    },
-    {
-      "title": "2027",
-      "source": "google_trends",
-      "meta": "5000+"
-    },
-    {
-      "title": "marco asensio",
-      "source": "google_trends",
-      "meta": "2000+"
-    },
-    {
-      "title": "masterchef 2. ceketi kim kazandı",
-      "source": "google_trends",
-      "meta": "2000+"
-    },
-    {
-      "title": "yumurta",
+      "title": "adana 01 fk",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "Son dakika: Asgari ücret belli oldu! İşte 2027 yılında milyonlarca çalışanın alacağı yeni maaş",
+      "title": "la liga ayın oyuncusu ödülü",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "eşref tek izle 1 bölüm izle",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "'Siyasi casusluk' davasında 4’üncü duruşma: Merdan Yanardağ ev hapsi şartıyla tahliye edildi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Konya'da bir bina çöktü: 3 kişi hayatını kaybetti",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Erdoğan asgari ücreti pas geçti, muhalefeti hedef aldı: \"Proje siyasetinin önüne geçildi\"",
+      "title": "Sümeyye'nin son sözleri yürek yaktı. \"Baba bugün beni okula gönderme\"",
       "source": "google_news",
       "meta": ""
     },
@@ -73,7 +68,12 @@
       "meta": ""
     },
     {
-      "title": "'Siyasi casusluk' davasında 4’üncü duruşma: Savcı, Merdan Yanardağ'ın ev hapsiyle tahliyesini istedi",
+      "title": "Konya'da bir bina çöktü: 3 kişi hayatını kaybetti",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "TÜRK-İŞ ve HAK-İŞ'ten asgari ücret açıklaması",
       "source": "google_news",
       "meta": ""
     },
@@ -83,17 +83,32 @@
       "meta": ""
     },
     {
-      "title": "Tekirdağ valisi Mustafa MASATLI, Kınalı Malkara Otoyolu’nda İncelemelerde Bulundu.",
+      "title": "Ticaret Bakanlığı ekipleri ülke genelinde marketlerdeki etiketleri inceledi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Bakan Bolat'tan asgari ücret sonrası fahiş fiyat uyarısı",
+      "title": "Bakan Kacır: Otomotivde yatırım ve dönüşüm programı ilan edeceğiz",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Sevda Ayhan dosyasında 15 yıl sonra gelen itiraf: Samanlıkta saklanan gerçek ortaya çıktı",
+      "title": "﻿İstanbul-Tekirdağ arası 1 saatin altına iniyor - STAR",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "'Teyakkuz seviyemizi koruyoruz' Cumhurbaşkanı Erdoğan: Ülkemizin tuzağa çekilmesine fırsat vermedik",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Yunanistan Başbakanı Miçotakis'in yeğeni gözaltına alındı",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Ateşkese saatler kala Kiev'e füze yağdı! Zaporijya'da anne ve iki kızı öldü",
       "source": "google_news",
       "meta": ""
     },
@@ -103,29 +118,39 @@
       "meta": ""
     },
     {
-      "title": "Yunanistan’ın yeni başbakanı, eski düşmanlıkları… - Özay Şendir",
+      "title": "Küba olası ABD saldırısına hazırlanıyor: Asker çalılıkta, öküzler hazırda",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "11 asker öldü, hükümet alarma geçti: ABD çipleriyle yapılan silahlar ABD üslerini vurdu",
+      "title": "ABD için kritik veri açıklandı!",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Lukaşenko, Paşinyan'ın eleştirileri üzerine Ermenistan'dan özür diledi",
-      "source": "google_news",
-      "meta": ""
+      "title": "Has Murad Paşa",
+      "source": "wikipedia",
+      "meta": "9.066 görüntülenme"
     },
     {
-      "title": "Çin’den ABD’ye nadir toprak elementi misillemesi",
-      "source": "google_news",
-      "meta": ""
+      "title": "Sarıkamış Harekâtı",
+      "source": "wikipedia",
+      "meta": "6.497 görüntülenme"
     },
     {
-      "title": "Ünlü Türk firması İsviçreli markayı satın alıyor",
-      "source": "google_news",
-      "meta": ""
+      "title": "Feyyaz Duman",
+      "source": "wikipedia",
+      "meta": "5.669 görüntülenme"
+    },
+    {
+      "title": "Bir sonraki Türkiye genel seçimleri",
+      "source": "wikipedia",
+      "meta": "5.008 görüntülenme"
+    },
+    {
+      "title": "M12 (İstanbul Metrosu)",
+      "source": "wikipedia",
+      "meta": "4.894 görüntülenme"
     }
   ]
 }
