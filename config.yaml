@@ -96,7 +96,7 @@ schedule:
   # (publish_at, İstanbul saatiyle sabah 05:00'ten sonra olmalı.)
   shorts:
     days: [mon, tue, wed, thu, fri, sat, sun]
-    publish_at: "18:30"      # İstanbul saatiyle yayın anı
+    publish_at: "12:30"      # İstanbul saatiyle yayın anı (Kozmo dizisi 31 Aralık 2026'da bitince 18:30'a dönebilir)
 
   long:
     days: [wed, sat]
