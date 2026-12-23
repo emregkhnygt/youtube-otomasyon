@@ -18,7 +18,7 @@ def test_yayin_saati_utc(kind):
     cfg = load_config()
     now = datetime(2026, 12, 23, 5, 0, tzinfo=tz_of(cfg))
     utc = next_publish_time(cfg, kind, now).astimezone(timezone.utc)
-    assert utc.strftime("%H:%M") == {"short": "15:30", "long": "17:00"}[kind]
+    assert utc.strftime("%H:%M") == {"short": "09:30", "long": "17:00"}[kind]
 
 
 def test_main_z_eklemeden_once_utcye_cevirir():

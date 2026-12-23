@@ -43,7 +43,7 @@ Kredi kartı, abonelik, deneme süresi yok. Tek gereken ücretsiz hesaplar.
 
 ## Ne üretiyor?
 
-- **Haftada 7 Shorts** (dikey 1080×1920, ~45–55 sn) — her gün 18:30 (İstanbul) yayını
+- **Haftada 7 Shorts** (dikey 1080×1920, ~45–55 sn) — her gün 12:30 (İstanbul) yayını
 - **Haftada 2 uzun video** (yatay 1920×1080, ~5–7 dk) — Çarşamba ve Cumartesi 20:00 yayını
 
 > **Süre notu:** Pollinations ücretsiz katmanı ağ başına 45 saniyede 1 AI görsel verdiği için
@@ -222,7 +222,7 @@ content:
 
 schedule:
   shorts:
-    publish_at: "18:30"       # İstanbul saati
+    publish_at: "12:30"       # İstanbul saati
   long:
     days: [wed, sat]
     publish_at: "20:00"
@@ -256,12 +256,12 @@ trends:
 
 | İş | Cron (UTC) | İstanbul | Ne yapar |
 |---|---|---|---|
-| Shorts üretimi | `17 0,4,8,12 * * *` | Her gün 03:17 (yedek 07:17, 11:17, 15:17) | Günün Shorts'unu üretir, `schedule.shorts.publish_at` saatine zamanlar |
+| Shorts üretimi | `17 0,2,4,8 * * *` | Her gün 03:17 (yedek 05:17, 07:17, 11:17) | Günün Shorts'unu üretir, `schedule.shorts.publish_at` saatine zamanlar |
 | Uzun video üretimi | `17 1,5,9,13 * * 3,6` | Çarşamba & Cumartesi 04:17 (yedek 08:17, 12:17, 16:17) | Haftanın uzun videosunu üretir, `schedule.long.publish_at` saatine zamanlar |
 | Trend güncelleme | `0 6,10,14,18 * * *` | 09:00, 13:00, 17:00, 21:00 | Trendleri çeker, `state/trends.json` dosyasına yazar |
 
 - Cron saati UTC'dir. GitHub cron'ları gecikebilir veya hiç çalışmayabilir; bu yüzden yedek saatler vardır. O günün videosu zaten yüklüyse ya da yayına yetişecek süre kalmadıysa yedek iş hiçbir şey üretmeden biter. Elle **Şimdi Üret** bu kontrole takılmaz.
-- `publish_at` üretim saatinden sonra olmalı (Shorts için 03:17'den, uzun video için 04:17'den sonra). Varsayılanlar 18:30 ve 20:00'dır.
+- `publish_at` üretim saatinden sonra olmalı (Shorts için 03:17'den, uzun video için 04:17'den sonra). Varsayılanlar 12:30 ve 20:00'dır.
 - Cron zamanlayıcısı günü gelmemişse otomatik çalışma atlanır (`schedule.*.days`).
 - Elle **Şimdi Üret** dediğinde gün kontrolü atlanır: bugünün `publish_at` saatine en az 15 dakika varsa bugüne, yoksa yarına zamanlanır.
 - Üretim cron'larını değiştirmek istersen `.github/workflows/short.yml` ve `long.yml` dosyalarındaki `cron` satırını düzenle (yayın anından en az 2–3 saat önce çalışacak şekilde).
