@@ -8,14 +8,17 @@ yon=open('sesdeneme/yonerge.txt',encoding='utf-8').read().strip()+' Sadece şu m
 for b in sys.argv[1:]:
     M=json.load(open(f'sesdeneme/{b}.json'));T=[w for _,t in M for w in t.split()];tam=' '.join(t for _,t in M);eniyi=None
     for m in ['gemini-2.5-flash-preview-tts','gemini-3.1-flash-tts-preview','gemini-2.5-flash-preview-tts']:
-        r=requests.post(U+m+':generateContent',headers=H,timeout=240,json={'contents':[{'parts':[{'text':yon+tam}]}],'generationConfig':{'responseModalities':['AUDIO'],'speechConfig':{'voiceConfig':{'prebuiltVoiceConfig':{'voiceName':'Fenrir'}}}}})
-        if not r.ok: print(b,m,r.status_code,r.text[:200].replace('\n',' '));time.sleep(25);continue
-        try:p=r.json()['candidates'][0]['content']['parts'][0]['inlineData']
-        except Exception: print(b,m,'bos');continue
-        sr=int((re.search(r'rate=(\d+)',p['mimeType']) or [0,24000])[1]);open('h.pcm','wb').write(base64.b64decode(p['data']))
-        subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-f','s16le','-ar',str(sr),'-ac','1','-i','h.pcm','h.wav'],check=True)
+        hazir=f'sesdeneme/{b}.mp3'
+        r=None if os.path.exists(hazir) and eniyi is None else requests.post(U+m+':generateContent',headers=H,timeout=240,json={'contents':[{'parts':[{'text':yon+tam}]}],'generationConfig':{'responseModalities':['AUDIO'],'speechConfig':{'voiceConfig':{'prebuiltVoiceConfig':{'voiceName':'Fenrir'}}}}})
+        if r is None: subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',hazir,'h.wav'],check=True)
+        elif not r.ok: print(b,m,r.status_code,r.text[:200].replace('\n',' '));time.sleep(25);continue
+        if r is not None:
+            try:p=r.json()['candidates'][0]['content']['parts'][0]['inlineData']
+            except Exception: print(b,m,'bos');continue
+            sr=int((re.search(r'rate=(\d+)',p['mimeType']) or [0,24000])[1]);open('h.pcm','wb').write(base64.b64decode(p['data']))
+            subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-f','s16le','-ar',str(sr),'-ac','1','-i','h.pcm','h.wav'],check=True)
         a=np.frombuffer(subprocess.run(['ffmpeg','-nostdin','-v','error','-i','h.wav','-ar','16000','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32)
-        s,_=W.transcribe(a,language='tr',word_timestamps=True,beam_size=5,initial_prompt=tam[:200]);d=[(x.start,x.end,x.word.strip()) for q in s for x in q.words]
+        s,_=W.transcribe(a,language='tr',word_timestamps=True,beam_size=5,condition_on_previous_text=False,vad_filter=False);d=[(x.start,x.end,x.word.strip()) for q in s for x in q.words]
         sm=difflib.SequenceMatcher(None,[nrm(x) for x in T],[nrm(x[2]) for x in d],autojunk=False);Z=[None]*len(T)
         for i,j,n in sm.get_matching_blocks():
             for q in range(n): Z[i+q]=[d[j+q][0],d[j+q][1]]
