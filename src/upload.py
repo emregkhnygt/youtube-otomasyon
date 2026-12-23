@@ -313,6 +313,11 @@ def build_title(script: dict[str, Any], kind: str, cfg: dict[str, Any]) -> str:
     return title[:100]
 
 
+def waits_for_approval(cfg: dict[str, Any]) -> bool:
+    """Video gizli yüklenip kanal sahibinin yayınlamasını mı bekleyecek?"""
+    return bool((cfg.get("upload") or {}).get("manual_publish", False))
+
+
 def upload_video(
     video_path: Path,
     script: dict[str, Any],
@@ -345,6 +350,9 @@ def upload_video(
         },
     }
 
+    if waits_for_approval(cfg):
+        del body["status"]["publishAt"]  # zaman verilmezse video, sahibi yayınlayana dek gizli kalır
+
     from googleapiclient.http import MediaFileUpload
 
     media = MediaFileUpload(
@@ -364,7 +372,10 @@ def upload_video(
             log.info("Yükleme: %%%.0f", status.progress() * 100)
 
     video_id = response["id"]
-    log.info("Yüklendi: https://youtu.be/%s — yayın zamanı: %s", video_id, publish_at_utc)
+    if waits_for_approval(cfg):
+        log.info("GİZLİ yüklendi, onay bekliyor: https://studio.youtube.com/video/%s/edit", video_id)
+    else:
+        log.info("Yüklendi: https://youtu.be/%s — yayın zamanı: %s", video_id, publish_at_utc)
 
     if thumbnail_path and thumbnail_path.exists():
         try:

@@ -2,7 +2,8 @@ name: Shorts Üretimi
 
 # Her gün 03:17 (İstanbul) çalışır. GitHub zamanlanmış işleri geciktirebildiği veya düşürebildiği
 # için 07:17, 11:17 ve 15:17 yedektir: günün videosu yüklüyse hemen biter (src/main.py).
-# Video, config.yaml içindeki schedule.shorts.publish_at saatine "publishAt" ile zamanlanır.
+# config.yaml > upload.manual_publish açıksa video gizli yüklenir ve sen yayınlayana dek öyle kalır.
+# Kapalıysa video, config.yaml içindeki schedule.shorts.publish_at saatine "publishAt" ile zamanlanır.
 # Yayın anını YouTube tutar; bilgisayar kapalı olsa da video tam saatinde yayınlanır.
 
 on:

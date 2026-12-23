@@ -73,3 +73,42 @@ def test_yukleme_kaydi_tek_basina_yeter():
     gun = datetime(2026, 12, 23).date()
     assert state.uploaded_for_day(st, "short", gun, TZ) == "v9"
     assert state.uploaded_for_day(st, "long", gun, TZ) is None
+
+
+def _yukleme_govdesi(monkeypatch, tmp_path, cfg):
+    from src import upload
+    gonderilen = {}
+
+    class Istek:
+        def next_chunk(self):
+            return None, {"id": "v1"}
+
+    class Servis:
+        def videos(self):
+            return self
+
+        def insert(self, part, body, media_body):
+            gonderilen.update(body)
+            return Istek()
+
+    video = tmp_path / "v.mp4"
+    video.write_bytes(b"x")
+    monkeypatch.setattr(upload, "_service", lambda: Servis())
+    script = {"title": "Başlık", "description": "", "scenes": [], "tags": [], "hashtags": []}
+    upload.upload_video(video, script, "short", cfg, "2026-12-24T15:30:00.000Z")
+    return gonderilen["status"]
+
+
+def test_onay_bekleyen_video_gizli_kalir_zamanlanmaz(monkeypatch, tmp_path):
+    status = _yukleme_govdesi(monkeypatch, tmp_path, {"upload": {"manual_publish": True}})
+    assert status["privacyStatus"] == "private" and "publishAt" not in status
+
+
+def test_onay_kapaliyken_zamanlanir(monkeypatch, tmp_path):
+    assert _yukleme_govdesi(monkeypatch, tmp_path, {})["publishAt"] == "2026-12-24T15:30:00.000Z"
+
+
+def test_depo_ayari_onay_bekletir():
+    from src import upload
+    from src.config import load_config
+    assert upload.waits_for_approval(load_config())

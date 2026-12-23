@@ -158,6 +158,9 @@ subtitles:
   long_font_size: 54
 
 upload:
+  # true: video kanala GİZLİ yüklenir ve kendiliğinden yayına çıkmaz; izleyip YouTube Studio'dan sen yayınlarsın.
+  # false: video schedule bölümündeki saatte kendiliğinden yayınlanır.
+  manual_publish: true
   # publishAt ile zamanlanan yüklemede gizlilik "private" olmak zorunda.
   privacy_status: "private"
   add_shorts_hashtag: true
