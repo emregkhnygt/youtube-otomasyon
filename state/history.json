@@ -4,7 +4,8 @@
     "El Nino dünyadaki hava durumunu nasıl bu kadar hızlı değiştiriyor?",
     "Altın fiyatları neden küresel krizlerde hep en güvenli liman oluyor?",
     "Enflasyon ve maaş artışları insan psikolojisini nasıl etkiler?",
-    "Ya asgari ücret tamamen dijital kripto paralardan ödenseydi ne olurdu?"
+    "Ya asgari ücret tamamen dijital kripto paralardan ödenseydi ne olurdu?",
+    "Gram altın fiyatı yükselirken insanlar neden fiziksel altına hücum ediyor?"
   ],
   "videos": [
     {
@@ -180,6 +181,54 @@
       "drive_link": null,
       "archive_path": null,
       "created_at": "2026-12-23T02:12:42.664721+00:00"
+    },
+    {
+      "type": "short",
+      "mode": "realistic",
+      "topic": "Gram altın fiyatı yükselirken insanlar neden fiziksel altına hücum ediyor?",
+      "topic_source": "trend",
+      "topic_angle": "trend",
+      "trend_ref": "gram altın fiyatı",
+      "title": "Gram Altın Yükselirken İnsanlar Neden Fiziksel Altına Koşuyor?",
+      "video_id": "HqGA-JPtqD8",
+      "url": "https://youtu.be/HqGA-JPtqD8",
+      "publish_at_utc": "2026-12-23T18:30:00.000Z",
+      "duration_seconds": 47.7,
+      "scenes": 5,
+      "dry_run": false,
+      "sources_count": 5,
+      "evidence_count": 2,
+      "sources": [
+        {
+          "title": "Altın",
+          "url": "https://tr.wikipedia.org/wiki/Alt%C4%B1n",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Enflasyon",
+          "url": "https://tr.wikipedia.org/wiki/Enflasyon",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Gold as an investment",
+          "url": "https://en.wikipedia.org/wiki/Gold_as_an_investment",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Gold",
+          "url": "https://en.wikipedia.org/wiki/Gold",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Inflation",
+          "url": "https://en.wikipedia.org/wiki/Inflation",
+          "publisher": "Wikipedia"
+        }
+      ],
+      "story": null,
+      "drive_link": null,
+      "archive_path": "state/archive/20261223-022251-short.json",
+      "created_at": "2026-12-23T02:27:48.225524+00:00"
     }
   ]
 }

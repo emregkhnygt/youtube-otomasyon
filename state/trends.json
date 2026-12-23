@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-23T02:08:18Z",
+  "fetched_at": "2026-12-23T02:22:52Z",
   "geo": "TR",
   "signals": [
     {
@@ -63,11 +63,6 @@
       "meta": ""
     },
     {
-      "title": "Cumhurbaşkanı Erdoğan'dan 'Türkiye sineması' tartışmasına ilişkin yorum",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
       "title": "Teknik Direktörümüz Emre Belözoğlu galibiyet hakkında konuştu",
       "source": "google_news",
       "meta": ""
@@ -79,6 +74,11 @@
     },
     {
       "title": "İmamoğlu Çıkar Amaçlı Suç Örgütü davasında 1234 sayfalık mütalaa",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "SGK uzmanı Murat Bal kulis bilgisini paylaştı! En düşük emekli maaşında 30 bin TL detayı",
       "source": "google_news",
       "meta": ""
     },
@@ -113,12 +113,12 @@
       "meta": ""
     },
     {
-      "title": "Kuzey Kore lideri Kim kararını duyurdu: Dünyaya tehdit dolu mesaj",
+      "title": "Eşini uyuşturup tecavüz eden Philip Young'a müebbet hapis",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Eşini uyuşturup tecavüz eden Philip Young'a müebbet hapis",
+      "title": "Kuzey Kore lideri Kim kararını duyurdu: Dünyaya tehdit dolu mesaj",
       "source": "google_news",
       "meta": ""
     },
@@ -126,6 +126,31 @@
       "title": "Altında düşüş sürüyor: İşte son fiyatlar",
       "source": "google_news",
       "meta": ""
+    },
+    {
+      "title": "Ekim 2011 Van depremi",
+      "source": "wikipedia",
+      "meta": "11.247 görüntülenme"
+    },
+    {
+      "title": "M12 (İstanbul Metrosu)",
+      "source": "wikipedia",
+      "meta": "7.908 görüntülenme"
+    },
+    {
+      "title": "Nardugan",
+      "source": "wikipedia",
+      "meta": "5.155 görüntülenme"
+    },
+    {
+      "title": "2023 Kahramanmaraş depremleri",
+      "source": "wikipedia",
+      "meta": "4.339 görüntülenme"
+    },
+    {
+      "title": "Feyyaz Duman",
+      "source": "wikipedia",
+      "meta": "4.202 görüntülenme"
     }
   ]
 }
