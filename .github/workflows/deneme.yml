@@ -1,0 +1,52 @@
+name: Deneme Üretimi
+
+# deneme/** dallarına push edilince bir Shorts ve bir uzun video üretir.
+# YouTube ve Drive anahtarları bilerek verilmez: buradan kanala hiçbir şey yüklenemez, durum da kaydedilmez.
+
+on:
+  push:
+    branches: ["deneme/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deneme-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 1  # ücretsiz görsel ve LLM kotaları ortak
+      matrix:
+        tur: [short, long]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -r requirements.txt
+      - name: Üret (yükleme yok)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+        run: python -m src.main --type ${{ matrix.tur }} --dry-run --force
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deneme-${{ matrix.tur }}
+          path: |
+            output/*/script.json
+            output/*/thumb.jpg
+            output/*/final.mp4
+          retention-days: 1
+          if-no-files-found: ignore
