@@ -208,32 +208,46 @@ def card_clip(
 class ShotBuilder:
     """Video boyunca AI kotasını, kullanılmış fotoğrafları ve atıfları izler."""
 
-    def __init__(self, cfg: dict[str, Any], kind: str, width: int, height: int, fps: int, workdir: Path):
+    def __init__(self, cfg: dict[str, Any], kind: str, width: int, height: int, fps: int, workdir: Path, scenes: int = 1):
         vcfg = cfg.get("visuals") or {}
         self.cfg, self.kind, self.workdir = cfg, kind, workdir
         self.width, self.height, self.fps = width, height, fps
         self.target = float((vcfg.get("shot_seconds") or {}).get(kind, 3.0 if kind == "short" else 5.0))
         self.ai_left = int((vcfg.get("max_ai_images") or {}).get(kind, 8 if kind == "short" else 14))
+        self.ai_total, self.scenes, self.scene = self.ai_left, max(1, scenes), 0
         self.photos_on = bool(vcfg.get("photos_enabled", True))
         self.stock_on = bool(vcfg.get("pexels_enabled", True))
         self.credits: list[str] = []
         self.used: set[str] = set()
         self.cards = 0
+        self.card_seconds = 0.0
         self.count = 0
-        self.last: dict[str, Any] | None = None
+        self.pool: list[dict[str, Any]] = []  # indirilmiş görseller; yenisi bulunamazsa en az görüneni döner
+        self.screen: dict[str, float] = {}  # görsel -> ekranda kaldığı saniye
         self.stats = {"photo": 0, "ai": 0, "stock": 0, "card": 0, "reuse": 0}
+
+    def _ai_allowed(self) -> bool:
+        """AI kotasını videoya yay; yoksa ilk sahneler hepsini harcar, sonu görselsiz kalır."""
+        spent = self.ai_total - self.ai_left
+        return self.ai_left > 0 and spent < -(-self.ai_total * (self.scene + 1) // self.scenes)
+
+    def top_share(self) -> float:
+        """En çok görünen tek görselin videodaki payı (0-1); bilgi kartları sayılmaz."""
+        total = sum(self.screen.values()) + self.card_seconds
+        return max(self.screen.values(), default=0.0) / total if total else 0.0
 
     def _fetch(self, shot: dict[str, Any], stem: str) -> dict[str, Any] | None:
         query = str(shot.get("query") or "").strip()
-        order = ["photo", "image"] if shot["type"] == "photo" else ["image", "photo"]
+        # Hareketli gerçek çekim varsa her zaman önce o
+        order = ["stock", "photo", "image"] if shot["type"] == "photo" else ["stock", "image", "photo"]
         for kind in order:
             try:
+                if kind == "stock" and query and self.stock_on:
+                    clip = visuals.stock_clip(query, self.width, self.height, self.workdir / f"{stem}.mp4")
+                    if clip:
+                        self.stats["stock"] += 1
+                        return {"kind": "video", "path": clip, "source": "stock"}
                 if kind == "photo" and query:
-                    if self.stock_on:
-                        clip = visuals.stock_clip(query, self.width, self.height, self.workdir / f"{stem}.mp4")
-                        if clip:
-                            self.stats["stock"] += 1
-                            return {"kind": "video", "path": clip, "source": "stock"}
                     if self.photos_on:
                         found = visuals.free_photo(query, self.workdir / f"{stem}-foto.jpg", self.used)
                         if found:
@@ -241,7 +255,7 @@ class ShotBuilder:
                             if found["credit"] and found["credit"] not in self.credits:
                                 self.credits.append(found["credit"])
                             return {"kind": "image", "path": found["path"], "source": "photo"}
-                if kind == "image" and self.ai_left > 0:
+                if kind == "image" and self._ai_allowed():
                     vcfg = self.cfg.get("visuals") or {}
                     path = self.workdir / f"{stem}-ai.jpg"
                     self.ai_left -= 1
@@ -261,6 +275,7 @@ class ShotBuilder:
         self, scene: dict[str, Any], words: list[tuple[float, float, str]], duration: float, index: int
     ) -> tuple[list[Path], list[dict[str, Any]]]:
         """Sahnenin plan kliplerini üret; süreleri kare sayısına yuvarlanmış toplam = sahne süresi."""
+        self.scene = index
         planned = plan_scene(scene.get("shots") or [], words, duration, self.target)
         if not planned:
             planned = plan_scene([{"type": "image", "prompt": scene["visual_prompt"]}], words, duration, self.target)
@@ -279,6 +294,7 @@ class ShotBuilder:
             if shot["type"] == "card":
                 card_clip(shot, length, clip, self.width, self.height, self.fps, self.cards)
                 self.cards += 1
+                self.card_seconds += length
                 self.stats["card"] += 1
                 clips.append(clip)
                 continue
@@ -287,13 +303,21 @@ class ShotBuilder:
             if reframe == 0:
                 current = self._fetch(shot, stem)
                 if current:
-                    self.last = {**current, "uses": 0}
+                    current["uses"] = 0
+                    self.pool.append(current)
                     used_visuals.append(current)
-                elif self.last:
-                    self.last["uses"] += 1
-                    current, reframe = self.last, self.last["uses"]
+                elif self.pool:
+                    previous = self.pool[-1] if len(self.pool) > 1 else None
+                    choices = [v for v in self.pool if v is not previous]
+                    current = min(choices, key=lambda v: self.screen.get(str(v["path"]), 0.0))
+                    current["uses"] += 1
+                    reframe = current["uses"]
                     self.stats["reuse"] += 1
+            if current:
+                key = str(current["path"])
+                self.screen[key] = self.screen.get(key, 0.0) + length
             if not current:
+                self.card_seconds += length
                 text = shot.get("card") or scene.get("text_overlay") or " ".join(scene["narration"].split()[:4])
                 card_clip({"card": text}, length, clip, self.width, self.height, self.fps, self.cards)
                 self.cards += 1

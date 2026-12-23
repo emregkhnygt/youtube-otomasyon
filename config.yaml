@@ -49,7 +49,8 @@ voice_fx:
 #   fiction   : HAYAL ÜRÜNÜ — bilim kurgu / fantastik / "ya olsaydı" kurgusu (açıklamada kurgu notu)
 #   story     : HİKÂYE SERİSİ — önceki bölümleri otomatik hatırlar, kaldığı yerden devam eder
 content:
-  type: "auto"
+  # Kanal öğretici: kurgu yalnız elle seçilince üretilir ("auto" bazen bilim kurgu seçer).
+  type: "realistic"
   # Gerçekçi modda hedeflenen en az doğrulanmış kaynak. Bulunamazsa en çok 3 farklı konu denenir.
   min_sources: 2
   # true: yine de yeterli kaynak yoksa video o gün YouTube'a yüklenmez, iş hata verir.
@@ -128,6 +129,8 @@ visuals:
   shot_seconds: {short: 2.8, long: 5.0}
   # Video başına en çok AI görsel; her biri ücretsiz katmanda ~50 sn üretim süresi ekler.
   max_ai_images: {short: 8, long: 14}
+  # Tek bir görsel videonun en çok bu kadarını kaplayabilir. Aşılırsa video YouTube'a yüklenmez.
+  max_visual_share: {short: 0.25, long: 0.12}
   # Telifsiz gerçek fotoğraf (Openverse / Wikimedia Commons; PD, CC0 ve CC BY). Atıf açıklamaya yazılır.
   photos_enabled: true
   pexels_enabled: true

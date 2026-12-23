@@ -171,6 +171,10 @@ class YetersizKaynak(RuntimeError):
     """Gerçekçi video için yeterli doğrulanmış kaynak yok."""
 
 
+class YetersizGorsel(RuntimeError):
+    """Video neredeyse tek görselden oluşuyor; kanala gönderilmez."""
+
+
 def _min_sources(cfg: dict[str, Any]) -> int:
     try:
         return max(1, int((cfg.get("content") or {}).get("min_sources", 2) or 2))
@@ -471,7 +475,7 @@ def run(args: argparse.Namespace) -> int:
     scene_visuals: list[dict[str, Any]] = []
     scene_durations: list[float] = []
 
-    builder = shots.ShotBuilder(cfg, kind, width, height, fps, scenes_dir)
+    builder = shots.ShotBuilder(cfg, kind, width, height, fps, scenes_dir, len(script["scenes"]))
     total_scenes = len(script["scenes"])
     for index, scene in enumerate(script["scenes"]):
         log.info("--- Sahne %d/%d ---", index + 1, total_scenes)
@@ -507,7 +511,14 @@ def run(args: argparse.Namespace) -> int:
         scene_durations.append(clip_duration)
 
     script["photo_credits"] = builder.credits
-    log.info("Planlar: %d klip %s", len(scene_clips), builder.stats)
+    share = builder.top_share()
+    log.info("Planlar: %d klip %s | en çok görünen görsel: %%%d", len(scene_clips), builder.stats, round(share * 100))
+    limit = float(((cfg.get("visuals") or {}).get("max_visual_share") or {}).get(kind, 0.25))
+    if share > limit:
+        message = f"Görsel çeşitliliği yetersiz: tek görsel videonun %{share * 100:.0f}'ini kaplıyor (sınır %{limit * 100:.0f})."
+        if not args.dry_run:
+            raise YetersizGorsel(message + " Video YouTube'a gönderilmedi.")
+        log.warning("%s Gerçek çalışmada yüklenmezdi.", message)
 
     # Zaman çizelgesi
     scene_starts: list[float] = []

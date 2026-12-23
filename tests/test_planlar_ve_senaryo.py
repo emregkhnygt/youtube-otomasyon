@@ -79,3 +79,31 @@ def test_fotograf_aranan_nesneyi_gostermeli():
 def test_haber_dili_yakalanir():
     issues = " ".join(llm.quality_issues(_script("Küresel çarklar kilitlendi, üretim felç oldu."), "short", "fiction", []))
     assert "plaza dili" in issues
+
+
+def _builder(monkeypatch, tmp_path, scenes, ai, fetch=None):
+    cfg = {"visuals": {"max_ai_images": {"long": ai}, "shot_seconds": {"long": 5}, "photos_enabled": False, "pexels_enabled": False}}
+    monkeypatch.setattr(shots.visuals, "ai_image", lambda *a, **k: None)
+    monkeypatch.setattr(shots, "compose", lambda src, out, *a: out)
+    monkeypatch.setattr(shots, "card_clip", lambda *a: None)
+    monkeypatch.setattr(shots.assemble, "build_scene_clip", lambda *a: None)
+    return shots.ShotBuilder(cfg, "long", 192, 108, 30, tmp_path, scenes)
+
+
+def test_ai_kotasi_videoya_yayilir_ve_gorseller_doner(monkeypatch, tmp_path):
+    builder = _builder(monkeypatch, tmp_path, scenes=9, ai=14)
+    scene = {"narration": "a b c d", "shots": [{"type": "image", "cue": "", "query": "", "prompt": "x"}] * 5}
+    son = 0
+    for index in range(9):
+        _clips, yeni = builder.build_scene(scene, [], 40.0, index)
+        son = len(yeni)
+    assert son >= 1  # son sahnede de yeni görsel var
+    assert builder.stats["ai"] == 14
+    assert builder.top_share() < 0.12  # eskiden tek görsel videonun yarısından fazlasını kaplıyordu
+
+
+def test_tek_gorselli_video_yakalanir(monkeypatch, tmp_path):
+    builder = _builder(monkeypatch, tmp_path, scenes=3, ai=1)
+    for index in range(3):
+        builder.build_scene({"narration": "a b", "shots": [{"type": "image", "cue": "", "query": "", "prompt": "x"}] * 2}, [], 10.0, index)
+    assert builder.top_share() == 1.0

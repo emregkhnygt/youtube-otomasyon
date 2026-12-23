@@ -22,7 +22,8 @@ jobs:
       fail-fast: false
       max-parallel: 1  # ücretsiz görsel ve LLM kotaları ortak
       matrix:
-        tur: [short, long]
+        # deneme/shorts-... dalı yalnız Shorts üretir
+        tur: ${{ fromJSON(startsWith(github.ref_name, 'deneme/shorts') && '["short"]' || '["short","long"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
