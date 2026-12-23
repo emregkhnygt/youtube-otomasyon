@@ -226,8 +226,6 @@ def build_description(script: dict[str, Any], kind: str, cfg: dict[str, Any]) ->
 
     # CC BY fotoğraflar yazar adı ve bağlantı ister
     credits = [str(c).strip() for c in script.get("photo_credits") or [] if str(c).strip()]
-    if credits:
-        parts.append("Fotoğraflar:\n" + "\n".join(credits[:12]))
 
     # show_sources kapalı olsa da izleyici kaynak eksikliğini bilmeli
     if mode == "realistic" and script.get("sources_insufficient"):
@@ -245,14 +243,17 @@ def build_description(script: dict[str, Any], kind: str, cfg: dict[str, Any]) ->
         parts.append("Bu bir hikâye serisidir; olaylar ve karakterler kurgudur.")
 
     hashtags = build_hashtags(script, kind, cfg)
-    hashtag_line = " ".join(hashtags)
+    # Atıflar ve etiketler sona eklenir; açıklama uzarsa kısalan gövde olur, atıf değil
+    footer = "\n\n".join(
+        part for part in ("Fotoğraflar:\n" + "\n".join(credits) if credits else "", " ".join(hashtags)) if part
+    )
     body = "\n\n".join(parts).strip()
     limit = 4900
-    if hashtag_line:
-        room = limit - len(hashtag_line) - 2
+    if footer:
+        room = limit - len(footer) - 2
         if len(body) > room:
             body = body[: max(0, room - 1)].rstrip() + "…"
-        return "\n\n".join(part for part in (body, hashtag_line) if part)
+        return "\n\n".join(part for part in (body, footer) if part)
     return body[:limit]
 
 

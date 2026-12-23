@@ -213,6 +213,9 @@ def card_clip(
 # Üst düzey
 # --------------------------------------------------------------------------
 
+MAX_PHOTO_CREDITS = 12  # hepsi açıklamaya sığmalı; atıfsız CC BY fotoğraf kullanılamaz
+
+
 class ShotBuilder:
     """Video boyunca AI kotasını, kullanılmış fotoğrafları ve atıfları izler."""
 
@@ -252,12 +255,12 @@ class ShotBuilder:
         for kind in order:
             try:
                 if kind == "stock" and query and self.stock_on:
-                    clip = visuals.stock_clip(query, self.width, self.height, self.workdir / f"{stem}.mp4")
+                    clip = visuals.stock_clip(query, self.width, self.height, self.workdir / f"{stem}.mp4", self.used)
                     if clip:
                         self.stats["stock"] += 1
                         return {"kind": "video", "path": clip, "source": "stock"}
                 if kind == "photo" and query:
-                    if self.photos_on:
+                    if self.photos_on and len(self.credits) < MAX_PHOTO_CREDITS:
                         found = visuals.free_photo(query, self.workdir / f"{stem}-foto.jpg", self.used)
                         if found:
                             self.stats["photo"] += 1

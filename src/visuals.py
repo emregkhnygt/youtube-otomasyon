@@ -232,8 +232,10 @@ def ai_image(
 # Stok video (Pexels — ücretsiz API anahtarı)
 # --------------------------------------------------------------------------
 
-def stock_clip(query: str, width: int, height: int, out_path: Path) -> Path | None:
-    """Pexels'ten uygun bir stok video indir. Bulunamazsa None."""
+def stock_clip(
+    query: str, width: int, height: int, out_path: Path, used: set[str] | None = None
+) -> Path | None:
+    """Pexels'ten uygun bir stok video indir; `used` içindekiler tekrar seçilmez. Bulunamazsa None."""
     api_key = env("PEXELS_API_KEY")
     if not api_key or not query:
         return None
@@ -261,22 +263,24 @@ def stock_clip(query: str, width: int, height: int, out_path: Path) -> Path | No
         log.info("Pexels sonuç yok: %s", query)
         return None
 
-    # Yeterince uzun ve yüksek çözünürlüklü ilk 5 adayı karıştır
+    # Bu videoda kullanılmamış, yeterince uzun ve yüksek çözünürlüklü ilk 5 adayı karıştır
+    used = set() if used is None else used
     candidates = []
     for video in videos:
-        if video.get("duration", 0) < 4:
+        if video.get("duration", 0) < 4 or f"pexels:{video.get('id')}" in used:
             continue
         files = [f for f in video.get("video_files", []) if (f.get("height") or 0) >= 720]
         if not files:
             continue
         files.sort(key=lambda f: abs((f.get("height") or 0) - height))
-        candidates.append(files[0])
+        candidates.append((f"pexels:{video.get('id')}", files[0]))
 
     if not candidates:
         return None
 
+    candidates = candidates[:5]  # sonuçlar ilgi sırasında gelir
     random.shuffle(candidates)
-    for file_info in candidates[:3]:
+    for key, file_info in candidates[:3]:
         link = file_info.get("link")
         if not link:
             continue
@@ -288,6 +292,7 @@ def stock_clip(query: str, width: int, height: int, out_path: Path) -> Path | No
                     for chunk in resp.iter_content(chunk_size=1 << 16):
                         fh.write(chunk)
             if out_path.stat().st_size > 100_000:
+                used.add(key)
                 return out_path
         except Exception as exc:  # noqa: BLE001
             log.warning("Stok video indirilemedi: %s", exc)

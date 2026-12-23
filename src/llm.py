@@ -1635,7 +1635,9 @@ KAYNAK BİLGİLERİ:
 {facts or '(yok)'}
 
 - Hata say: kaynakla çelişen bilgi; rakamın yanlış şeye bağlanması; bilinen bilimsel veya tarihsel gerçeklere aykırı
-  bilgi (kaynakta öyle yazsa bile); yanlış neden-sonuç; yazım hatalı ya da anlamsız cümle.
+  bilgi (kaynakta öyle yazsa bile); yanlış neden-sonuç; yazım hatalı ya da anlamsız cümle; kaynağın desteklemediği
+  kesin genelleme ("onsuz üretilemez", "her parça", "tek", "hiç", "tamamen", "tüm sanayi durur"). Genellemeyi
+  kaynağın söylediği kadarıyla yumuşat.
 - Üslubu, abartısız benzetmeleri ve eksik ayrıntıyı hata sayma. Emin olmadığın cümleyi bildirme.
 - `corrected` içinde kaynak bilgilerinde olmayan hiçbir rakam kullanma; gerekirse rakamsız yaz.
 - Hata yoksa boş liste döndür.
