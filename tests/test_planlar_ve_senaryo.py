@@ -200,3 +200,24 @@ def test_artik_soylenmeyen_kanit_aciklamadan_cikar():
     ]
     llm.refresh_evidence(script, [], "short")
     assert [e["proof"] for e in script["evidence"]] == ["a"]
+
+
+def test_bilgi_denetimi_yanlis_karti_kaldirir(monkeypatch):
+    script = _senaryo("Bu sahnede kart yanlış ama anlatım doğru kalıyor.")
+    script["scenes"][0]["shots"] = [
+        {"type": "card", "card": "İlk maden", "card_sub": "Çin'de bulundu"}, {"type": "image", "query": "mine"}]
+    seen = []
+
+    def denet(prompt, *a, **k):
+        seen.append(prompt)
+        return {"errors": [{"sentence": "İlk maden — Çin'de bulundu", "reason": "", "corrected": ""}]}
+    monkeypatch.setattr(llm, "_generate_json", denet)
+    assert llm.check_facts(script, {}, []) == []
+    assert "İlk maden — Çin'de bulundu" in seen[0]
+    assert [s["type"] for s in script["scenes"][0]["shots"]] == ["image"]
+
+
+def test_kaynaksiz_11_yuzunden_2011_cumlesi_silinmez():
+    script = _senaryo("Olay 2011 yılında büyük bir şehirde yaşandı. Tam 11 bin kişi bunu izledi.")
+    llm.drop_unsupported(script, [{"title": "Olay", "extract": "2011", "facts": []}])
+    assert script["scenes"][0]["narration"] == "Olay 2011 yılında büyük bir şehirde yaşandı."

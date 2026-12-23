@@ -1613,6 +1613,14 @@ def check_facts(
     """
     facts = "\n".join(f"[{r.get('title')}] {f}" for r in research or [] for f in r.get("facts") or [])
     text = "\n".join(f"{i}. {s['narration']}" for i, s in enumerate(script["scenes"], 1))
+
+    def card_text(shot: dict[str, Any]) -> str:
+        return " — ".join(t for t in (str(shot.get("card") or "").strip(), str(shot.get("card_sub") or "").strip()) if t)
+
+    cards = "\n".join(
+        f"{i}. sahne: {card_text(q)}" for i, s in enumerate(script["scenes"], 1)
+        for q in s.get("shots") or [] if q.get("type") == "card" and card_text(q)
+    )
     schema = {
         "type": "object",
         "properties": {"errors": {"type": "array", "items": {
@@ -1630,6 +1638,9 @@ def check_facts(
 
 METİN:
 {text}
+
+EKRAN KARTLARI (yanlışsa kart yazısını `sentence` alanına aynen yaz):
+{cards or '(yok)'}
 
 KAYNAK BİLGİLERİ:
 {facts or '(yok)'}
@@ -1654,6 +1665,9 @@ Sadece JSON döndür."""
     for item in errors:
         wrong = _clean_str(item.get("sentence"), 1000)
         fixed = _clean_str(item.get("corrected"), 1000)
+        for s in script["scenes"]:  # yanlış kart gösterilmez; sahne kalan planlarla sürer
+            s["shots"] = [q for q in s.get("shots") or []
+                          if not (wrong and q.get("type") == "card" and wrong in (card_text(q), q.get("card"), q.get("card_sub")))]
         scene = next((s for s in script["scenes"] if wrong and wrong in s["narration"]), None)
         if not scene:
             continue

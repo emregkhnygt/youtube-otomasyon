@@ -339,7 +339,9 @@ def _openverse_photos(query: str) -> list[dict[str, Any]]:
     for item in data.get("results") or []:
         licence = str(item.get("license") or "").lower()
         title, author = _plain(item.get("title")), _plain(item.get("creator"))
-        credit = f"{title[:60]} / {author[:40]} (CC BY {item.get('license_version') or ''}) {item.get('foreign_landing_url') or ''}"
+        version = str(item.get("license_version") or "4.0")
+        terms = item.get("license_url") or f"https://creativecommons.org/licenses/by/{version}/"
+        credit = f"{title[:60]} / {author[:40]} (CC BY {version}: {terms}) {item.get('foreign_landing_url') or ''}"
         out.append({
             "url": item.get("url"), "title": title, "width": item.get("width") or 0, "height": item.get("height") or 0,
             "credit": " ".join(credit.split()) if licence == "by" else "",
@@ -366,10 +368,14 @@ def _commons_photos(query: str) -> list[dict[str, Any]]:
             continue
         title = re.sub(r"^File:|\.\w+$", "", str(page.get("title") or ""))
         author = _plain((meta.get("Artist") or {}).get("value"))
+        version = re.search(r"\d\.\d", licence)
+        terms = _plain((meta.get("LicenseUrl") or {}).get("value")) or (
+            f"https://creativecommons.org/licenses/by/{version.group()}/" if version else ""
+        )
         out.append({
             "url": info.get("thumburl") or info.get("url"), "title": title,
             "width": info.get("width") or 0, "height": info.get("height") or 0,
-            "credit": "" if public else f"{title[:60]} / {author[:40]} ({licence}) {info.get('descriptionurl') or ''}".strip(),
+            "credit": "" if public else f"{title[:60]} / {author[:40]} ({licence}: {terms}) {info.get('descriptionurl') or ''}".strip(),
             "tags": _plain((meta.get("ImageDescription") or {}).get("value"))[:400],
         })
     return out
