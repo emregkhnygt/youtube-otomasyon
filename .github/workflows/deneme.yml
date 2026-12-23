@@ -56,7 +56,10 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
-        run: python -m src.main --type ${{ matrix.tur }} --dry-run --force
+        # senaryolar/SIRADAKI dosyası varsa içindeki hazır senaryo üretilir
+        run: |
+          hazir=$(cat senaryolar/SIRADAKI 2>/dev/null || true)
+          python -m src.main --type ${{ matrix.tur }} --dry-run --force ${hazir:+--script "$hazir"}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

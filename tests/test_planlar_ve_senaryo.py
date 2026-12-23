@@ -244,3 +244,17 @@ def test_uzun_senaryo_hikaye_omurgasiyla_yazilir(monkeypatch):
         raise RuntimeError("503")
     monkeypatch.setattr(llm, "_generate_json", hata)
     assert "HİKÂYE OMURGASI" not in llm._long_prompt("Altın", load_config(), research=research)
+
+
+def test_hazir_senaryo_okunur_eksik_foto_bastan_soylenir(tmp_path):
+    import json
+    import pytest
+    from src import main as m
+    dosya = tmp_path / "s.json"
+    veri = {"title": "T", "scenes": [{"narration": "Bir cümle.", "shots": [{"type": "photo", "file": "a.jpg"}]}]}
+    dosya.write_text(json.dumps(veri), encoding="utf-8")
+    with pytest.raises(ValueError, match="a.jpg"):
+        m._load_script(str(dosya), "long")
+    (tmp_path / "a.jpg").write_bytes(b"x")
+    script = m._load_script(str(dosya), "long")
+    assert script["scenes"][0]["shots"][0]["file"] == str(tmp_path / "a.jpg") and script["kind"] == "long"

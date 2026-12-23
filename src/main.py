@@ -81,6 +81,8 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=None,
         help="Hikâye serisi kimliği; 'new' = yeni seri, boş = en son seri",
     )
+    parser.add_argument("--script", default=None,
+                        help="Elle yazılmış senaryo (JSON); LLM kullanılmaz, fotoğraflar dosyanın yanından alınır")
     parser.add_argument("--directive", default=None, help="Hikâye bölümü için yönlendirme")
     parser.add_argument("--force", action="store_true", help="Yayın günü kontrolünü atla")
     parser.add_argument("--dry-run", action="store_true", help="Yükleme yapma, sadece üret")
@@ -210,6 +212,31 @@ def _same_word(a: str, b: str) -> bool:
         size += 1
     endings = {"", *sources_mod._SUFFIXES}
     return size >= 4 and a[size:] in endings and b[size:] in endings
+
+
+def _load_script(path: str, kind: str) -> dict[str, Any]:
+    """Elle yazılmış senaryoyu oku; eksik alanı üretimin ortasında değil baştan söyle."""
+    file = Path(path).resolve()
+    script = json.loads(file.read_text(encoding="utf-8"))
+    if not script.get("title") or not script.get("scenes"):
+        raise ValueError(f"{file.name}: title ve scenes zorunlu")
+    for number, scene in enumerate(script["scenes"], 1):
+        if not str(scene.get("narration") or "").strip():
+            raise ValueError(f"{file.name}: {number}. sahnenin anlatımı boş")
+        for key in ("text_overlay", "source_note", "visual_prompt", "stock_query"):
+            scene.setdefault(key, "")
+        scene.setdefault("shots", [])
+        for shot in scene["shots"]:
+            if shot.get("file"):
+                photo = file.parent / Path(str(shot["file"])).name
+                if not photo.is_file():
+                    raise ValueError(f"{file.name}: {number}. sahnedeki {photo.name} bulunamadı")
+                shot["file"] = str(photo)
+    for key in ("sources", "evidence", "hashtags", "tags"):
+        script.setdefault(key, [])
+    script.update(topic=script.get("topic") or script["title"], kind=kind, trend_ref="", story=None, mode="realistic",
+                  unresolved_errors=[], unverified_numbers=[])
+    return script
 
 
 def _sensitive_subject(topic: str, cfg: dict[str, Any]) -> str | None:
@@ -476,7 +503,11 @@ def run(args: argparse.Namespace) -> int:
     topic_meta: dict[str, Any] = {}
     research: list[dict[str, Any]] = []
 
-    if mode == "story":
+    ready = _load_script(args.script, kind) if args.script else None
+    if ready:
+        mode, topic, topic_source = "realistic", ready["topic"], "senaryo"
+        log.info("Hazır senaryo: %s", ready["title"])
+    elif mode == "story":
         (
             story_data,
             series,
@@ -513,7 +544,7 @@ def run(args: argparse.Namespace) -> int:
         log.info("Konu (%s): %s", topic_source, topic)
 
     # ---------------------------------------------------------------- senaryo
-    script = llm.generate_script(
+    script = ready or llm.generate_script(
         topic,
         kind,
         cfg,
@@ -610,7 +641,7 @@ def run(args: argparse.Namespace) -> int:
         scene_visuals.extend(used)
         scene_durations.append(clip_duration)
 
-    script["photo_credits"] = builder.credits
+    script["photo_credits"] = [*(script.pop("photo_credits_extra", None) or []), *builder.credits]
     # Fotoğraf atıfları planlardan sonra belli olur; deneme çıktısında da bulunsun.
     (workdir / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
     share = builder.top_share()

@@ -16,7 +16,7 @@ channel:
   # Yedek Türkçe sesler (edge-tts):
   #   tr-TR-EmelNeural   -> kadın, sıcak ve akıcı (hikaye anlatımı için önerilen)
   #   tr-TR-AhmetNeural  -> erkek, sıcak ve net
-  voice: "tr-TR-EmelNeural"
+  voice: "tr-TR-AhmetNeural"
 
   # Ses tonu inceliği: "-4Hz" daha koyu, "+3Hz" daha parlak.
   pitch: "+0Hz"
