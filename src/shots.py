@@ -91,7 +91,15 @@ def plan_scene(
         limit = target * (1.5 if shot["type"] == "card" else 1.35)
         pieces = max(1, round(length / target)) if length > limit else 1
         if shot["type"] == "card":
-            pieces = min(pieces, 1)
+            # Kart okununca biter; kalan sürede eldeki görsel başka kadrajla döner.
+            shown = min(length, target) if pieces > 1 else length
+            planned.append({**shot, "duration": shown, "reframe": 0})
+            rest = length - shown
+            extra = max(1, round(rest / target)) if rest > 0 else 0
+            for piece in range(extra):
+                planned.append({"type": "image", "cue": "", "query": "", "prompt": "", "filler": True,
+                                "duration": rest / extra, "reframe": piece + 1})
+            continue
         for piece in range(pieces):
             planned.append({**shot, "duration": length / pieces, "reframe": piece})
     return planned
@@ -300,7 +308,11 @@ class ShotBuilder:
                 continue
 
             reframe = int(shot["reframe"])
-            if reframe == 0:
+            if shot.get("filler") and self.pool:
+                current = min(self.pool, key=lambda v: self.screen.get(str(v["path"]), 0.0))
+                current["uses"] += 1
+                reframe = current["uses"]
+            elif reframe == 0:
                 current = self._fetch(shot, stem)
                 if current:
                     current["uses"] = 0

@@ -17,6 +17,7 @@ import argparse
 import json
 import logging
 import random
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -44,7 +45,14 @@ log = logging.getLogger("main")
 TAIL_SHORT = 0.22
 TAIL_LONG = 0.45
 ARCHIVE_KEEP = 200
-TOPIC_TRIES = 3
+TOPIC_TRIES = 4
+TOPIC_REPEAT_DAYS = 14
+# Tek başına aynı konu sayılmayan genel sözcükler (kök hâlinde karşılaştırılır)
+GENERIC_WORDS = (
+    "insan dünya türkiye amerika avrupa devlet ülke halk para fiyat kriz gün yıl zaman şey neden nasıl gerçek "
+    "tarih bilim teknoloji ekonomi büyük küçük yeni eski ilk son bir iki milyon olsaydı olurdu yükselir artar düşer "
+    "elindeki evdeki beyin beyni psikoloji etkiler değer hava ses su tamamen"
+)
 # Zamanlanmış işin yayın anından en az bu kadar önce başlaması gerekir (iş akışı zaman aşımları).
 PRODUCTION_LEAD = {"short": timedelta(minutes=45), "long": timedelta(minutes=90)}
 
@@ -187,6 +195,29 @@ def _research(topic: str, cfg: dict[str, Any]) -> list[dict[str, Any]]:
     return sources_mod.fetch_research(topic, cfg, queries=queries, queries_en=queries_en)
 
 
+def _repeated_subject(topic: str, st: dict[str, Any], now: datetime | None = None) -> str | None:
+    """Konunun ana sözcüğü son günlerde işlendiyse o sözcüğü döndür (ör. "altın")."""
+    since = (now or datetime.now(timezone.utc)) - timedelta(days=TOPIC_REPEAT_DAYS)
+    recent: list[str] = []
+    for video in st.get("videos") or []:
+        try:
+            created = datetime.fromisoformat(str(video.get("created_at")))
+        except ValueError:
+            continue
+        if created.tzinfo and created >= since:
+            recent.append(str(video.get("topic") or ""))
+    generic = sources_mod._stems(GENERIC_WORDS)
+    old = {s for text in recent for s in sources_mod._stems(text)}
+    # "denizin altında" yer bildirir, altın madeni değil
+    topic = re.sub(r"\baltında(n|ki)?\b", " ", topic, flags=re.I)
+    for stem in sources_mod._stems(topic):
+        if len(stem) < 4 or stem.isdigit() or any(sources_mod._same(stem, g) for g in generic):
+            continue
+        if any(sources_mod._same(stem, o) for o in old):
+            return stem
+    return None
+
+
 def _pick_sourced_topic(
     args: argparse.Namespace,
     st: dict[str, Any],
@@ -198,7 +229,16 @@ def _pick_sourced_topic(
     trial = dict(st, used_topics=list(st.get("used_topics") or []))
     best: tuple[str, str, dict[str, Any], list[dict[str, Any]]] | None = None
     for attempt in range(1, TOPIC_TRIES + 1):
-        topic, source, meta = _pick_topic(args, trial, cfg, kind, "realistic")
+        # Trend hep aynı konuyu dayatıyorsa son denemede hazır konu kuyruğuna geç.
+        use_cfg = cfg if attempt < TOPIC_TRIES else {**cfg, "trends": {**(cfg.get("trends") or {}), "enabled": False}}
+        topic, source, meta = _pick_topic(args, trial, use_cfg, kind, "realistic")
+        if source != "manual":
+            repeated = _repeated_subject(topic, st)
+            if repeated and attempt < TOPIC_TRIES:
+                log.info("Konu denemesi %d: '%s' atlandı, '%s' son %d günde işlendi",
+                         attempt, topic, repeated, TOPIC_REPEAT_DAYS)
+                trial["used_topics"].append(topic)
+                continue
         research = _research(topic, cfg)
         log.info("Konu denemesi %d: '%s' -> %d ilgili kaynak", attempt, topic, len(research))
         if best is None or len(research) > len(best[3]):

@@ -74,7 +74,7 @@ kapalı olması ya da GitHub'ın o an çalışmıyor olması hiçbir şeyi deği
 
 **Gerçekçi modda kaynak garantisi:** `content.min_sources` / `max_sources` ile kaynak
 sayısı hedeflenir. Başlığı konuyla örtüşmeyen Wikipedia maddeleri ve konudan söz etmeyen
-adresler kaynakçaya alınmaz; seçilen konuya kaynak çıkmazsa en çok 3 farklı konu denenir.
+adresler kaynakçaya alınmaz; seçilen konuya kaynak çıkmazsa en çok 4 farklı konu denenir (son 14 günde işlenen ana konu yeniden seçilmez).
 Yine de yeterli kaynak bulunamazsa video üretilir (`content.require_min_sources: true` yaparsan
 YouTube'a yüklenmez); izleyiciye
 kaynak durumu açıkça yazılır (uydurma kaynak listelenmez). Son sahnede kaynak etiketi

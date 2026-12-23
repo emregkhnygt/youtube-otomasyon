@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from src import llm, shots, sources, subtitles, visuals
+from datetime import datetime, timezone
+
+from src import llm, main, shots, sources, subtitles, visuals
 
 WORDS = [(0.0, 0.4, "1933'te"), (0.4, 0.9, "Amerika'da"), (0.9, 1.5, "altın"), (1.5, 2.1, "saklamak"),
          (2.1, 2.6, "suçtu."), (3.0, 3.5, "Ceza"), (3.5, 4.0, "10.000"), (4.0, 4.6, "dolardı.")]
@@ -107,3 +109,20 @@ def test_tek_gorselli_video_yakalanir(monkeypatch, tmp_path):
     for index in range(3):
         builder.build_scene({"narration": "a b", "shots": [{"type": "image", "cue": "", "query": "", "prompt": "x"}] * 2}, [], 10.0, index)
     assert builder.top_share() == 1.0
+
+
+def test_uzun_kart_donuk_kalmaz():
+    plan = shots.plan_scene([{"type": "image", "cue": ""}, {"type": "card", "cue": "suçtu", "card": "1933"}], WORDS, 12.0, 2.8)
+    kart = [p for p in plan if p["type"] == "card"]
+    assert len(kart) == 1 and kart[0]["duration"] <= 2.8
+    assert abs(sum(p["duration"] for p in plan) - 12.0) < 1e-6
+    assert plan[-1].get("filler")
+
+
+def test_ayni_konu_14_gun_tekrarlanmaz():
+    now = datetime(2026, 12, 24, tzinfo=timezone.utc)
+    st = {"videos": [{"topic": "Gram altın fiyatı yükselirken insanlar neden altına hücum ediyor?", "created_at": "2026-12-23T02:27:48+00:00"},
+                     {"topic": "Van depremleri neden sık oluyor?", "created_at": "2026-12-01T00:00:00+00:00"}]}
+    assert main._repeated_subject("Devletler kriz anında halkın elindeki altını neden toplar?", st, now)
+    assert main._repeated_subject("Denizin altında internet kablosu nasıl duruyor?", st, now) is None
+    assert main._repeated_subject("Depremde binalar neden çöker?", st, now) is None  # 14 günden eski

@@ -51,7 +51,7 @@ voice_fx:
 content:
   # Kanal öğretici: kurgu yalnız elle seçilince üretilir ("auto" bazen bilim kurgu seçer).
   type: "realistic"
-  # Gerçekçi modda hedeflenen en az doğrulanmış kaynak. Bulunamazsa en çok 3 farklı konu denenir.
+  # Gerçekçi modda hedeflenen en az doğrulanmış kaynak. Bulunamazsa en çok 4 farklı konu denenir.
   min_sources: 2
   # true: yine de yeterli kaynak yoksa video o gün YouTube'a yüklenmez, iş hata verir.
   # false: video yayınlanır, kaynak durumu açıklamada belirtilir.
