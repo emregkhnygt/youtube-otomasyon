@@ -2,6 +2,8 @@
 output/
 *.mp4
 *.wav
+# 3D sahne sesleri çizime girdi olduğu için depoda durur
+!studyo3d/ses/*.wav
 *.mp3
 *.ass
 *.srt
