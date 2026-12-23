@@ -1,0 +1,32 @@
+name: 3D Üretim
+on:
+  workflow_dispatch:
+  push:
+    branches: ["3d/**"]
+permissions:
+  contents: read
+concurrency:
+  group: render3d-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ciz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        is: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 libxrender1
+          pip install -q bpy==5.3.1 numpy
+      - run: python studyo3d/film.py parca ${{ matrix.is }} 20 810 1440 10 kareler | grep KARE
+        shell: bash -o pipefail {0}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kareler-${{ matrix.is }}
+          path: kareler
+          retention-days: 2
