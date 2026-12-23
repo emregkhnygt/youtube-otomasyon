@@ -17,7 +17,7 @@ SR = 48000
 KOK = 'https://generativelanguage.googleapis.com/v1beta'
 # Son iki model diğer kanalın günlük Shorts'unda kullanılıyor; kotası ona kalsın diye en sonda.
 MODELLER = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts', 'gemini-2.5-pro-preview-tts', 'gemini-2.5-flash-preview-tts', 'gemini-3.1-flash-tts-preview']
-ANLATICI = 'Laomedeia'   # Fenrir "coşkulu" erkek ses; Laomedeia "neşeli" kadın ses
+ANLATICI = 'Zephyr'   # Fenrir'in kadın karşılığı: dört aday içinde tonu en çok inip çıkan ses (2026-12-23 denemesi)
 ADAYLAR = ['Laomedeia', 'Leda', 'Sulafat', 'Zephyr']
 ORTAK = 'İstanbul Türkçesiyle, doğal ve canlı oku. Her satır ayrı bir replik: satır aralarında bir saniye sus. Satır ekleme, çıkarma. Sadece şu metni seslendir:\n\n'
 # 3.8 modelleri metni harfi harfine okur; tarz ayrı alanda, kısa ve İngilizce verilir. ORTAK + uzun yönerge yalnız eski modellere gider.
@@ -29,7 +29,7 @@ KADIN = ('Sen çocukların bayıldığı, coşkulu ve sıcacık bir kadın masal
 def gruplar(anlatici):
     return {'N': (anlatici, KADIN),
             'K': ('Leda', 'Sen 6 yaşında, meraklı, cesur ve sevimli bir erkek çocuğu seslendiren çizgi film oyuncususun. '),
-            'D': ('Zephyr', 'Sen minicik, neşeli bir su damlasını ve küçük bir yıldızı seslendiren çizgi film oyuncususun. Sesin ince ve kıpır kıpır. '),
+            'D': ('Laomedeia', 'Sen minicik, neşeli bir su damlasını ve küçük bir yıldızı seslendiren çizgi film oyuncususun. Sesin ince ve kıpır kıpır. '),
             'F': ('Fenrir', 'Sen masaldaki şefkatli, sıcak sesli erkek karakterleri seslendiren bir oyuncusun. Yavaş ve yumuşak konuş. ')}
 # karakter: (grup, tını kaydırma). 1'den büyük = daha küçük karakter
 KARAKTER = {'N': ('N', 1.0), 'A': ('N', 0.93), 'K': ('K', 1.08), 'D': ('D', 1.13), 'P': ('D', 1.24), 'G': ('F', 0.95), 'B': ('F', 1.0), 'T': ('F', 0.88)}
@@ -119,7 +119,7 @@ def sessiz_nokta(x, s, e):
     return (a + (en[1] if en[1] is not None else int(np.argmin(g))) * n) / SR
 
 def main():
-    p = argparse.ArgumentParser(); p.add_argument('bolum'); p.add_argument('--anlatici', default=ANLATICI); p.add_argument('--yenile', nargs='*', default=[]); p.add_argument('--dene', action='store_true'); o = p.parse_args()
+    p = argparse.ArgumentParser(); p.add_argument('bolum'); p.add_argument('--anlatici', default=ANLATICI); p.add_argument('--yenile', nargs='*', default=[]); p.add_argument('--dene', action='store_true'); p.add_argument('--yalniz-oku', action='store_true', help='yalnız Gemini kayıtlarını al, kesme işini sonraya bırak'); o = p.parse_args()
     B = o.bolum.rstrip('/'); satir = json.load(open(f'{B}/ses/anlatim.json')); G = gruplar(o.anlatici)
     if o.dene:
         os.makedirs(f'{B}/ses/deneme', exist_ok=True); N = [m for _, *s in satir for k, m in s if k == 'N']; m = '\n\n'.join([N[0], *N[5:8], N[-1]])
@@ -146,15 +146,18 @@ def main():
         for deneme in range(2):
             if not os.path.exists(yol) or (ad in o.yenile and deneme == 0):
                 b = istek(metin, yon, ses, TARZ[g]); open(yol, 'wb').write(b)
+            if o.yalniz_oku: print(ad, ses, 'kaydedildi', flush=True); break
             x = coz(yol); kel = [w for q in kume for w in q[3].split()]; z, oran = hizala(kel, duy(yol), len(x) / SR)
             print(f'{ad} {ses}: {len(x)/SR:.0f} sn, metinle eşleşme %{oran*100:.0f}', flush=True)
             if oran >= ESIK: break
             os.replace(yol, yol + '.bozuk')
         else: sys.exit(f'{ad} iki kez de metni tutturamadı; çıktılar değiştirilmedi.')
+        if o.yalniz_oku: continue
         kes, c = [max(0, z[0][0] - .25)], 0
         for q in kume[:-1]: c += len(q[3].split()); kes.append(sessiz_nokta(x, z[c - 1][1], z[c][0]))
         kes.append(len(x) / SR); c = 0
         for q, s, e in zip(kume, kes, kes[1:]): n = len(q[3].split()); cik[q[0], q[1]] = (q[2], x[int(s * SR):int(e * SR)], [[w, z[c + i][0] - s] for i, w in enumerate(q[3].split())]); c += n
+    if o.yalniz_oku: return
     # 3) satırları kur
     bilgi, yaz = {}, {}
     for id_, *segs in satir:
