@@ -15,6 +15,21 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Birkaç saniyede sonuç verir; anahtarın kendisi hiçbir yere yazılmaz.
+  pixabay-anahtari:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Pixabay anahtarını sına
+        env:
+          KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then echo "PIXABAY_API_KEY boş geldi"; exit 1; fi
+          code=$(curl -s -o /tmp/r.json -w '%{http_code}' -G https://pixabay.com/api/videos/ \
+            --data-urlencode "key=$KEY" --data-urlencode "q=istanbul" --data-urlencode "per_page=3")
+          echo "Pixabay yanıtı: HTTP $code"
+          [ "$code" = 200 ] && jq '{bulunan: .totalHits, boyutlar: [.hits[].videos.large | "\(.width)x\(.height)"]}' /tmp/r.json
+
   uret:
     runs-on: ubuntu-latest
     timeout-minutes: 90
