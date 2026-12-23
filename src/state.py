@@ -69,10 +69,13 @@ def record_video(state: dict[str, Any], record: dict[str, Any]) -> None:
         state["videos"] = state["videos"][-500:]
 
 
-def record_upload(state: dict[str, Any], kind: str, video_id: str, publish_at_utc: str) -> None:
+def record_upload(state: dict[str, Any], kind: str, video_id: str, publish_at_utc: str, topic: str = "") -> None:
     """Yükleme biter bitmez yazılan kısa kayıt; sonraki adımlar çökse de tekrar yüklemeyi önler."""
     uploads = state.setdefault("uploads", [])
-    uploads.append({"type": kind, "video_id": video_id, "publish_at_utc": publish_at_utc})
+    uploads.append({
+        "type": kind, "video_id": video_id, "publish_at_utc": publish_at_utc,
+        "topic": topic, "created_at": datetime.now(timezone.utc).isoformat(),
+    })
     state["uploads"] = uploads[-100:]
 
 

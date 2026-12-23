@@ -216,7 +216,8 @@ def _repeated_subject(topic: str, st: dict[str, Any], now: datetime | None = Non
     """Konunun ana sözcüğü son günlerde işlendiyse o sözcüğü döndür (ör. "altın")."""
     since = (now or datetime.now(timezone.utc)) - timedelta(days=TOPIC_REPEAT_DAYS)
     recent: list[str] = []
-    for video in st.get("videos") or []:
+    # uploads: yükleme olup sonraki adım çöktüyse konu yalnız orada kayıtlıdır
+    for video in [*(st.get("uploads") or []), *(st.get("videos") or [])]:
         if video.get("dry_run"):
             continue  # deneme yayına çıkmadı
         try:
@@ -690,7 +691,7 @@ def run(args: argparse.Namespace) -> int:
     else:
         video_id = upload.upload_video(final_video, script, kind, cfg, publish_iso, thumb_path)
         # Hemen kaydet: aşağıdaki yedekleme/arşiv adımı çökerse yedek saat aynı videoyu yinelemesin.
-        state_mod.record_upload(st, kind, video_id, publish_iso)
+        state_mod.record_upload(st, kind, video_id, publish_iso, topic)
         state_mod.save_state(st)
 
     # ---------------------------------------------------- bulut arşivi + Drive
