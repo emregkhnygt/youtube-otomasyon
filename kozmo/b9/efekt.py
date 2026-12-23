@@ -1,0 +1,3 @@
+PAY={'b':.5,'d':.3};KUYRUK=2.6
+sus=lambda ne,B,S:[(ne('b','ilk')-.2,ne('b','neptün')+.1)]
+def efekt(ne,B,S): return [(ne('k','nasıl'),'can',.16,83),(ne('a','sapıyordu'),'vus',.7,.9,600,3000),(ne('a','matematikçiler'),'can',.12,70),(ne('b','teleskobu'),'vus',.5,1.2,300,1500),(ne('b','neptün'),'kopf',1.0),(ne('b','neptün')+.05,'can',.2,84),(ne('b','neptün')+.16,'can',.16,91),(ne('c','burada'),'vus',1.2,4.5,1500,4500),(ne('c','iki'),'kopf',.7),(ne('d','yüz'),'can',.12,72),(ne('d','tur'),'can',.18,86),(ne('e','en',1),'can',.12,79)]+[(ne('k','bu')+.4+i*.13,'tik',.25) for i in range(24)]+[(ne('e','yoruma')-.35+i*.32,'kopf',.45) for i in range(6)]+[(ne('e','yoruma')-.25+i*.16,'can',.07,84+(i*5)%14,.7) for i in range(14)]
