@@ -7,7 +7,7 @@ W=WhisperModel('medium',compute_type='int8');os.makedirs('cikti',exist_ok=True)
 yon=open('sesdeneme/yonerge.txt',encoding='utf-8').read().strip()+' Sadece şu metni seslendir: '
 for b in sys.argv[1:]:
     M=json.load(open(f'sesdeneme/{b}.json'));T=[w for _,t in M for w in t.split()];tam=' '.join(t for _,t in M);eniyi=None
-    for m in ['gemini-2.5-flash-preview-tts','gemini-3.1-flash-tts-preview','gemini-2.5-flash-preview-tts']:
+    for m in ['gemini-3.1-flash-tts-preview','gemini-3.1-flash-tts-preview','gemini-2.5-flash-preview-tts']:
         hazir=f'sesdeneme/{b}.mp3'
         r=None if os.path.exists(hazir) and eniyi is None else requests.post(U+m+':generateContent',headers=H,timeout=240,json={'contents':[{'parts':[{'text':yon+tam}]}],'generationConfig':{'responseModalities':['AUDIO'],'speechConfig':{'voiceConfig':{'prebuiltVoiceConfig':{'voiceName':'Fenrir'}}}}})
         if r is None: subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',hazir,'h.wav'],check=True)
@@ -33,4 +33,4 @@ for b in sys.argv[1:]:
             else:i+=1
         print('SONUC',b,m,'eslesme',round(oran,2),'sure',round(len(a)/16000,1),'|',' '.join(x[2] for x in d))
         if eniyi is None or oran>eniyi: eniyi=oran;os.replace('h.wav',f'cikti/{b}.wav');json.dump([[*z,w] for z,w in zip(Z,T)],open(f'cikti/{b}.json','w'),ensure_ascii=False)
-        if oran>.9: break
+        if oran>.78: break
