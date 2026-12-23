@@ -104,6 +104,35 @@ def test_ai_kotasi_videoya_yayilir_ve_gorseller_doner(monkeypatch, tmp_path):
     assert builder.top_share() < 0.12  # eskiden tek görsel videonun yarısından fazlasını kaplıyordu
 
 
+def test_basarisiz_ai_kotadan_dusmez(monkeypatch, tmp_path):
+    builder = _builder(monkeypatch, tmp_path, scenes=1, ai=4)
+    cevaplar = [RuntimeError("503"), None, None]
+
+    def ai(*_a, **_k):
+        sonuc = cevaplar.pop(0)
+        if sonuc:
+            raise sonuc
+
+    monkeypatch.setattr(shots.visuals, "ai_image", ai)
+    builder.build_scene({"narration": "a b", "shots": [{"type": "image", "cue": "", "query": "", "prompt": "x"}] * 3}, [], 12.0, 0)
+    assert builder.stats["ai"] == 2 and builder.ai_left == 2
+
+
+def test_soylenmeyen_rakamin_karti_kalkar():
+    script = _script("Altın saklamak 1933'te suçtu.", "%40")
+    llm.sync_cards(script)
+    assert [s["type"] for s in script["scenes"][0]["shots"]] == ["photo"]
+
+
+def test_son_denemede_tekrar_etmeyen_kuyruk_konusu(monkeypatch):
+    now = datetime.now(timezone.utc).isoformat()
+    st = {"used_topics": [], "videos": [{"topic": "Altın neden değerli?", "created_at": now}]}
+    monkeypatch.setattr(main, "_pick_topic", lambda *a: ("Altın nereye gidiyor?", "trend", {}))
+    monkeypatch.setattr(main, "_research", lambda *a: [{}, {}])
+    monkeypatch.setattr(main.state_mod, "load_topic_queue", lambda: ["Altın nasıl çıkarılır?", "Yıldırım neden zikzak çizer?"])
+    assert main._pick_sourced_topic(None, st, {"content": {"min_sources": 2}}, "short")[0] == "Yıldırım neden zikzak çizer?"
+
+
 def test_tek_gorselli_video_yakalanir(monkeypatch, tmp_path):
     builder = _builder(monkeypatch, tmp_path, scenes=3, ai=1)
     for index in range(3):

@@ -195,6 +195,23 @@ def _research(topic: str, cfg: dict[str, Any]) -> list[dict[str, Any]]:
     return sources_mod.fetch_research(topic, cfg, queries=queries, queries_en=queries_en)
 
 
+def _topic_words(text: str) -> list[str]:
+    # "denizin altında" yer bildirir, altın madeni değil
+    text = re.sub(r"\baltında(n|ki)?\b", " ", str(text or ""), flags=re.I)
+    stop = {sources_mod._fold(w) for w in sources_mod._QUERY_STOPWORDS}
+    words = re.findall(r"[^\W\d_]+", sources_mod._fold(text))
+    return [w for w in words if len(w) >= 4 and w not in stop]
+
+
+def _same_word(a: str, b: str) -> bool:
+    """Ortak kökten sonra iki sözcükte de yalnız çekim eki kalıyorsa aynı sözcüktür (altın / altını / altına)."""
+    size = 0
+    while size < min(len(a), len(b)) and a[size] == b[size]:
+        size += 1
+    endings = {"", *sources_mod._SUFFIXES}
+    return size >= 4 and a[size:] in endings and b[size:] in endings
+
+
 def _repeated_subject(topic: str, st: dict[str, Any], now: datetime | None = None) -> str | None:
     """Konunun ana sözcüğü son günlerde işlendiyse o sözcüğü döndür (ör. "altın")."""
     since = (now or datetime.now(timezone.utc)) - timedelta(days=TOPIC_REPEAT_DAYS)
@@ -206,15 +223,13 @@ def _repeated_subject(topic: str, st: dict[str, Any], now: datetime | None = Non
             continue
         if created.tzinfo and created >= since:
             recent.append(str(video.get("topic") or ""))
-    generic = sources_mod._stems(GENERIC_WORDS)
-    old = {s for text in recent for s in sources_mod._stems(text)}
-    # "denizin altında" yer bildirir, altın madeni değil
-    topic = re.sub(r"\baltında(n|ki)?\b", " ", topic, flags=re.I)
-    for stem in sources_mod._stems(topic):
-        if len(stem) < 4 or stem.isdigit() or any(sources_mod._same(stem, g) for g in generic):
+    generic = _topic_words(GENERIC_WORDS)
+    old = {w for text in recent for w in _topic_words(text)}
+    for word in _topic_words(topic):
+        if any(_same_word(word, g) for g in generic):
             continue
-        if any(sources_mod._same(stem, o) for o in old):
-            return stem
+        if any(_same_word(word, o) for o in old):
+            return word
     return None
 
 
@@ -234,7 +249,14 @@ def _pick_sourced_topic(
         topic, source, meta = _pick_topic(args, trial, use_cfg, kind, "realistic")
         if source != "manual":
             repeated = _repeated_subject(topic, st)
-            if repeated and attempt < TOPIC_TRIES:
+            if repeated and attempt == TOPIC_TRIES:
+                fresh = next((t for t in state_mod.load_topic_queue()
+                              if t not in trial["used_topics"] and not _repeated_subject(t, st)), None)
+                if fresh:
+                    topic, source, meta = fresh, "queue", {}
+                else:
+                    log.warning("Tekrar etmeyen konu kalmadı, '%s' kullanılıyor (topics.yaml'a konu ekle).", topic)
+            elif repeated:
                 log.info("Konu denemesi %d: '%s' atlandı, '%s' son %d günde işlendi",
                          attempt, topic, repeated, TOPIC_REPEAT_DAYS)
                 trial["used_topics"].append(topic)
@@ -494,6 +516,11 @@ def run(args: argparse.Namespace) -> int:
             raise YetersizKaynak(message + " content.require_min_sources açık: video yayına gönderilmedi.")
         log.warning("%s Kaynak durumu açıklamada belirtilecek.", message)
         script["sources_insufficient"] = True
+    if script.get("unverified_numbers"):
+        message = "Kaynaklarda bulunmayan sayılar kaldı: " + ", ".join(script["unverified_numbers"]) + "."
+        if not args.dry_run:
+            raise YetersizKaynak(message + " Video YouTube'a gönderilmedi.")
+        log.warning("%s Gerçek çalışmada yüklenmezdi.", message)
     (workdir / "script.json").write_text(
         json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8"
     )
@@ -551,6 +578,8 @@ def run(args: argparse.Namespace) -> int:
         scene_durations.append(clip_duration)
 
     script["photo_credits"] = builder.credits
+    # Fotoğraf atıfları planlardan sonra belli olur; deneme çıktısında da bulunsun.
+    (workdir / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
     share = builder.top_share()
     log.info("Planlar: %d klip %s | en çok görünen görsel: %%%d", len(scene_clips), builder.stats, round(share * 100))
     limit = float(((cfg.get("visuals") or {}).get("max_visual_share") or {}).get(kind, 0.25))

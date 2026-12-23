@@ -1553,6 +1553,15 @@ def unsupported_numbers(script: dict[str, Any], research: list[dict[str, Any]] |
     return missing
 
 
+def sync_cards(script: dict[str, Any]) -> None:
+    """Uzunluk ayarı metni değiştirdiyse, artık söylenmeyen rakamın kartını kaldır."""
+    for scene in script.get("scenes") or []:
+        spoken = _numbers(scene["narration"])
+        shots = [s for s in scene.get("shots") or []
+                 if s.get("type") != "card" or _numbers(s.get("card", "")) <= spoken]
+        scene["shots"] = shots or scene.get("shots") or []
+
+
 def drop_unsupported(script: dict[str, Any], research: list[dict[str, Any]] | None) -> list[str]:
     """Editörün düzeltemediği, kaynakta olmayan sayıları içeren cümle ve kartları çıkar.
 
@@ -1725,6 +1734,7 @@ def generate_script(
     script.pop("_raw_description", None)
     script = _improve_script(script, kind, cfg, mode, research)
     script = _enforce_narration_length(script, kind, cfg, mode=mode, research=research)
+    sync_cards(script)
     if mode == "realistic":
         missing = drop_unsupported(script, research)
         script["unverified_numbers"] = missing

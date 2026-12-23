@@ -222,6 +222,7 @@ class ShotBuilder:
         self.width, self.height, self.fps = width, height, fps
         self.target = float((vcfg.get("shot_seconds") or {}).get(kind, 3.0 if kind == "short" else 5.0))
         self.ai_left = int((vcfg.get("max_ai_images") or {}).get(kind, 8 if kind == "short" else 14))
+        self.ai_failures = 0
         self.ai_total, self.scenes, self.scene = self.ai_left, max(1, scenes), 0
         self.photos_on = bool(vcfg.get("photos_enabled", True))
         self.stock_on = bool(vcfg.get("pexels_enabled", True))
@@ -266,16 +267,21 @@ class ShotBuilder:
                 if kind == "image" and self._ai_allowed():
                     vcfg = self.cfg.get("visuals") or {}
                     path = self.workdir / f"{stem}-ai.jpg"
-                    self.ai_left -= 1
                     visuals.ai_image(
                         shot.get("prompt") or query, self.width, self.height, path,
                         model=vcfg.get("ai_model", "flux"),
                         min_interval=float(vcfg.get("ai_min_interval_seconds", visuals.POLLINATIONS_MIN_INTERVAL)),
                         max_attempts=int(vcfg.get("ai_max_attempts", visuals.POLLINATIONS_MAX_ATTEMPTS)),
                     )
+                    self.ai_left -= 1
                     self.stats["ai"] += 1
                     return {"kind": "image", "path": path, "source": "ai"}
             except Exception as exc:  # noqa: BLE001
+                if kind == "image":
+                    # Başarısız deneme kotadan düşmez; ama servis çökükse her sahnede dakikalarca beklenmez.
+                    self.ai_failures += 1
+                    if self.ai_failures >= 3:
+                        self.ai_left = 0
                 log.warning("Plan görseli alınamadı (%s, '%s'): %s", kind, query[:40], exc)
         return None
 
