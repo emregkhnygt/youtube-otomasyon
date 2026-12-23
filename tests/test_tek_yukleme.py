@@ -108,7 +108,7 @@ def test_onay_kapaliyken_zamanlanir(monkeypatch, tmp_path):
     assert _yukleme_govdesi(monkeypatch, tmp_path, {})["publishAt"] == "2026-12-24T15:30:00.000Z"
 
 
-def test_depo_ayari_onay_bekletir():
+def test_depo_ayari_otomatik_yayinlar():
     from src import upload
     from src.config import load_config
-    assert upload.waits_for_approval(load_config())
+    assert not upload.waits_for_approval(load_config())
