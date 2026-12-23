@@ -1,0 +1,35 @@
+{
+ "model": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts",
+  "gemini-2.5-pro-preview-tts",
+  "gemini-2.5-flash-preview-tts",
+  "gemini-3.1-flash-tts-preview"
+ ],
+ "is": [
+  {
+   "ad": "Laomedeia",
+   "ses": "Laomedeia",
+   "yon": "Sen çocukların bayıldığı, coşkulu ve sıcacık bir kadın masal anlatıcısısın. Yatağın kenarında 6 yaşındaki bir çocuğa anlatıyorsun: tonun inip çıksın, heyecanlı yerde gözlerin parlasın, sakin yerde fısıltıya yaklaş. Haber spikeri gibi düz okuma. Tempo rahat. İstanbul Türkçesiyle, doğal ve canlı oku. Her satır ayrı bir replik: satır aralarında bir saniye sus. Satır ekleme, çıkarma. Sadece şu metni seslendir:\n\n",
+   "metin": "Pencerede tanıdık bir ışık göz kırptı. Bu Pırıl'dı!\n\nKuzey anahtara dokundu. Oda mavi ve altın ışıklarla doldu. Bir anda kahraman oldu!\n\nPeki çocuklar, sizce su ısınınca ne olur?\n\nHafifler ve yukarı çıkar!\n\nYağmur oldu! Şıp, şıp, şıpır şıpır!\n\nİyi geceler Kuzey. İyi geceler çocuklar. Gücün hep babandan."
+  },
+  {
+   "ad": "Leda",
+   "ses": "Leda",
+   "yon": "Sen çocukların bayıldığı, coşkulu ve sıcacık bir kadın masal anlatıcısısın. Yatağın kenarında 6 yaşındaki bir çocuğa anlatıyorsun: tonun inip çıksın, heyecanlı yerde gözlerin parlasın, sakin yerde fısıltıya yaklaş. Haber spikeri gibi düz okuma. Tempo rahat. İstanbul Türkçesiyle, doğal ve canlı oku. Her satır ayrı bir replik: satır aralarında bir saniye sus. Satır ekleme, çıkarma. Sadece şu metni seslendir:\n\n",
+   "metin": "Pencerede tanıdık bir ışık göz kırptı. Bu Pırıl'dı!\n\nKuzey anahtara dokundu. Oda mavi ve altın ışıklarla doldu. Bir anda kahraman oldu!\n\nPeki çocuklar, sizce su ısınınca ne olur?\n\nHafifler ve yukarı çıkar!\n\nYağmur oldu! Şıp, şıp, şıpır şıpır!\n\nİyi geceler Kuzey. İyi geceler çocuklar. Gücün hep babandan."
+  },
+  {
+   "ad": "Sulafat",
+   "ses": "Sulafat",
+   "yon": "Sen çocukların bayıldığı, coşkulu ve sıcacık bir kadın masal anlatıcısısın. Yatağın kenarında 6 yaşındaki bir çocuğa anlatıyorsun: tonun inip çıksın, heyecanlı yerde gözlerin parlasın, sakin yerde fısıltıya yaklaş. Haber spikeri gibi düz okuma. Tempo rahat. İstanbul Türkçesiyle, doğal ve canlı oku. Her satır ayrı bir replik: satır aralarında bir saniye sus. Satır ekleme, çıkarma. Sadece şu metni seslendir:\n\n",
+   "metin": "Pencerede tanıdık bir ışık göz kırptı. Bu Pırıl'dı!\n\nKuzey anahtara dokundu. Oda mavi ve altın ışıklarla doldu. Bir anda kahraman oldu!\n\nPeki çocuklar, sizce su ısınınca ne olur?\n\nHafifler ve yukarı çıkar!\n\nYağmur oldu! Şıp, şıp, şıpır şıpır!\n\nİyi geceler Kuzey. İyi geceler çocuklar. Gücün hep babandan."
+  },
+  {
+   "ad": "Zephyr",
+   "ses": "Zephyr",
+   "yon": "Sen çocukların bayıldığı, coşkulu ve sıcacık bir kadın masal anlatıcısısın. Yatağın kenarında 6 yaşındaki bir çocuğa anlatıyorsun: tonun inip çıksın, heyecanlı yerde gözlerin parlasın, sakin yerde fısıltıya yaklaş. Haber spikeri gibi düz okuma. Tempo rahat. İstanbul Türkçesiyle, doğal ve canlı oku. Her satır ayrı bir replik: satır aralarında bir saniye sus. Satır ekleme, çıkarma. Sadece şu metni seslendir:\n\n",
+   "metin": "Pencerede tanıdık bir ışık göz kırptı. Bu Pırıl'dı!\n\nKuzey anahtara dokundu. Oda mavi ve altın ışıklarla doldu. Bir anda kahraman oldu!\n\nPeki çocuklar, sizce su ısınınca ne olur?\n\nHafifler ve yukarı çıkar!\n\nYağmur oldu! Şıp, şıp, şıpır şıpır!\n\nİyi geceler Kuzey. İyi geceler çocuklar. Gücün hep babandan."
+  }
+ ]
+}

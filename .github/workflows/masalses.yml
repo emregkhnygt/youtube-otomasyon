@@ -1,0 +1,17 @@
+name: Masal sesi
+on:
+  push:
+    branches: ['ses/masal-**']
+permissions:
+  contents: read
+jobs:
+  oku:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python masalses/oku.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with: {name: sesler, path: cikti, retention-days: 2}
