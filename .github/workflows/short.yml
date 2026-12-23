@@ -1,12 +1,13 @@
 name: Shorts Üretimi
 
-# Her gün 00:30 UTC (03:30 İstanbul) çalışır.
+# Her gün 03:17 (İstanbul) çalışır. GitHub zamanlanmış işleri geciktirebildiği veya düşürebildiği
+# için 07:17, 11:17 ve 15:17 yedektir: günün videosu yüklüyse hemen biter (src/main.py).
 # Video, config.yaml içindeki schedule.shorts.publish_at saatine "publishAt" ile zamanlanır.
 # Yayın anını YouTube tutar; bilgisayar kapalı olsa da video tam saatinde yayınlanır.
 
 on:
   schedule:
-    - cron: "30 0 * * *"
+    - cron: "17 0,4,8,12 * * *"
   workflow_dispatch:
     inputs:
       topic:
@@ -53,6 +54,9 @@ jobs:
     steps:
       - name: Depoyu çek
         uses: actions/checkout@v4
+        with:
+          # Sırada bekleyen iş, başladığı andaki güncel state/ dosyasını görsün (olay anındakini değil).
+          ref: ${{ github.ref_name }}
 
       - name: Python kur
         uses: actions/setup-python@v5
@@ -104,13 +108,14 @@ jobs:
           else
             git commit -m "chore(state): shorts üretildi $(date -u +%Y-%m-%d)"
             pushed=0
-            for i in 1 2 3; do
+            for i in 1 2 3 4 5 6; do
               if git pull --rebase origin main && git push; then pushed=1; break; fi
               git rebase --abort 2>/dev/null || true
               sleep 4
             done
             if [ "$pushed" != "1" ]; then
-              echo "::warning::Durum commit'i push edilemedi"
+              echo "::error::Durum commit'i push edilemedi; yedek saat aynı videoyu yineleyebilir"
+              exit 1
             fi
           fi
 
