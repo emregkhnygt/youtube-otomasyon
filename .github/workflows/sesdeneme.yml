@@ -1,0 +1,17 @@
+name: Ses denemesi
+on:
+  push:
+    branches: ['ses/**']
+permissions:
+  contents: read
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python sesdeneme/dene.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with: {name: sesler, path: cikti, retention-days: 3}
