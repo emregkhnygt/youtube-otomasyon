@@ -113,7 +113,7 @@ jobs:
             fi
           fi
 
-      - name: Küçük çıktıları sakla (1 gün)
+      - name: Videoyu ve küçük çıktıları sakla (1 gün)
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -121,5 +121,6 @@ jobs:
           path: |
             output/*/script.json
             output/*/thumb.jpg
+            output/*/final.mp4
           retention-days: 1
           if-no-files-found: ignore

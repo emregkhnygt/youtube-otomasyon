@@ -5,7 +5,7 @@
 # ============================================================
 
 channel:
-  name: "Kanalın Adı"
+  name: "Acabası Var"
   # Kanal her konuda merak uyandıran içerik üretir; bilim kurgu ve "ya olsaydı" senaryoları dahil.
   niche: "insanların merak ettiği her şey: bilim, teknoloji, tarih, psikoloji, doğa, gizemler, ekonomi, kültür ve bilim kurgu"
   language: "tr-TR"
