@@ -41,7 +41,8 @@ GEMINI_MODELS = [
     "gemini-2.5-flash-lite",
 ]
 # Senaryo yazımı ve düzeltmesi: daha güçlü model önce denenir, kota/erişim yoksa yukarıdaki listeye düşülür.
-GEMINI_WRITER_MODELS = ["gemini-3.5-flash", "gemini-flash-latest"]
+# Ücretsiz kota model başınadır; birinin kotası dolunca öbürü yazar.
+GEMINI_WRITER_MODELS = ["gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-latest"]
 OPENROUTER_MODELS = [
     "google/gemini-2.0-flash-exp:free",
     "meta-llama/llama-3.3-70b-instruct:free",
