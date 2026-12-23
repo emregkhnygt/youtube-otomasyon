@@ -5,7 +5,7 @@ jobs:
   yukle:
     if: github.run_attempt == 1
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q google-api-python-client google-auth && python yukle.py
