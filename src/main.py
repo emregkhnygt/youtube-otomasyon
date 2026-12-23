@@ -557,7 +557,8 @@ def run(args: argparse.Namespace) -> int:
             publish_dt = publish_dt.replace(tzinfo=timezone.utc)
         publish_utc = publish_dt.astimezone(timezone.utc)
     else:
-        publish_utc = next_publish_time(cfg, kind, now)
+        # Kanal saatini UTC'ye çevir: YouTube'a giden "Z" ekli değer gerçekten UTC olmalı.
+        publish_utc = next_publish_time(cfg, kind, now).astimezone(timezone.utc)
 
     publish_iso = publish_utc.strftime("%Y-%m-%dT%H:%M:%S.000Z")
     log.info(
