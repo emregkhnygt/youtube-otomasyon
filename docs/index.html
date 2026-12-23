@@ -1077,9 +1077,9 @@ function renderScheduleHint() {
   const dayNames = { mon: 'Pzt', tue: 'Sal', wed: 'Çar', thu: 'Per', fri: 'Cum', sat: 'Cmt', sun: 'Paz' };
   const daysTxt = Array.isArray(longDays) && longDays.length ? longDays.map(d => dayNames[d] || d).join(', ') : 'Çar, Cmt';
   if (state.kind === 'short') {
-    $('#scheduleHint').innerHTML = `⏰ Otomatik: <b>her gün 03:30</b>'da üretilir, <b>${esc(shortAt)}</b>'de (İstanbul) YouTube'da yayınlanır. Elle tetiklersen bir sonraki uygun yayın saatine zamanlanır.`;
+    $('#scheduleHint').innerHTML = `⏰ Otomatik: <b>her gün 03:17</b>'de üretilir, <b>${esc(shortAt)}</b>'de (İstanbul) YouTube'da yayınlanır. Elle tetiklersen bir sonraki uygun yayın saatine zamanlanır.`;
   } else {
-    $('#scheduleHint').innerHTML = `⏰ Otomatik: <b>${esc(daysTxt)}</b> günleri <b>04:00</b>'te üretilir, <b>${esc(longAt)}</b>'de (İstanbul) YouTube'da yayınlanır. Elle tetiklersen bir sonraki uygun yayın saatine zamanlanır.`;
+    $('#scheduleHint').innerHTML = `⏰ Otomatik: <b>${esc(daysTxt)}</b> günleri <b>04:17</b>'de üretilir, <b>${esc(longAt)}</b>'de (İstanbul) YouTube'da yayınlanır. Elle tetiklersen bir sonraki uygun yayın saatine zamanlanır.`;
   }
 }
 function applyConfigDefaults() {
@@ -1795,7 +1795,7 @@ function renderInfo() {
   if (!el) return;
   const pagesUrl = /^https?:/.test(location.protocol) ? location.origin + location.pathname : '';
   el.innerHTML = [
-    '<b>⏰ Zamanlanmış işler (İstanbul):</b> Shorts her gün 03:30\'da üretilir, <code>publish_at</code> saatinde yayınlanır; uzun video Çarşamba ve Cumartesi 04:00\'te üretilir, 20:00\'de yayınlanır; trendler günde 4 kez güncellenir. Yayın saatleri bu panelden (Ayarlar) değiştirilebilir; üretim cron\'ları sabittir.',
+    '<b>⏰ Zamanlanmış işler (İstanbul):</b> Shorts her gün 03:17\'de üretilir, <code>publish_at</code> saatinde yayınlanır; uzun video Çarşamba ve Cumartesi 04:17\'de üretilir, 20:00\'de yayınlanır; trendler günde 4 kez güncellenir. Yayın saatleri bu panelden (Ayarlar) değiştirilebilir; üretim cron\'ları sabittir.',
     '<b>🔐 Gerekli GitHub secret\'ları:</b> <code>GEMINI_API_KEY</code> (veya <code>OPENROUTER_API_KEY</code>), <code>PEXELS_API_KEY</code>, <code>YOUTUBE_CLIENT_ID</code>, <code>YOUTUBE_CLIENT_SECRET</code>, <code>YOUTUBE_REFRESH_TOKEN</code>. İsteğe bağlı değişken: <code>GDRIVE_FOLDER_ID</code>.',
     '<b>☁ Bulut:</b> Geçmiş, trendler, hikâyeler ve senaryo arşivi repodaki <code>state/</code> klasöründe tutulur; her videonun MP4\'ü, kapağı ve senaryosu ayrıca Google Drive\'a yedeklenir (Drive API etkinse).',
     '<b>📊 YouTube kotası:</b> Ücretsiz günlük 10.000 birim; bir yükleme ~1600 birim. Haftalık 7 Shorts + 2 uzun video (~14.400 birim/hafta) sınıra yakındır; kota yetmezse YouTube ertesi gün sıfırlanır, loglarda <code>quotaExceeded</code> görürsün.',

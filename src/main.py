@@ -18,7 +18,7 @@ import json
 import logging
 import random
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -45,6 +45,8 @@ TAIL_SHORT = 0.22
 TAIL_LONG = 0.45
 ARCHIVE_KEEP = 200
 TOPIC_TRIES = 3
+# Zamanlanmış işin yayın anından en az bu kadar önce başlaması gerekir (iş akışı zaman aşımları).
+PRODUCTION_LEAD = {"short": timedelta(minutes=45), "long": timedelta(minutes=90)}
 
 
 def _fmt_ts(seconds: float) -> str:
@@ -356,6 +358,17 @@ def run(args: argparse.Namespace) -> int:
         log.info("Bugün (%s) '%s' için yayın günü değil — atlanıyor.", now.strftime("%A"), kind)
         return 0
 
+    if not args.force and not args.dry_run:
+        # Zamanlanmış iş: aynı gün birkaç yedek saatte tetiklenir, yalnız ilk başarılı olan yükler.
+        slot = next_publish_time(cfg, kind, now)
+        if slot.date() != now.date() or slot - now < PRODUCTION_LEAD[kind]:
+            log.info("Bugünkü %s yayınına yetişecek süre kalmadı — atlanıyor.", slot.strftime("%H:%M"))
+            return 0
+        existing = state_mod.uploaded_for_day(state_mod.load_state(), kind, now.date(), tz)
+        if existing:
+            log.info("Bugünün '%s' videosu zaten yüklü (https://youtu.be/%s) — atlanıyor.", kind, existing)
+            return 0
+
     if not args.dry_run:
         # Eksik anahtarı 20-30 dakikalık üretimden sonra değil, baştan söyle.
         for name in ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN"):
@@ -577,6 +590,9 @@ def run(args: argparse.Namespace) -> int:
         log.info("DRY-RUN: yükleme atlandı. Çıktı: %s", final_video)
     else:
         video_id = upload.upload_video(final_video, script, kind, cfg, publish_iso, thumb_path)
+        # Hemen kaydet: aşağıdaki yedekleme/arşiv adımı çökerse yedek saat aynı videoyu yinelemesin.
+        state_mod.record_upload(st, kind, video_id, publish_iso)
+        state_mod.save_state(st)
 
     # ---------------------------------------------------- bulut arşivi + Drive
     bundle: dict[str, Any] = {

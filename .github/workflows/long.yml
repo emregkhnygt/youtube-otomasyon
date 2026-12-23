@@ -1,11 +1,12 @@
 name: Uzun Video Üretimi
 
-# Çarşamba ve Cumartesi 01:00 UTC (04:00 İstanbul) çalışır.
+# Çarşamba ve Cumartesi 04:17 (İstanbul) çalışır; 08:17, 12:17 ve 16:17 yedektir:
+# günün videosu yüklüyse hemen biter (src/main.py).
 # Video, config.yaml içindeki schedule.long.publish_at saatine "publishAt" ile zamanlanır.
 
 on:
   schedule:
-    - cron: "0 1 * * 3,6"
+    - cron: "17 1,5,9,13 * * 3,6"
   workflow_dispatch:
     inputs:
       topic:
@@ -52,6 +53,9 @@ jobs:
     steps:
       - name: Depoyu çek
         uses: actions/checkout@v4
+        with:
+          # Sırada bekleyen iş, başladığı andaki güncel state/ dosyasını görsün (olay anındakini değil).
+          ref: ${{ github.ref_name }}
 
       - name: Python kur
         uses: actions/setup-python@v5
@@ -93,7 +97,8 @@ jobs:
           fi
 
       - name: Durumu kaydet
-        if: always()
+        # Yalnız main: deneme dallarındaki çalışma durum yazmaz, bu adımda hataya da düşmez.
+        if: always() && github.ref_name == 'main'
         run: |
           git config user.name "otomasyon-bot"
           git config user.email "otomasyon-bot@users.noreply.github.com"
@@ -103,13 +108,14 @@ jobs:
           else
             git commit -m "chore(state): uzun video üretildi $(date -u +%Y-%m-%d)"
             pushed=0
-            for i in 1 2 3; do
+            for i in 1 2 3 4 5 6; do
               if git pull --rebase origin main && git push; then pushed=1; break; fi
               git rebase --abort 2>/dev/null || true
               sleep 4
             done
             if [ "$pushed" != "1" ]; then
-              echo "::warning::Durum commit'i push edilemedi"
+              echo "::error::Durum commit'i push edilemedi; yedek saat aynı videoyu yineleyebilir"
+              exit 1
             fi
           fi
 
