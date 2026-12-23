@@ -22,7 +22,7 @@ for b in sys.argv[1:]:
         sm=difflib.SequenceMatcher(None,[nrm(x) for x in T],[nrm(x[2]) for x in d],autojunk=False);Z=[None]*len(T)
         for i,j,n in sm.get_matching_blocks():
             for q in range(n): Z[i+q]=[d[j+q][0],d[j+q][1]]
-        oran=sum(z is not None for z in Z)/len(T);i=0
+        oran=sum(z is not None for z in Z)/len(T)-max(0,len(d)/len(T)-1.12);i=0
         while i<len(Z):
             if Z[i] is None:
                 j=i
