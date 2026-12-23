@@ -31,6 +31,7 @@ STYLE = (
 )
 MAX_WORDS = 190  # istek başına; uzun metinde model sona doğru bozuluyor
 MIN_MATCH = 0.75
+QUOTA_WAIT = 65
 
 Word = tuple[float, float, str]
 
@@ -147,7 +148,9 @@ def synthesize_scenes(texts: list[str], voice: str, workdir: Path) -> list[tuple
             scenes = [texts[i].split() for i in group]
             flat = [w for scene in scenes for w in scene]
             accepted: tuple[Path, list[Word], float] | None = None
-            for model in MODELS:
+            for turn, model in enumerate(MODELS * 3):
+                if turn and turn % len(MODELS) == 0:
+                    time.sleep(QUOTA_WAIT)  # kota dakikalık da olabilir; bütün modeller dolduysa bekle
                 got = _request(" ".join(flat), voice, model)
                 if not got:
                     time.sleep(5)

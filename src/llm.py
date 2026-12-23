@@ -553,6 +553,69 @@ GENEL KURALLAR:
 Sadece JSON döndür."""
 
 
+LONG_STORY_RULES = """- TEK HİKÂYE: video tek bir soruyu, tek bir olay zinciriyle cevaplar. O soruya hizmet etmeyen bilgi, ne kadar ilginç olursa olsun GİRMEZ.
+- Bir ana kişi, yer veya nesne seç ve onu baştan sona izle. Sahneleri art arda bilgi değil, "ama", "bu yüzden", "derken" bağlar:
+  her sahne bir öncekinin sonucuyla başlar, yeni bir sorun veya merakla biter.
+- RAKAM YIĞINI YASAK: sahne başına en çok 2 rakam veya yıl, videonun tamamında en çok 12. Rakamı günlük hayattan bir şeye benzeterek söyle.
+  Rakamsız sahne serbest. Dinleyicinin aklında kalmayacak yüzde, ton ve tarihleri at."""
+
+OUTLINE_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "question": {"type": "string", "description": "Videonun cevapladığı tek soru."},
+        "thread": {"type": "string", "description": "Baştan sona izlenen kişi, yer veya nesne."},
+        "opening": {"type": "string", "description": "İlk 15 saniyede gösterilen çarpıcı an ve açık bırakılan merak."},
+        "beats": {"type": "array", "items": {
+            "type": "object",
+            "properties": {
+                "event": {"type": "string", "description": "Bu bölümde ne oluyor (tek olay)."},
+                "because": {"type": "string", "description": "Önceki bölümün hangi sonucu bunu doğurdu."},
+                "fact": {"type": "string", "description": "Kaynaktan bir somut bilgi; gerekmiyorsa boş."},
+            },
+            "required": ["event", "because", "fact"],
+        }},
+        "answer": {"type": "string", "description": "Sorunun net cevabı ve son görüntü."},
+    },
+    "required": ["question", "thread", "opening", "beats", "answer"],
+}
+
+
+def _story_outline(topic: str, cfg: dict[str, Any], research: list[dict[str, Any]] | None) -> str:
+    """Uzun videoda yazmadan önce tek hikâyenin omurgasını çıkar; olmazsa boş döner, senaryo yine yazılır."""
+    facts = "\n".join(f"[{r.get('title')}] {f}" for r in research or [] for f in r.get("facts") or [])
+    if not facts:
+        return ""
+    prompt = f"""KONU: {topic}
+
+BİLGİLER:
+{facts}
+
+Bu bilgilerden 5-7 dakikalık bir videonun hikâye omurgasını kur. Bilgilerin ÇOĞUNU AT; yalnız tek soruyu cevaplayan zinciri bırak.
+{LONG_STORY_RULES}
+- 5-7 bölüm (beats). Ortalarda beklenmedik bir dönüş olsun; cevap en sona kalsın.
+- Yalnız BİLGİLER listesindeki olay, kişi ve rakamları kullan; bağ uydurma. İki olay arasında kaynakta olmayan bir neden-sonuç varsa kurma.
+
+Sadece JSON döndür."""
+    try:
+        plan = _generate_json(prompt, cfg, OUTLINE_SCHEMA, writer=True)
+        beats = [b for b in plan.get("beats") or [] if isinstance(b, dict) and _clean_str(b.get("event"))]
+        if len(beats) < 4:
+            raise RuntimeError("omurga eksik")
+    except Exception as exc:  # noqa: BLE001
+        log.warning("Hikâye omurgası çıkarılamadı, senaryo doğrudan yazılacak: %s", exc)
+        return ""
+    log.info("Hikâye omurgası: %s | izlenen: %s | %d bölüm",
+             _clean_str(plan.get("question"), 120), _clean_str(plan.get("thread"), 80), len(beats))
+    lines = [f"Soru: {_clean_str(plan.get('question'))}", f"İzlenen: {_clean_str(plan.get('thread'))}",
+             f"Açılış: {_clean_str(plan.get('opening'))}"]
+    lines += [
+        f"{i}. {_clean_str(b.get('event'))} (neden: {_clean_str(b.get('because'))}; bilgi: {_clean_str(b.get('fact')) or 'yok'})"
+        for i, b in enumerate(beats, 1)
+    ]
+    lines.append(f"Cevap ve final: {_clean_str(plan.get('answer'))}")
+    return "HİKÂYE OMURGASI (senaryoyu bu sırayla yaz, dışına çıkma):\n" + "\n".join(lines) + "\n"
+
+
 def _long_prompt(
     topic: str,
     cfg: dict[str, Any],
@@ -565,6 +628,8 @@ def _long_prompt(
     vcfg = cfg["video"]["long"]
     lo, hi = vcfg["min_scenes"], vcfg["max_scenes"]
     mode_block = _mode_block(mode, "long", research, cfg, story, directive)
+    if mode == "realistic":
+        mode_block += "\n" + _story_outline(topic, cfg, research)
     return f"""KONU: {topic}
 {_trend_context(trend_ref)}
 Yatay (16:9) bir YouTube videosu için senaryo yaz.
@@ -573,8 +638,8 @@ GENEL KURALLAR:
 - Toplam seslendirme 640-780 kelime (yaklaşık 5,5-7 dakika). {lo} ile {hi} arasında sahne; her sahne 55-85 kelime.
 - İlk cümle konunun en şaşırtıcı somut gerçeği olsun; ilk 15 saniyede cevabı sonda gelecek bir soru aç.
 - Yapı: kanca -> olayın hikâyesi -> 3-4 ana bölüm -> beklenmedik dönüş -> sorunun net cevabı ve akılda kalan final.
-- Her sahnede en az bir yeni somut bilgi (yıl, miktar, yer, kişi, sonuç) ve en az iki sahnede günlük hayattan örnek olsun.
-- Bölüm sonlarında bir sonrakini merak ettir; aynı kalıbı tekrarlama.
+{LONG_STORY_RULES}
+- En az iki sahnede günlük hayattan örnek olsun. Bölüm sonlarında bir sonrakini merak ettir; aynı kalıbı tekrarlama.
 {_shots_rules(6, "4-6")}
 - title 70 karakteri geçmesin.
 - description: 2-3 cümlelik kısa ve açıklayıcı Türkçe metin; videonun ne anlattığını ve neler öğrenileceğini net söylesin, hashtag ve kaynak listesi koyma.
@@ -1361,7 +1426,7 @@ def _normalise_script(
 # Uzun video hedefi 5-7 dk -> 580-800 kelime, ideal ~680
 LENGTH_TARGETS: dict[str, dict[str, int]] = {
     "short": {"low": 100, "high": 132, "target": 116},
-    "long": {"low": 580, "high": 800, "target": 680},
+    "long": {"low": 540, "high": 800, "target": 660},
 }
 
 NARRATION_SCHEMA: dict[str, Any] = {
@@ -1396,7 +1461,10 @@ def _length_adjust_prompt(
             f"(her sahne yaklaşık {per_lo}-{per_hi} kelime)."
         )
         detail = (
-            "- Araştırma notlarından henüz kullanılmamış somut bir bilgi (olay, yıl, miktar) veya günlük hayattan bir örnek ekle.\n"
+            "- " + ("Yeni rakam EKLEME; var olan olayı ağır çekimde anlat: ne görülüyor, kim ne yapıyor, neden önemli. Konudan sapma."
+                    if kind == "long" else
+                    "Araştırma notlarından henüz kullanılmamış somut bir bilgi (olay, yıl, miktar) veya günlük hayattan bir örnek ekle.")
+            + "\n"
             "- Yeni dış iddia, sayı, tarih, kişi veya kaynak UYDURMA; yalnızca taslaktaki (ve varsa araştırma notlarındaki) bilgileri kullan.\n"
             "- Cümleleri şişirme, aynı şeyi farklı kelimelerle tekrar etme; her ek cümle izleyiciye bir şey katsın."
         )
@@ -1707,10 +1775,18 @@ def quality_issues(
         issues.append("Haber/plaza dili var, gündelik konuşmayla söyle: " + ", ".join(stiff))
     has_facts = any(item.get("facts") for item in research or [])
     if mode == "realistic" and has_facts:
-        need = 3 if kind == "short" else 8
+        need = 3 if kind == "short" else 5
         have = len(_NUMBER.findall(text))
         if have < need:
             issues.append(f"Yalnızca {have} rakam/yıl var; kaynaklardaki somut bilgilerden en az {need} tane kullan.")
+    if kind == "long":
+        crowded = [str(i) for i, s in enumerate(scenes, 1) if len(_NUMBER.findall(s["narration"])) > 3]
+        total = len(_NUMBER.findall(text))
+        if crowded or total > 14:
+            issues.append(
+                f"Rakam yığını var (toplam {total}; en kalabalık sahneler: {', '.join(crowded) or 'yok'}). Sahne başına en çok 2, "
+                "toplamda en çok 12 rakam bırak; kalanı at, yerine olayı anlat."
+            )
     if mode == "realistic":
         missing = unsupported_numbers(script, research)
         if missing:
@@ -1763,6 +1839,7 @@ TESPİT EDİLEN SORUNLAR:
 DÜZELTME KURALLARI:
 - Her cümleye sor: "Bunu zaten biliyor muydu? Bunu çıkarsam ne kaybolur?" Bilinen veya boş cümleyi somut bir olay, rakam ya da görüntüyle değiştir.
 - Cümleler birbirine neden-sonuçla bağlansın; izleyici ortada bırakacağı bir an bulamasın.
+{LONG_STORY_RULES if kind == "long" else ""}
 - Bir ortaokul öğrencisi ilk dinleyişte anlamalı. Çeviri kokan ve devlet dairesi gibi cümleleri konuşma diline çevir.
 - {'Rakam, yıl, isim ve olayları yalnızca aşağıdaki BİLGİLER listesinden al; yenisini uydurma, sınırlarını aşma.' if mode == 'realistic' else 'Bu bir kurgu: kurgu olduğu anlaşılsın, somut ve görsel ayrıntılarla anlat.'}
 - Toplam {targets['low']}-{targets['high']} kelime, ideal {targets['target']}. Sahne sayısını koru.

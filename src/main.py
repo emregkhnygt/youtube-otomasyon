@@ -81,6 +81,8 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=None,
         help="Hikâye serisi kimliği; 'new' = yeni seri, boş = en son seri",
     )
+    parser.add_argument("--script", default=None,
+                        help="Elle yazılmış senaryo (JSON); LLM kullanılmaz, fotoğraflar dosyanın yanından alınır")
     parser.add_argument("--directive", default=None, help="Hikâye bölümü için yönlendirme")
     parser.add_argument("--force", action="store_true", help="Yayın günü kontrolünü atla")
     parser.add_argument("--dry-run", action="store_true", help="Yükleme yapma, sadece üret")
@@ -212,6 +214,40 @@ def _same_word(a: str, b: str) -> bool:
     return size >= 4 and a[size:] in endings and b[size:] in endings
 
 
+def _load_script(path: str, kind: str) -> dict[str, Any]:
+    """Elle yazılmış senaryoyu oku; eksik alanı üretimin ortasında değil baştan söyle."""
+    file = Path(path).resolve()
+    script = json.loads(file.read_text(encoding="utf-8"))
+    if not script.get("title") or not script.get("scenes"):
+        raise ValueError(f"{file.name}: title ve scenes zorunlu")
+    for number, scene in enumerate(script["scenes"], 1):
+        if not str(scene.get("narration") or "").strip():
+            raise ValueError(f"{file.name}: {number}. sahnenin anlatımı boş")
+        for key in ("text_overlay", "source_note", "visual_prompt", "stock_query"):
+            scene.setdefault(key, "")
+        scene.setdefault("shots", [])
+        for shot in scene["shots"]:
+            if shot.get("file"):
+                photo = file.parent / Path(str(shot["file"])).name
+                if not photo.is_file():
+                    raise ValueError(f"{file.name}: {number}. sahnedeki {photo.name} bulunamadı")
+                shot["file"] = str(photo)
+    for key in ("sources", "evidence", "hashtags", "tags"):
+        script.setdefault(key, [])
+    script.update(topic=script.get("topic") or script["title"], kind=kind, trend_ref="", story=None, mode="realistic",
+                  unresolved_errors=[], unverified_numbers=[])
+    return script
+
+
+def _sensitive_subject(topic: str, cfg: dict[str, Any]) -> str | None:
+    """Kendiliğinden seçilmemesi gereken acı/hassas konu (config.yaml > content.avoid_topics)."""
+    words = re.findall(r"[^\W\d_]+", sources_mod._fold(topic))
+    for stem in (cfg.get("content") or {}).get("avoid_topics") or []:
+        if any(w.startswith(sources_mod._fold(str(stem))) for w in words):
+            return str(stem)
+    return None
+
+
 def _repeated_subject(topic: str, st: dict[str, Any], now: datetime | None = None) -> str | None:
     """Konunun ana sözcüğü son günlerde işlendiyse o sözcüğü döndür (ör. "altın")."""
     since = (now or datetime.now(timezone.utc)) - timedelta(days=TOPIC_REPEAT_DAYS)
@@ -251,17 +287,24 @@ def _pick_sourced_topic(
         use_cfg = cfg if attempt < TOPIC_TRIES else {**cfg, "trends": {**(cfg.get("trends") or {}), "enabled": False}}
         topic, source, meta = _pick_topic(args, trial, use_cfg, kind, "realistic")
         if source != "manual":
-            repeated = _repeated_subject(topic, st)
+            sensitive = _sensitive_subject(topic, cfg)
+            repeated = sensitive or _repeated_subject(topic, st)
             if repeated and attempt == TOPIC_TRIES:
                 fresh = next((t for t in state_mod.load_topic_queue()
-                              if t not in trial["used_topics"] and not _repeated_subject(t, st)), None)
+                              if t not in trial["used_topics"] and not _repeated_subject(t, st)
+                              and not _sensitive_subject(t, cfg)), None)
                 if fresh:
                     topic, source, meta = fresh, "queue", {}
+                elif sensitive and best:
+                    log.warning("'%s' hassas konu; daha az kaynaklı '%s' kullanılıyor", topic, best[0])
+                    return best
+                elif sensitive:
+                    raise YetersizKaynak(f"Uygun konu bulunamadı ('{topic}' hassas konu). topics.yaml'a konu ekle.")
                 else:
                     log.warning("Tekrar etmeyen konu kalmadı, '%s' kullanılıyor (topics.yaml'a konu ekle).", topic)
             elif repeated:
-                log.info("Konu denemesi %d: '%s' atlandı, '%s' son %d günde işlendi",
-                         attempt, topic, repeated, TOPIC_REPEAT_DAYS)
+                why = "hassas konu" if sensitive else f"son {TOPIC_REPEAT_DAYS} günde işlendi"
+                log.info("Konu denemesi %d: '%s' atlandı, '%s' %s", attempt, topic, repeated, why)
                 trial["used_topics"].append(topic)
                 continue
         research = _research(topic, cfg)
@@ -463,7 +506,11 @@ def run(args: argparse.Namespace) -> int:
     topic_meta: dict[str, Any] = {}
     research: list[dict[str, Any]] = []
 
-    if mode == "story":
+    ready = _load_script(args.script, kind) if getattr(args, "script", None) else None
+    if ready:
+        mode, topic, topic_source = "realistic", ready["topic"], "senaryo"
+        log.info("Hazır senaryo: %s", ready["title"])
+    elif mode == "story":
         (
             story_data,
             series,
@@ -500,7 +547,7 @@ def run(args: argparse.Namespace) -> int:
         log.info("Konu (%s): %s", topic_source, topic)
 
     # ---------------------------------------------------------------- senaryo
-    script = llm.generate_script(
+    script = ready or llm.generate_script(
         topic,
         kind,
         cfg,
@@ -597,7 +644,7 @@ def run(args: argparse.Namespace) -> int:
         scene_visuals.extend(used)
         scene_durations.append(clip_duration)
 
-    script["photo_credits"] = builder.credits
+    script["photo_credits"] = [*(script.get("photo_credits") or []), *builder.credits]
     # Fotoğraf atıfları planlardan sonra belli olur; deneme çıktısında da bulunsun.
     (workdir / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
     share = builder.top_share()
