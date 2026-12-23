@@ -23,7 +23,7 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 libxrender1
           pip install -q bpy==5.3.1 numpy
-      - run: python studyo3d/film.py parca ${{ matrix.is }} 20 810 1440 10 kareler | grep KARE
+      - run: python studyo3d/film.py parca ${{ matrix.is }} 20 720 1280 10 kareler | grep KARE
         shell: bash -o pipefail {0}
       - uses: actions/upload-artifact@v4
         with:
