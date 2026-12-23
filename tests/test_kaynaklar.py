@@ -235,3 +235,12 @@ def test_eksik_anahtar_uretimden_once_soylenir(monkeypatch):
     monkeypatch.setattr(main, "_pick_sourced_topic", lambda *_: pytest.fail("üretim başladı"))
     with pytest.raises(RuntimeError, match="YOUTUBE_REFRESH_TOKEN"):
         main.run(run_args())
+
+
+def test_deneme_calismasi_konu_tekrari_sayilmaz():
+    from datetime import datetime, timezone
+    from src import main as m
+    now = datetime.now(timezone.utc)
+    kayit = {"created_at": now.isoformat(), "topic": "İsviçre saatleri nasıl doğdu?"}
+    assert m._repeated_subject("İsviçre saatleri neden pahalı?", {"videos": [kayit]}, now)
+    assert not m._repeated_subject("İsviçre saatleri neden pahalı?", {"videos": [{**kayit, "dry_run": True}]}, now)

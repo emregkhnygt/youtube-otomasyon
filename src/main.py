@@ -217,6 +217,8 @@ def _repeated_subject(topic: str, st: dict[str, Any], now: datetime | None = Non
     since = (now or datetime.now(timezone.utc)) - timedelta(days=TOPIC_REPEAT_DAYS)
     recent: list[str] = []
     for video in st.get("videos") or []:
+        if video.get("dry_run"):
+            continue  # deneme yayına çıkmadı
         try:
             created = datetime.fromisoformat(str(video.get("created_at")))
         except ValueError:

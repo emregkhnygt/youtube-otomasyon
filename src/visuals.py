@@ -257,7 +257,9 @@ def _pexels_videos(query: str, width: int, height: int) -> list[tuple[str, str]]
             continue
         best = min(files, key=lambda f: abs((f.get("height") or 0) - height))
         out.append((f"pexels:{video.get('id')}", best["link"]))
-    return out
+    first = out[:5]  # sonuçlar ilgi sırasında gelir
+    random.shuffle(first)
+    return first + out[5:]
 
 
 def _pixabay_videos(query: str, width: int, height: int) -> list[tuple[str, str]]:
@@ -267,14 +269,20 @@ def _pixabay_videos(query: str, width: int, height: int) -> list[tuple[str, str]
         return []
     resp = requests.get(
         PIXABAY_VIDEO,
-        params={"key": api_key, "q": query[:100], "video_type": "film", "safesearch": "true", "per_page": 20},
+        params={"key": api_key, "q": (" ".join(re.findall(r"[^\W\d_]+", query)) or query)[:100], "video_type": "film", "safesearch": "true", "per_page": 20},
         timeout=60,
     )
     if resp.status_code != 200:
         # raise_for_status hatası adresi, dolayısıyla anahtarı da yazardı
         raise RuntimeError(f"HTTP {resp.status_code}")
-    out: list[tuple[bool, str, str]] = []
+    out: list[tuple[int, bool, str, str]] = []
+    wanted = {w.rstrip("s") for w in re.findall(r"[a-z]{3,}", query.lower())}
     for video in resp.json().get("hits", []):
+        # Pixabay sözcüklerin birini bile tutmayan video da döndürüyor ("watch factory" -> marangoz)
+        tags = {w.rstrip("s") for w in re.findall(r"[a-z]{3,}", str(video.get("tags") or "").lower())}
+        hits = sum(any(t.startswith(w) and len(t) - len(w) <= 3 for t in tags) for w in wanted)
+        if wanted and not hits:
+            continue
         files = [
             f for f in (video.get("videos") or {}).values()
             if f.get("url") and min(f.get("width") or 0, f.get("height") or 0) >= 720
@@ -283,9 +291,10 @@ def _pixabay_videos(query: str, width: int, height: int) -> list[tuple[str, str]
             continue
         best = min(files, key=lambda f: abs(min(f["width"], f["height"]) - 1080))
         wrong_way = (best["height"] > best["width"]) != (height > width)
-        out.append((wrong_way, f"pixabay:{video.get('id')}", best["url"]))
-    out.sort(key=lambda item: item[0])  # kararlı sıralama: ilgi sırası korunur
-    return [(key, link) for _, key, link in out]
+        out.append((-hits, wrong_way, f"pixabay:{video.get('id')}", best["url"]))
+    random.shuffle(out)  # eşit uygunluktakiler her videoda aynı sırayla gelmesin
+    out.sort(key=lambda item: item[:2])  # önce konuyla en çok örtüşen, sonra yönü uygun olan
+    return [(key, link) for _, _, key, link in out]
 
 
 def stock_clip(
@@ -302,8 +311,7 @@ def stock_clip(
             reason = str(exc) if isinstance(exc, RuntimeError) else type(exc).__name__
             log.warning("%s araması başarısız (%s): %s", name, query, reason)
             continue
-        candidates = [item for item in found if item[0] not in used][:5]  # sonuçlar ilgi sırasında gelir
-        random.shuffle(candidates)
+        candidates = [item for item in found if item[0] not in used]
         for key, link in candidates[:3]:
             try:
                 log.info("Stok video indiriliyor (%s): %s", name, query)

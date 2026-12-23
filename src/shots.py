@@ -248,17 +248,25 @@ class ShotBuilder:
         total = sum(self.screen.values()) + self.card_seconds
         return max(self.screen.values(), default=0.0) / total if total else 0.0
 
+    def _fetch_stock(self, query: str, stem: str) -> dict[str, Any] | None:
+        if not (query and self.stock_on):
+            return None
+        clip = visuals.stock_clip(query, self.width, self.height, self.workdir / f"{stem}.mp4", self.used)
+        if not clip:
+            return None
+        self.stats["stock"] += 1
+        return {"kind": "video", "path": clip, "source": "stock"}
+
     def _fetch(self, shot: dict[str, Any], stem: str) -> dict[str, Any] | None:
         query = str(shot.get("query") or "").strip()
         # Hareketli gerçek çekim varsa her zaman önce o
         order = ["stock", "photo", "image"] if shot["type"] == "photo" else ["stock", "image", "photo"]
         for kind in order:
             try:
-                if kind == "stock" and query and self.stock_on:
-                    clip = visuals.stock_clip(query, self.width, self.height, self.workdir / f"{stem}.mp4", self.used)
-                    if clip:
-                        self.stats["stock"] += 1
-                        return {"kind": "video", "path": clip, "source": "stock"}
+                if kind == "stock":
+                    found = self._fetch_stock(query, stem)
+                    if found:
+                        return found
                 if kind == "photo" and query:
                     if self.photos_on and len(self.credits) < MAX_PHOTO_CREDITS:
                         found = visuals.free_photo(query, self.workdir / f"{stem}-foto.jpg", self.used)
@@ -321,6 +329,14 @@ class ShotBuilder:
                 current = min(self.pool, key=lambda v: self.screen.get(str(v["path"]), 0.0))
                 current["uses"] += 1
                 reframe = current["uses"]
+            elif reframe and current and current["source"] == "stock":
+                # Aynı klibin başını tekrar göstermek yerine aynı aramadan başka bir çekim
+                another = self._fetch_stock(str(shot.get("query") or "").strip(), stem)
+                if another:
+                    another["uses"] = 0
+                    self.pool.append(another)
+                    used_visuals.append(another)
+                    current = another
             elif reframe == 0:
                 current = self._fetch(shot, stem)
                 if current:
