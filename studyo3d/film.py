@@ -49,14 +49,14 @@ def s1():
     k = 's1'; fon('#2C4A78'); isik(gokguc=.45); c = kamera(); c.data.dof.aperture_fstop = 1.8
     a = Insan('adam', '#D0573B', 0, sapka='fotr', biyik=True, x=0, y=0); g, ku = yigin(6, None, (-.95, -.25, 0), 1.35, 3); g2, k2 = yigin(3, None, (.98, -.35, 0), 1.35, 2)
     el = kulce(None, (0, 0, 0), 1.5); pz = [para(None, (x, y, .02), .15) for x, y in ((-.4, -.95), (.35, -1.05), (.75, -1.0), (-1.3, -.9))]
-    po = Insan('adam', '#24365C', 1, sapka='polis', biyik=True, x=3, y=.35, boy=1.12); pr = parmaklik(None, (0, -.55, 0), 3.3, 1.5, 2.55); yz = text3d('1933', .95, .10, ALTIN(), None, (0, 1.2, 2.75))
+    po = Insan('adam', '#24365C', 1, sapka='polis', biyik=True, x=3, y=-1.62, boy=1.0); pr = parmaklik(None, (0, -.55, 0), 3.3, 1.5, 2.55); yz = text3d('1933', .95, .10, ALTIN(), None, (0, 1.2, 2.75))
     ev, ce, ha = ne(k, 'Evinde'), ne(k, 'Cezası'), ne(k, 'hapis')
     def f(t):
         kork = sm(ce-.25, ce+.1, t); a.bakis = (lerp((.0,), (.8,), sm(ev+.5, ev+.8, t)-0*kork)[0]*(1-0*kork), -.35*(1-kork)); a.kafa = (.35*sm(ev+.5, ev+.9, t), .10*(1-kork)); a.kas = (.6+1.2*kork, .6+1.2*kork)
         a.agiz_ac = .15+.85*kork*(1 if t < ha+.8 else .7); a.mutlu = 1-1.4*kork; s = .12*math.sin(t*5)*(1-kork)
         a.el[-1] = (-.20, -.50, .50+s*.3); a.el[1] = (.20, -.50, .50+s*.3); a.yanegil = s*.4+titre(t, ha+.25, .08, .6)
         el.location = Vector((0, -.50, .47+s*.3)); el.rotation_euler = (.25, 0, .1*math.sin(t*2)); el.parent = a.govde
-        gx = yay(t, ce-.35, .55); po.x = 3.4-2.05*min(1.05, gx); po.yuru = (t*4.5 if 0 < t-ce+.35 < .5 else 0); po.yon = -.45; po.kas = (-1.2, -1.2); po.mutlu = -.9; po.el[-1] = (-.60, -.42, .80+.10*math.sin(t*9)); po.bakis = (-.6, 0); po.agiz_ac = .5*ses(k, t) if t > ce else 0
+        gx = yay(t, ce-.35, .55); po.x = 3.4-2.32*min(1.05, gx); po.yuru = (t*4.5 if 0 < t-ce+.35 < .5 else 0); po.yon = -.75; po.kafa = (.15, 0); po.kas = (-1.2, -1.2); po.mutlu = -.9; po.el[-1] = (-.60, -.42, .80+.10*math.sin(t*9)); po.bakis = (-.6, 0); po.agiz_ac = .5*ses(k, t) if t > ce else 0
         pr.location.z = dus(t, ha-.10, 4, .30) if t < ha+2 else 0
         yz.scale = (max(.001, yay(t, .02, .5)),)*3; yz.rotation_euler = (math.pi/2, 0, .12*math.sin(t*1.8)); yz.location.z = 2.72
         for i, p in enumerate(pz): p.location.z = .02
