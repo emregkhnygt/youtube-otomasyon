@@ -1,0 +1,233 @@
+{
+ "title": "Uzay Sessiz mi? Bir Kara Deliğin Sesi Var",
+ "topic": "Uzayda ses neden duyulmaz ve Perseus kara deliğinin sesi",
+ "description": "Uzayda bağırsan kimse duymaz, çünkü sesi taşıyacak hava yok. Ama Perseus gökada kümesindeki kara delik, çevresindeki sıcak gazda ses dalgaları yayıyor: orta do'dan 57 oktav daha kalın.\n\nGörseller: NASA, NASA Goddard/Stephen Walker (Perseus), NASA/JPL/STScI Hubble Deep Field Team.\nSeslendirme yapay zekâ ile üretilmiştir.",
+ "hashtags": [
+  "#shorts",
+  "#uzay",
+  "#karadelik",
+  "#nasa",
+  "#bilim",
+  "#ilginçbilgiler"
+ ],
+ "tags": [
+  "uzayda ses",
+  "uzay sessiz mi",
+  "kara delik sesi",
+  "perseus",
+  "nasa",
+  "robert boyle",
+  "bilim",
+  "uzay",
+  "ilginç bilgiler"
+ ],
+ "sources": [
+  {
+   "title": "New NASA Black Hole Sonifications with a Remix",
+   "url": "https://www.nasa.gov/universe/new-nasa-black-hole-sonifications-with-a-remix/",
+   "publisher": "NASA"
+  },
+  {
+   "title": "Making waves",
+   "url": "https://royalsociety.org/blog/2024/11/making-waves",
+   "publisher": "Royal Society"
+  }
+ ],
+ "evidence": [],
+ "scenes": [
+  {
+   "narration": "Uzayda avazın çıktığı kadar bağırsan, yanındaki astronot bile seni duymaz. Ama uzay sandığın kadar sessiz değil.",
+   "source_note": "Kaynak: NASA",
+   "text_overlay": "Uzay sessiz mi?",
+   "visual_prompt": "Deep space with distant galaxies, realistic, no text",
+   "visual_type": "image",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "photo",
+     "cue": "Uzayda",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "kask.jpg"
+    },
+    {
+     "type": "photo",
+     "cue": "yanındaki astronot",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "yuruyus.jpg"
+    },
+    {
+     "type": "photo",
+     "cue": "Ama uzay",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "galaksiler.jpg"
+    }
+   ]
+  },
+  {
+   "narration": "Ses, havadaki moleküllerin birbirine çarpa çarpa taşıdığı bir titreşim. Uzayda ise o molekülleri neredeyse hiç bulamazsın.",
+   "source_note": "Kaynak: NASA",
+   "text_overlay": "Ses nasıl taşınır?",
+   "visual_prompt": "Deep space with distant galaxies, realistic, no text",
+   "visual_type": "image",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "image",
+     "cue": "Ses",
+     "query": "singing bowl",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    },
+    {
+     "type": "image",
+     "cue": "birbirine çarpa",
+     "query": "water ripples",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    },
+    {
+     "type": "photo",
+     "cue": "Uzayda ise",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "gunes.jpg"
+    }
+   ]
+  },
+  {
+   "narration": "Robert Boyle bunu 1660'ta anlattı. Cam fanusun içine bir saat astı, havayı pompayla çekti. Hava azaldıkça tik tak sesi kayboldu.",
+   "source_note": "Kaynak: Royal Society",
+   "text_overlay": "Fanustaki saat",
+   "visual_prompt": "Deep space with distant galaxies, realistic, no text",
+   "visual_type": "image",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "card",
+     "cue": "Robert Boyle",
+     "query": "",
+     "prompt": "",
+     "card": "1660",
+     "card_sub": "Boyle'un deneyi"
+    },
+    {
+     "type": "image",
+     "cue": "Cam fanusun",
+     "query": "",
+     "prompt": "A 17th century brass pocket watch hanging by a thread inside a tall glass bell jar on a wooden table, dark candlelit laboratory, realistic, no people, no text",
+     "card": "",
+     "card_sub": ""
+    },
+    {
+     "type": "image",
+     "cue": "Hava azaldıkça",
+     "query": "pocket watch",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    }
+   ]
+  },
+  {
+   "narration": "Ama Perseus gökada kümesi sıcak gazla dolu. Ortasındaki kara delik, bu gazda ses dalgaları yayıyor. Notası, piyanonun ortasındaki do'dan 57 oktav daha kalın.",
+   "source_note": "Kaynak: NASA",
+   "text_overlay": "Perseus kümesi",
+   "visual_prompt": "Deep space with distant galaxies, realistic, no text",
+   "visual_type": "image",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "photo",
+     "cue": "Ama Perseus",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "perseus.jpg"
+    },
+    {
+     "type": "image",
+     "cue": "Ortasındaki kara",
+     "query": "black hole",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    },
+    {
+     "type": "image",
+     "cue": "Notası",
+     "query": "piano keys",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    },
+    {
+     "type": "card",
+     "cue": "57 oktav",
+     "query": "",
+     "prompt": "",
+     "card": "57 oktav",
+     "card_sub": "orta do'dan daha kalın"
+    }
+   ]
+  },
+  {
+   "narration": "Kulağın bunu duyamaz. NASA 2022'de o dalgaları inceltip duyulur hale getirdi. Yani uzayın bir sesi var. Sadece senin kulağına göre fazla kalın.",
+   "source_note": "Kaynak: NASA",
+   "text_overlay": "Uzayın sesi",
+   "visual_prompt": "Deep space with distant galaxies, realistic, no text",
+   "visual_type": "image",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "image",
+     "cue": "Kulağın bunu",
+     "query": "headphones listening",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    },
+    {
+     "type": "photo",
+     "cue": "NASA 2022",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "perseus.jpg"
+    },
+    {
+     "type": "photo",
+     "cue": "Yani uzayın",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "galaksiler.jpg"
+    },
+    {
+     "type": "photo",
+     "cue": "Sadece senin",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "kask.jpg"
+    }
+   ]
+  }
+ ]
+}
