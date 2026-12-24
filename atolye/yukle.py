@@ -24,3 +24,5 @@ for v in json.loads(Path("yayin/plan.json").read_text(encoding="utf-8")):
     vid = upload.upload_video(Path(f"yayin/{v['ad']}.mp4"), script, v["tur"], cfg, saat, Path(f"yayin/{v['ad']}.jpg"))
     d = yt.videos().list(part="status,snippet", id=vid).execute()["items"][0]
     print("YUKLENDI", v["ad"], vid, d["status"]["privacyStatus"], d["status"].get("publishAt"), d["snippet"]["title"])
+for d in yt.videos().list(part="status,snippet", id="2ETKsk4Zg4c").execute()["items"]:
+    print("ESKI", d["status"]["privacyStatus"], d["status"].get("publishAt"), d["snippet"]["title"])
