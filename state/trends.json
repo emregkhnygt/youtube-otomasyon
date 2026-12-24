@@ -1,84 +1,99 @@
 {
-  "fetched_at": "2026-12-24T06:02:58Z",
+  "fetched_at": "2026-12-24T13:05:24Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "tdk yılın kelimesi 2026",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "kings - mavericks",
+      "title": "çocuk",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "31 aralık yarım gün mü",
+      "title": "franco mastantuono",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "benzine zam",
+      "source": "google_trends",
+      "meta": "10000+"
+    },
+    {
+      "title": "alban lafont",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "jaylen brown",
+      "title": "musiala",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "roketsan",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "grizzlies - raptors",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "oyun",
+      "title": "sebat gençlik spor",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "ordu hava durumu",
+      "title": "bina",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "ali ez-zeydi",
+      "title": "spotify çöktü mü",
       "source": "google_trends",
-      "meta": "500+"
+      "meta": "200+"
     },
     {
-      "title": "mustafa eröğüt",
+      "title": "richarlison",
       "source": "google_trends",
-      "meta": "100+"
+      "meta": "5000+"
     },
     {
-      "title": "Resmi Gazete'de yayımlandı: Hazine ve Maliye Bakanlığı'nda görevden alma ve atama kararları",
+      "title": "bilal el khannouss",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "MSB’den S-400 açıklaması: S-400’lerin sahipliğinden çıkma sürecini başlattık",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Cam balkonlara yeni düzenleme",
+      "title": "Kalkınma Yolu Projesi'nde imzalar atıldı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Bakan Kacır: Otomotivde yatırım ve dönüşüm programı ilan edeceğiz",
+      "title": "Yeniden Refah'ta istifa krizi ve dayak iddiaları: \"Genel başkan yardımcılarını odaya kapatıp dövdü!\"",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İmamoğlu çıkar amaçlı suç örgütü davası! Pembe Köşk'te dikkat çeken baz sinyali: KİPTAŞ projelerinde milyon dolarlık iddialar",
+      "title": "İmar yönetmeliği değişti: Cam balkonlara dört yeni şart",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Merdan Yanardağ tahliye edildi",
+      "title": "Telekulak skandalına Türkiye kılıfı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Trump: Cumhurbaşkanı Erdoğan’a büyük saygı duyuyorum, o benim dostum",
+      "title": "BM Genel Kurulu onayladı: Guterres'in yerine Catherine Pollard atandı",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "2027 asgari ücretinin dolar karşılığı belli oldu: Enflasyon hesaba katılınca tablo değişti",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "TÜSİAD Başkanı Diren'den \"Made in EU\" çağrısı",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "'Casusluk' davasında ara karar: Merdan Yanardağ ev hapsiyle tahliye edildi",
       "source": "google_news",
       "meta": ""
     },
@@ -88,42 +103,27 @@
       "meta": ""
     },
     {
-      "title": "TÜRK-İŞ ve HAK-İŞ'ten asgari ücret açıklaması",
+      "title": "Rusya ve Ukrayna'dan tarihi karar! Putin'in talimatıyla ateşkes başladı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "TOKİ'den üç ilde konut satışı: 298 bin lira peşinatla ev alma imkanı",
+      "title": "Özbekistan Cumhurbaşkanı’nın kızı Mekke'de! Görüntülere büyük tepki var",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Bingöl Valiliği'nden yaban keçileri için avlanma kotasına son verilmesi talebi",
+      "title": "Son dakika haberler: MSB'den S-400, F-35 ve CAATSA açıklaması | Son dakika haberleri",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İsrail'de hükümet karşıtı gösteriler: 14 gözaltı | Dış Haberler",
+      "title": "ABD’li vekilden Filistin tasarısı: Kongre’ye devlet olarak tanınma çağrısı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "1,4 trilyon dolarlık yasa yürürlükte! Trump, 5 yıllık tarım yasasını imzaladı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "BM'de ilk! Guterres'in yerine gelecek isim belli oldu",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Rusya'dan ateşkese saatler kala ağır saldırı! Ukrayna'da acı bilanço",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Akaryakıt fiyatlarına zam: Tabelalar gece yarısı değişti",
+      "title": "TÜİK açıkladı: Sanayide milyarlarca liralık yatırımın adresi belli oldu",
       "source": "google_news",
       "meta": ""
     },
