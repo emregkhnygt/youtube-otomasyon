@@ -1,0 +1,3 @@
+import { jenerik } from '../jenerik.js'; const p = new URLSearchParams(location.search), kisa = p.has('kisa'), W = p.has('yatay') ? 1920 : 1080, H = p.has('yatay') ? 1080 : 1920; const c = document.getElementById('c'); c.width = W; c.height = H;
+let Z = null; try { Z = await (await fetch('jen/zaman.json')).json(); } catch {} const Q = await (await fetch('jen/sure.json')).json(); const V = kisa ? { b: 1.0 } : { a: Q.a, b: Q.b }; export const DUR = kisa ? Q.kisa : Q.tam; const ag = t => { for (const k in V) { const e = Z?.[k]?.zarf[Math.floor((t - V[k]) * 24)]; if (e) return e; } return 0; };
+export const renderFilm = (g, t) => jenerik(g, t, { w: W, h: H, sure: DUR, kisa, agiz: ag(t) }); export const kapak = g => renderFilm(g, 2.6);

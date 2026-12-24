@@ -26,13 +26,19 @@ while n*bar<DUR-1.6:
     n+=1
 r=int(1.6*SR);M[-r:]*=np.cos(np.linspace(0,np.pi/2,r))[:,None]**2;[koy(M,vib(m,1.6),DUR-1.8,.08) for m in(57,65,69,72,77)]
 for a,c in E.sus(ne,B,S):kis(a,c)
+J=getattr(E,'JD',0)
+if J:
+    j0=int((S['k']-J)*SR);jm=np.load('jen/kisa_m.npy');jv=np.load('jen/kisa_v.npy');r1=int(.45*SR);r2=int(.8*SR);w=np.ones(N);w[j0:j0+r1]=np.cos(np.linspace(0,np.pi/2,r1))**2;j1=j0+len(jm);w[j0+r1:j1-r2+int(.15*SR)]=0;w[j1-r2+int(.15*SR):j1+int(.15*SR)]=np.sin(np.linspace(0,np.pi/2,r2))**2;duck*=w
 for k in K[:-1]:koy(F,vus(),S[k]-.15,.34)
 FX={'kopf':kopf,'vus':vus,'can':can,'tik':tik,'kopuk':kopuk,'sonar':sonar,'dalis':dalis}
 for t,ad,g,*ar in E.efekt(ne,B,S):koy(F,FX[ad](*ar),t,g)
 for k,P in sesler(b).items():
     for o,x in P:koy(V,rs(x),B[k]+o)
+JS=np.zeros((N,2))
+if J:JS[j0:j0+len(jm)]+=jm*.62;
 V/=np.sqrt(np.mean(V[np.abs(V)>.01]**2))/.16;e=np.clip(np.convolve(np.abs(V),np.ones(9600)/9600,'same')/.06,0,1);k=int(.25*SR);cs=np.cumsum(np.r_[0,e]);e=(cs[np.minimum(N,np.arange(N)+k)]-cs[np.maximum(0,np.arange(N)-k)])/(2*k);M/=np.abs(M).max()
-x=np.tanh((V[:,None]+M*(duck*(.48-.27*e))[:,None]+F*.4)*.9);w=wave.open(b+'/mix.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x/np.abs(x).max()*.9*32767).astype(np.int16).tobytes())
+if J:JS[j0:j0+len(jv)]+=jv[:,None]
+x=np.tanh((V[:,None]+M*(duck*(.48-.27*e))[:,None]+F*.4+JS)*.9);w=wave.open(b+'/mix.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x/np.abs(x).max()*.9*32767).astype(np.int16).tobytes())
 print('sure',round(DUR,2),'| seste ani sicrama',int((np.abs(np.diff(V))>.45).sum()))
 D=np.abs(np.diff(V));mx=[]
 for k,P in sesler(b).items():
