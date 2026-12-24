@@ -74,7 +74,7 @@
    ]
   },
   {
-   "narration": "Mikrofon sağlamdı. NASA'nın Perseverance aracı 2021'de Mars'a iki mikrofonla indi. Rüzgârı da duydu, yanında uçan küçük helikopteri de. Dinle.",
+   "narration": "Mikrofon sağlamdı. NASA'nın Perseverance aracı 2021'de Mars'a iki mikrofonla indi. Rüzgârı da duydu, uzakta uçan küçük helikopteri de. Dinle.",
    "source_note": "Kaynak: NASA/JPL-Caltech",
    "text_overlay": "İki mikrofon",
    "visual_prompt": "Surface of Mars, reddish rocky desert, realistic, no text",
@@ -109,7 +109,7 @@
     },
     {
      "type": "photo",
-     "cue": "yanında uçan",
+     "cue": "uzakta uçan",
      "query": "",
      "prompt": "",
      "card": "",
@@ -119,7 +119,7 @@
    ]
   },
   {
-   "narration": "Mars'ın havası incecik, üstelik çoğu karbondioksit. Dünya'da altmış beş metreye giden ses, orada sekiz metrede sönüyor.",
+   "narration": "Mars'ın havası incecik, üstelik çoğu karbondioksit. Dünya'da altmış beş metreye giden ses, orada sekiz metrede cılızlaşıyor.",
    "source_note": "Kaynak: NASA/JPL-Caltech",
    "text_overlay": "8 metre sınırı",
    "visual_prompt": "Surface of Mars, reddish rocky desert, realistic, no text",
@@ -214,12 +214,13 @@
      "file": "hortum.jpg"
     },
     {
-     "type": "image",
+     "type": "photo",
      "cue": "dostunun sesi",
-     "query": "two friends talking",
+     "query": "",
      "prompt": "",
      "card": "",
-     "card_sub": ""
+     "card_sub": "",
+     "file": "kask.jpg"
     },
     {
      "type": "image",
