@@ -60,6 +60,9 @@ content:
   # false: video yayınlanır, kaynak durumu açıklamada belirtilir.
   require_min_sources: false
   max_sources: 5
+  # true: metni ve bilgi denetimini yalnız güçlü Gemini modelleri yapar. Günlük kotaları doluysa video
+  # yüklenmez; kota yenilenince (Türkiye saatiyle 11:00, yazın 10:00) sonraki yedek saat yeniden dener.
+  require_strong_writer: true
   # Sistem bu köklerle başlayan sözcük geçen konuyu kendiliğinden seçmez; elle verilen konuya karışmaz.
   # Acı ve hassas konularda küçük bir bilgi hatası veya alakasız görüntü bile ayıptır.
   avoid_topics: [savaş, harekât, cephe, şehit, katliam, soykırım, terör, deprem, felaket, facia, trajik, trajedi,

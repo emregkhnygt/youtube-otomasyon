@@ -808,10 +808,15 @@ def _post_with_retry(url: str, *, payload: dict, headers: dict, tries: int = 3) 
     raise RuntimeError(f"LLM isteği başarısız: {last_error}")
 
 
+class GucluModelYok(RuntimeError):
+    """Metni yazacak ve denetleyecek güçlü modellerin hiçbiri yanıt vermedi (çoğunlukla günlük kota)."""
+
+
 def _call_gemini(prompt: str, cfg: dict[str, Any], schema: dict, writer: bool = False) -> dict:
     api_key = env("GEMINI_API_KEY", required=True)
     last_error: Exception | None = None
-    for model in (GEMINI_WRITER_MODELS if writer else []) + GEMINI_MODELS:
+    strong_only = writer and bool((cfg.get("content") or {}).get("require_strong_writer", False))
+    for model in (GEMINI_WRITER_MODELS if writer else []) + ([] if strong_only else GEMINI_MODELS):
         try:
             log.info("Gemini deneniyor: %s", model)
             max_tokens = 8192 if model == "gemini-2.0-flash" else 16384
@@ -838,6 +843,8 @@ def _call_gemini(prompt: str, cfg: dict[str, Any], schema: dict, writer: bool = 
         except Exception as exc:  # noqa: BLE001
             last_error = exc
             log.warning("Gemini modeli %s başarısız: %s", model, exc)
+    if strong_only:
+        raise GucluModelYok(f"Güçlü Gemini modelleri yanıt vermedi: {last_error}")
     raise RuntimeError(f"Tüm Gemini modelleri başarısız: {last_error}")
 
 
@@ -904,6 +911,8 @@ def _generate_json(prompt: str, cfg: dict[str, Any], schema: dict, writer: bool 
             if provider == "gemini":
                 return _call_gemini(prompt, cfg, schema, writer=writer)
             return _call_openrouter(prompt, cfg, schema)
+        except GucluModelYok:
+            raise  # zayıf modele düşme: yanlış bilgi yazdığı görüldü
         except Exception as exc:  # noqa: BLE001
             errors.append(f"{provider}: {exc}")
             log.warning("%s sağlayıcısı başarısız: %s", provider, exc)
@@ -1540,7 +1549,7 @@ def _enforce_narration_length(
         expand = words < targets["low"]
         prompt = _length_adjust_prompt(script, kind, expand, mode, research)
         try:
-            data = _generate_json(prompt, cfg, NARRATION_SCHEMA)
+            data = _generate_json(prompt, cfg, NARRATION_SCHEMA, writer=True)
             raw_items = data.get("narrations")
             if not isinstance(raw_items, list):
                 raise RuntimeError("narrations alanı liste değil")
@@ -1725,6 +1734,8 @@ KAYNAK BİLGİLERİ:
 Sadece JSON döndür."""
     try:
         errors = _generate_json(prompt, cfg, schema, writer=True).get("errors") or []
+    except GucluModelYok:
+        raise
     except Exception as exc:  # noqa: BLE001
         log.warning("Bilgi denetimi yapılamadı: %s", exc)
         return ["bilgi denetimi yapılamadı"]
