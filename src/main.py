@@ -22,6 +22,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from . import assemble, audiofx, gemini_tts, llm, music, shots, subtitles, thumbnail, trends, tts, upload
 from . import sources as sources_mod
@@ -212,6 +213,13 @@ def _same_word(a: str, b: str) -> bool:
         size += 1
     endings = {"", *sources_mod._SUFFIXES}
     return size >= 4 and a[size:] in endings and b[size:] in endings
+
+
+def _quota_returns_in_time(kind: str, cfg: dict[str, Any], now: datetime) -> bool:
+    """Gemini günlük kotası (Pasifik saatiyle gece yarısı) bugünkü yayına yetişecek şekilde yenilenecek mi?"""
+    pacific = now.astimezone(ZoneInfo("America/Los_Angeles"))
+    reset = (pacific + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+    return reset < next_publish_time(cfg, kind, now) - PRODUCTION_LEAD[kind]
 
 
 def _load_script(path: str, kind: str) -> dict[str, Any]:
@@ -465,6 +473,8 @@ def run(args: argparse.Namespace) -> int:
     tz = tz_of(cfg)
     now = datetime.now(tz)
     kind = args.type
+    if args.dry_run:  # deneme yüklenmez; yedek modelle de sürebilir
+        cfg.setdefault("content", {})["require_strong_writer"] = False
 
     if not args.force and not is_publish_day(cfg, kind, now):
         log.info("Bugün (%s) '%s' için yayın günü değil — atlanıyor.", now.strftime("%A"), kind)
@@ -547,16 +557,22 @@ def run(args: argparse.Namespace) -> int:
         log.info("Konu (%s): %s", topic_source, topic)
 
     # ---------------------------------------------------------------- senaryo
-    script = ready or llm.generate_script(
-        topic,
-        kind,
-        cfg,
-        trend_ref=trend_ref,
-        mode=mode,
-        story=story_ctx,
-        directive=directive,
-        research=research,
-    )
+    try:
+        script = ready or llm.generate_script(
+            topic,
+            kind,
+            cfg,
+            trend_ref=trend_ref,
+            mode=mode,
+            story=story_ctx,
+            directive=directive,
+            research=research,
+        )
+    except llm.GucluModelYok as exc:
+        if args.force or not _quota_returns_in_time(kind, cfg, now):
+            raise
+        log.warning("%s. Video üretilmedi; kota yenilenince sonraki yedek saat dener.", str(exc)[:200])
+        return 0
     if mode == "realistic" and len(script.get("sources") or []) < _min_sources(cfg):
         message = (
             f"'{topic}' için {len(script.get('sources') or [])} ilgili kaynak bulundu, en az "
