@@ -1,59 +1,64 @@
 {
-  "fetched_at": "2026-12-24T13:05:24Z",
+  "fetched_at": "2026-12-24T19:44:57Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "çocuk",
+      "title": "denetim",
       "source": "google_trends",
-      "meta": "100+"
+      "meta": "1000+"
     },
     {
-      "title": "franco mastantuono",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "benzine zam",
-      "source": "google_trends",
-      "meta": "10000+"
-    },
-    {
-      "title": "alban lafont",
+      "title": "beşiktaş puan durumu",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "musiala",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "sebat gençlik spor",
+      "title": "sam altman",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "bina",
+      "title": "mükemmel anneler",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "spotify çöktü mü",
+      "title": "yenibelde neresi",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "manisa büyükşehir belediyesi",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "richarlison",
+      "title": "selma konak",
       "source": "google_trends",
-      "meta": "5000+"
+      "meta": "500+"
     },
     {
-      "title": "bilal el khannouss",
+      "title": "botaş spor",
       "source": "google_trends",
-      "meta": "200+"
+      "meta": "500+"
     },
     {
-      "title": "MSB’den S-400 açıklaması: S-400’lerin sahipliğinden çıkma sürecini başlattık",
+      "title": "سيراميكا كليوباترا ضد الأهلي",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "وضعیت هوای فردا",
+      "source": "google_trends",
+      "meta": "2000+"
+    },
+    {
+      "title": "Gök Vatan’da milli gurur: KAAN 1 ilk uçuşunu başarıyla gerçekleştirdi",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "'Darp' iddialarının ardından: YRP'li Suat Kılıç istifa ettiğini duyurdu",
       "source": "google_news",
       "meta": ""
     },
@@ -63,32 +68,32 @@
       "meta": ""
     },
     {
-      "title": "Yeniden Refah'ta istifa krizi ve dayak iddiaları: \"Genel başkan yardımcılarını odaya kapatıp dövdü!\"",
+      "title": "MSB’den S-400 açıklaması: S-400’lerin sahipliğinden çıkma sürecini başlattık",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İmar yönetmeliği değişti: Cam balkonlara dört yeni şart",
+      "title": "Milyonların beklediği emekli maaş artışı haberi Bakan Şimşek'ten geldi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Telekulak skandalına Türkiye kılıfı",
+      "title": "Asgari ücreti bilmişti: Dev bankadan Türkiye'de seçim tahmini",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "BM Genel Kurulu onayladı: Guterres'in yerine Catherine Pollard atandı",
+      "title": "Bakan Kacır: Türkiye'nin otomotiv sektörü \"Made in EU\"ya hazır",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "2027 asgari ücretinin dolar karşılığı belli oldu: Enflasyon hesaba katılınca tablo değişti",
+      "title": "Termometre dibi gördü! Sokaklarda sıra dışı çözümler devreye girdi: Güneşin üşüdüğü şehir",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "TÜSİAD Başkanı Diren'den \"Made in EU\" çağrısı",
+      "title": "101 gün sonra: Gazeteci Tuğba Tekerek hakkında tahliye kararı",
       "source": "google_news",
       "meta": ""
     },
@@ -98,12 +103,17 @@
       "meta": ""
     },
     {
-      "title": "İki şehir arası 1 saatin altına iniyor: 20 köprü ve 52 üstgeçit inşa ediliyor",
+      "title": "Şam'da araç patlaması: 2 ölü, 6 yaralı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Rusya ve Ukrayna'dan tarihi karar! Putin'in talimatıyla ateşkes başladı",
+      "title": "Rusya'dan AB'ye misilleme: 146 kişi kara listeye alındı",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "BM'de büyük güçler uzlaşamadı, tarihî bir ilk yaşandı",
       "source": "google_news",
       "meta": ""
     },
@@ -113,17 +123,7 @@
       "meta": ""
     },
     {
-      "title": "Son dakika haberler: MSB'den S-400, F-35 ve CAATSA açıklaması | Son dakika haberleri",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "ABD’li vekilden Filistin tasarısı: Kongre’ye devlet olarak tanınma çağrısı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "TÜİK açıkladı: Sanayide milyarlarca liralık yatırımın adresi belli oldu",
+      "title": "BDDK'dan kredi kartı limitlerinde yeni düzenleme",
       "source": "google_news",
       "meta": ""
     },
