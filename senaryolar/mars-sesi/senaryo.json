@@ -1,0 +1,244 @@
+{
+ "title": "Mars'ta Ses Kaydettiler, Mikrofonu Bozuk Sandılar (2. Bölüm)",
+ "topic": "Mars'ta kaydedilen gerçek sesler ve sesin Mars'taki davranışı",
+ "description": "NASA'nın Perseverance aracı Mars'ta rüzgârı ve Ingenuity helikopterini kaydetti. Videodaki helikopter sesi Mars'ta kaydedilmiş gerçek sestir. Mars'ta ses daha yavaş gidiyor, çabuk sönüyor ve tiz ses kalın sesten hızlı ilerliyor.\n\n1. bölüm: Uzay Sessiz mi? Bir Kara Deliğin Sesi Var\n\nGörüntü ve Mars sesi: NASA/JPL-Caltech, ASU, MSSS, LANL, CNES, CNRS.\nSeslendirme yapay zekâ ile üretilmiştir.",
+ "hashtags": [
+  "#shorts",
+  "#mars",
+  "#uzay",
+  "#nasa",
+  "#bilim",
+  "#ilginçbilgiler"
+ ],
+ "tags": [
+  "mars sesi",
+  "mars'ta ses",
+  "perseverance",
+  "ingenuity",
+  "nasa",
+  "uzay sessiz mi",
+  "ses hızı",
+  "bilim",
+  "uzay",
+  "ilginç bilgiler"
+ ],
+ "sources": [
+  {
+   "title": "What Sounds Captured by NASA's Perseverance Rover Reveal About Mars",
+   "url": "https://www.jpl.nasa.gov/news/what-sounds-captured-by-nasas-perseverance-rover-reveal-about-mars/",
+   "publisher": "NASA/JPL"
+  },
+  {
+   "title": "Sounds of Mars",
+   "url": "https://science.nasa.gov/mission/mars-2020-perseverance/sounds-of-mars/",
+   "publisher": "NASA"
+  }
+ ],
+ "evidence": [],
+ "scenes": [
+  {
+   "narration": "Mars'tan gelen kaydı dinleyen bilim insanları önce mikrofonu bozuk sandı. Çünkü neredeyse hiç ses yoktu.",
+   "source_note": "Kaynak: NASA/JPL-Caltech",
+   "text_overlay": "Mars'ın sesi",
+   "visual_prompt": "Surface of Mars, reddish rocky desert, realistic, no text",
+   "visual_type": "image",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "photo",
+     "cue": "Mars'tan",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "mars.jpg"
+    },
+    {
+     "type": "photo",
+     "cue": "önce mikrofonu",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "mikrofon.jpg"
+    },
+    {
+     "type": "photo",
+     "cue": "Çünkü",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "ufuk.jpg"
+    }
+   ]
+  },
+  {
+   "narration": "Mikrofon sağlamdı. NASA'nın Perseverance aracı 2021'de Mars'a iki mikrofonla indi. Rüzgârı da duydu, yanında uçan küçük helikopteri de. Dinle.",
+   "source_note": "Kaynak: NASA/JPL-Caltech",
+   "text_overlay": "İki mikrofon",
+   "visual_prompt": "Surface of Mars, reddish rocky desert, realistic, no text",
+   "visual_type": "image",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "photo",
+     "cue": "Mikrofon sağlamdı",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "ozcekim.jpg"
+    },
+    {
+     "type": "card",
+     "cue": "2021'de",
+     "query": "",
+     "prompt": "",
+     "card": "2021",
+     "card_sub": "Perseverance Mars'ta"
+    },
+    {
+     "type": "photo",
+     "cue": "Rüzgârı da",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "hortum.jpg"
+    },
+    {
+     "type": "photo",
+     "cue": "yanında uçan",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "helikopter.jpg"
+    }
+   ]
+  },
+  {
+   "narration": "Mars'ın havası incecik, üstelik çoğu karbondioksit. Dünya'da altmış beş metreye giden ses, orada sekiz metrede sönüyor.",
+   "source_note": "Kaynak: NASA/JPL-Caltech",
+   "text_overlay": "8 metre sınırı",
+   "visual_prompt": "Surface of Mars, reddish rocky desert, realistic, no text",
+   "visual_type": "image",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "photo",
+     "cue": "Mars'ın havası",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "ufuk.jpg"
+    },
+    {
+     "type": "image",
+     "cue": "Dünya'da altmış",
+     "query": "sound wave",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    },
+    {
+     "type": "card",
+     "cue": "sekiz metrede",
+     "query": "",
+     "prompt": "",
+     "card": "8 metre",
+     "card_sub": "Dünya'da yaklaşık 65 metre"
+    }
+   ]
+  },
+  {
+   "narration": "Bir tuhaflık daha var. Orada tiz ses, kalın sesten hızlı gidiyor. Biri saniyede 250 metre, öbürü 240.",
+   "source_note": "Kaynak: NASA/JPL-Caltech",
+   "text_overlay": "İki ayrı ses hızı",
+   "visual_prompt": "Surface of Mars, reddish rocky desert, realistic, no text",
+   "visual_type": "image",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "photo",
+     "cue": "Bir tuhaflık",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "arac.jpg"
+    },
+    {
+     "type": "image",
+     "cue": "Orada tiz",
+     "query": "violin playing close up",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    },
+    {
+     "type": "image",
+     "cue": "kalın sesten",
+     "query": "drum playing",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    },
+    {
+     "type": "card",
+     "cue": "Biri saniyede",
+     "query": "",
+     "prompt": "",
+     "card": "250 / 240",
+     "card_sub": "metre/saniye: tiz / kalın"
+    }
+   ]
+  },
+  {
+   "narration": "Yani Mars'ta kulağın açık durabilseydin, dostunun sesi sana kısık ve boğuk gelirdi. Kuş cıvıltısını ise neredeyse hiç duymazdın. Sen Mars'ta ilk ne derdin?",
+   "source_note": "Kaynak: NASA/JPL-Caltech",
+   "text_overlay": "Sen ne derdin?",
+   "visual_prompt": "Surface of Mars, reddish rocky desert, realistic, no text",
+   "visual_type": "image",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "photo",
+     "cue": "Yani Mars'ta",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "hortum.jpg"
+    },
+    {
+     "type": "image",
+     "cue": "dostunun sesi",
+     "query": "two friends talking",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    },
+    {
+     "type": "image",
+     "cue": "Kuş cıvıltısını",
+     "query": "bird singing",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    },
+    {
+     "type": "photo",
+     "cue": "Sen Mars'ta",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "mars.jpg"
+    }
+   ]
+  }
+ ]
+}
