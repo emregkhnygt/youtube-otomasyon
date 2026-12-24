@@ -1,89 +1,64 @@
 {
-  "fetched_at": "2026-12-23T19:46:13Z",
+  "fetched_at": "2026-12-24T06:02:58Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "emre belözoğlu",
-      "source": "google_trends",
-      "meta": "2000+"
-    },
-    {
-      "title": "sasa",
+      "title": "tdk yılın kelimesi 2026",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "nani",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "türkiye kupası puan durumu",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "suat kılıç",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "ga",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "gıda",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "adana 01 fk",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "la liga ayın oyuncusu ödülü",
+      "title": "kings - mavericks",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "eşref tek izle 1 bölüm izle",
+      "title": "31 aralık yarım gün mü",
       "source": "google_trends",
-      "meta": "1000+"
+      "meta": "200+"
     },
     {
-      "title": "'Siyasi casusluk' davasında 4’üncü duruşma: Merdan Yanardağ ev hapsi şartıyla tahliye edildi",
+      "title": "jaylen brown",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "roketsan",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "grizzlies - raptors",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "oyun",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "ordu hava durumu",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "ali ez-zeydi",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "mustafa eröğüt",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "Resmi Gazete'de yayımlandı: Hazine ve Maliye Bakanlığı'nda görevden alma ve atama kararları",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Sümeyye'nin son sözleri yürek yaktı. \"Baba bugün beni okula gönderme\"",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "ABD'de 19 dakikalık kritik zirve! İsrail Başbakanı Eisenkot'tan Türkiye sorusuna ilk yanıt: Trump önerdi, Suriye adımı atıldı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Konya'da bir bina çöktü: 3 kişi hayatını kaybetti",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "TÜRK-İŞ ve HAK-İŞ'ten asgari ücret açıklaması",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Gürlek'ten Tayfun Kahraman açıklaması: AYM kararının gereği yerine getirildi",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Ticaret Bakanlığı ekipleri ülke genelinde marketlerdeki etiketleri inceledi",
+      "title": "Cam balkonlara yeni düzenleme",
       "source": "google_news",
       "meta": ""
     },
@@ -93,64 +68,89 @@
       "meta": ""
     },
     {
-      "title": "﻿İstanbul-Tekirdağ arası 1 saatin altına iniyor - STAR",
+      "title": "İmamoğlu çıkar amaçlı suç örgütü davası! Pembe Köşk'te dikkat çeken baz sinyali: KİPTAŞ projelerinde milyon dolarlık iddialar",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "'Teyakkuz seviyemizi koruyoruz' Cumhurbaşkanı Erdoğan: Ülkemizin tuzağa çekilmesine fırsat vermedik",
+      "title": "Merdan Yanardağ tahliye edildi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Yunanistan Başbakanı Miçotakis'in yeğeni gözaltına alındı",
+      "title": "Trump: Cumhurbaşkanı Erdoğan’a büyük saygı duyuyorum, o benim dostum",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Ateşkese saatler kala Kiev'e füze yağdı! Zaporijya'da anne ve iki kızı öldü",
+      "title": "İki şehir arası 1 saatin altına iniyor: 20 köprü ve 52 üstgeçit inşa ediliyor",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İsrail Başbakanı Eisenkot, hava saldırılarıyla İran'da yönetim değişikliğinin mümkün olmadığını söyledi",
+      "title": "TÜRK-İŞ ve HAK-İŞ'ten asgari ücret açıklaması",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Küba olası ABD saldırısına hazırlanıyor: Asker çalılıkta, öküzler hazırda",
+      "title": "TOKİ'den üç ilde konut satışı: 298 bin lira peşinatla ev alma imkanı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "ABD için kritik veri açıklandı!",
+      "title": "Bingöl Valiliği'nden yaban keçileri için avlanma kotasına son verilmesi talebi",
       "source": "google_news",
       "meta": ""
+    },
+    {
+      "title": "İsrail'de hükümet karşıtı gösteriler: 14 gözaltı | Dış Haberler",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "1,4 trilyon dolarlık yasa yürürlükte! Trump, 5 yıllık tarım yasasını imzaladı",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "BM'de ilk! Guterres'in yerine gelecek isim belli oldu",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Rusya'dan ateşkese saatler kala ağır saldırı! Ukrayna'da acı bilanço",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Akaryakıt fiyatlarına zam: Tabelalar gece yarısı değişti",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Clint Eastwood",
+      "source": "wikipedia",
+      "meta": "19.138 görüntülenme"
     },
     {
       "title": "Has Murad Paşa",
       "source": "wikipedia",
-      "meta": "9.066 görüntülenme"
-    },
-    {
-      "title": "Sarıkamış Harekâtı",
-      "source": "wikipedia",
-      "meta": "6.497 görüntülenme"
-    },
-    {
-      "title": "Feyyaz Duman",
-      "source": "wikipedia",
-      "meta": "5.669 görüntülenme"
+      "meta": "9.125 görüntülenme"
     },
     {
       "title": "Bir sonraki Türkiye genel seçimleri",
       "source": "wikipedia",
-      "meta": "5.008 görüntülenme"
+      "meta": "5.114 görüntülenme"
+    },
+    {
+      "title": "Özgür Çevik",
+      "source": "wikipedia",
+      "meta": "4.444 görüntülenme"
     },
     {
       "title": "M12 (İstanbul Metrosu)",
       "source": "wikipedia",
-      "meta": "4.894 görüntülenme"
+      "meta": "3.629 görüntülenme"
     }
   ]
 }

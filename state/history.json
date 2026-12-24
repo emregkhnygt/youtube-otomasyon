@@ -6,7 +6,8 @@
     "Enflasyon ve maaş artışları insan psikolojisini nasıl etkiler?",
     "Ya asgari ücret tamamen dijital kripto paralardan ödenseydi ne olurdu?",
     "Gram altın fiyatı yükselirken insanlar neden fiziksel altına hücum ediyor?",
-    "Altın fiyatlarındaki dalgalanmalar insan beyninde hangi tepkileri tetikler?"
+    "Altın fiyatlarındaki dalgalanmalar insan beyninde hangi tepkileri tetikler?",
+    "Uzayda ses neden duyulmaz?"
   ],
   "videos": [
     {
@@ -278,6 +279,58 @@
       "drive_link": null,
       "archive_path": null,
       "created_at": "2026-12-23T02:54:25.156076+00:00"
+    },
+    {
+      "type": "short",
+      "mode": "realistic",
+      "topic": "Uzayda ses neden duyulmaz?",
+      "topic_source": "queue",
+      "topic_angle": null,
+      "trend_ref": null,
+      "title": "Uzayda Ses Neden Duyulmaz?",
+      "video_id": "2ETKsk4Zg4c",
+      "url": "https://youtu.be/2ETKsk4Zg4c",
+      "publish_at_utc": "2026-12-24T09:30:00.000Z",
+      "duration_seconds": 40.3,
+      "scenes": 5,
+      "dry_run": false,
+      "sources_count": 4,
+      "evidence_count": 2,
+      "sources": [
+        {
+          "title": "Ses",
+          "url": "https://tr.wikipedia.org/wiki/Ses",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Outer space",
+          "url": "https://en.wikipedia.org/wiki/Outer_space",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Vacuum",
+          "url": "https://en.wikipedia.org/wiki/Vacuum",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Sound",
+          "url": "https://en.wikipedia.org/wiki/Sound",
+          "publisher": "Wikipedia"
+        }
+      ],
+      "story": null,
+      "drive_link": "https://drive.google.com/file/d/1w8NLDAYdAAj6e0BjIAMWKlpfvYjfFjGd/view?usp=drivesdk",
+      "archive_path": "state/archive/20261224-060244-short.json",
+      "created_at": "2026-12-24T06:13:05.397165+00:00"
+    }
+  ],
+  "uploads": [
+    {
+      "type": "short",
+      "video_id": "2ETKsk4Zg4c",
+      "publish_at_utc": "2026-12-24T09:30:00.000Z",
+      "topic": "Uzayda ses neden duyulmaz?",
+      "created_at": "2026-12-24T06:13:00.061434+00:00"
     }
   ]
 }

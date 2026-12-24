@@ -1,0 +1,206 @@
+{
+  "generated_at": "2026-12-24T06:13:00.063255+00:00",
+  "kind": "short",
+  "mode": "realistic",
+  "topic": "Uzayda ses neden duyulmaz?",
+  "topic_source": "queue",
+  "topic_angle": null,
+  "trend_ref": "",
+  "title": "Uzayda Ses Neden Duyulmaz?",
+  "description": "Evrende sesin neden yayılamadığını ve uzayın maddeden yoksun yapısını öğrenin.\n\nKanıtlar:\n1. Ses dalgalarının yayılması için maddesel bir ortam gerekir: Fiziksel boyutta ses, katı, sıvı veya gaz ortamlarda oluşan mekanik bir düzensizliktir. (Kaynak: Ses)\n2. Uzay neredeyse mükemmel bir vakumdur ve madde yoğunluğu çok düşüktür: Atomlar dört metreküpte yalnızca bir proton yoğunluğuna denk gelir. (Kaynak: Outer space)\n\nKaynakça:\n1. Ses (Wikipedia): https://tr.wikipedia.org/wiki/Ses\n2. Outer space (Wikipedia): https://en.wikipedia.org/wiki/Outer_space\n3. Vacuum (Wikipedia): https://en.wikipedia.org/wiki/Vacuum\n4. Sound (Wikipedia): https://en.wikipedia.org/wiki/Sound\n\n#uzay #ses #shorts #bilim #keşfet #bilgi #ilginçbilgiler #merak",
+  "tags": [
+    "uzayda ses neden duyulmaz",
+    "ses nedir",
+    "vakum",
+    "fizik kuralları",
+    "evren",
+    "bilimsel gercekler",
+    "ses dalgaları",
+    "bosluk",
+    "astronomi",
+    "ilginç bilgiler",
+    "merak edilenler",
+    "bilim",
+    "uzay",
+    "ses",
+    "keşfet",
+    "bilgi",
+    "ilginçbilgiler",
+    "fizik"
+  ],
+  "hashtags": [
+    "#uzay",
+    "#ses",
+    "#shorts",
+    "#bilim",
+    "#keşfet",
+    "#bilgi",
+    "#ilginçbilgiler",
+    "#merak"
+  ],
+  "publish_at_utc": "2026-12-24T09:30:00.000Z",
+  "video_id": "2ETKsk4Zg4c",
+  "duration_seconds": 40.3,
+  "scenes": [
+    {
+      "narration": "Uzayda ne kadar bağırırsan bağır kimse seni duymaz çünkü etrafta sesini taşıyacak molekül yoktur.",
+      "visual_prompt": "Cinematic wide shot of a lone astronaut floating in the vast darkness of deep space, Earth glowing brightly in the background, sharp focus, vibrant sunlight.",
+      "visual_type": "image",
+      "text_overlay": "Uzayda Ses Yok",
+      "stock_query": "",
+      "source_note": "Kaynak: Wikipedia - Outer space",
+      "shots": [
+        {
+          "type": "image",
+          "cue": "Uzayda ne",
+          "query": "astronaut in space",
+          "prompt": "Cinematic wide shot of a lone astronaut floating in the vast darkness of deep space, Earth glowing brightly in the background, sharp focus, vibrant sunlight.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "Ses dalgalarının yayılması için maddesel bir ortama ihtiyaç vardır ve normal koşullarda ses havada saniyede 340 metre yol alır.",
+      "visual_prompt": "Close-up macro shot of vibrating air molecules bouncing against each other in a gas medium, bright lab lighting, high detail.",
+      "visual_type": "image",
+      "text_overlay": "Maddesel Ortam Şart",
+      "stock_query": "",
+      "source_note": "Kaynak: Wikipedia - Ses",
+      "shots": [
+        {
+          "type": "image",
+          "cue": "Çünkü ses",
+          "query": "sound waves vibration",
+          "prompt": "Close-up macro shot of vibrating air molecules bouncing against each other in a gas medium, bright lab lighting, high detail.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "card",
+          "cue": "340 metre",
+          "query": "",
+          "prompt": "",
+          "card": "340 m/s",
+          "card_sub": "Sesin havadaki hızı"
+        }
+      ]
+    },
+    {
+      "narration": "Dünyadaki havada metreküp başına milyonlarca molekül varken uzayda madde neredeyse hiç yoktur ve tamamen boştur.",
+      "visual_prompt": "Comparative graphic visualization of gas molecule density in air versus empty space, clean modern style, high contrast.",
+      "visual_type": "image",
+      "text_overlay": "Molekül Yoğunluğu",
+      "stock_query": "",
+      "source_note": "Kaynak: Wikipedia - Outer space",
+      "shots": [
+        {
+          "type": "image",
+          "cue": "Dünyadaki havada",
+          "query": "molecule density",
+          "prompt": "Comparative graphic visualization of gas molecule density in air versus empty space, clean modern style, high contrast.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "Evrenin büyük kısmı tam bir vakumdur ve bu durum ilk kez 1643 yılında Evangelista Torricelli tarafından laboratuvarda kanıtlanmıştır.",
+      "visual_prompt": "Medium shot of an empty laboratory vacuum chamber glowing softly with interior light, crisp details, scientific atmosphere.",
+      "visual_type": "image",
+      "text_overlay": "Tam Vakum",
+      "stock_query": "",
+      "source_note": "Kaynak: Wikipedia - Vacuum",
+      "shots": [
+        {
+          "type": "image",
+          "cue": "Evrenin büyük",
+          "query": "vacuum chamber",
+          "prompt": "Medium shot of an empty laboratory vacuum chamber glowing softly with interior light, crisp details, scientific atmosphere.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "card",
+          "cue": "1643 yılında",
+          "query": "",
+          "prompt": "",
+          "card": "1643",
+          "card_sub": "İlk laboratuvar vakumu"
+        }
+      ]
+    },
+    {
+      "narration": "Kulak zarına çarpacak basınç değişimi olmayınca 20 Hertz altındaki sesler gibi uzaydaki o çığlık da tamamen sessiz kalır.",
+      "visual_prompt": "Cinematic close shot of a glowing human eardrum model in a bright scientific studio, highly detailed, sharp focus.",
+      "visual_type": "image",
+      "text_overlay": "Sonsuz Sessizlik",
+      "stock_query": "",
+      "source_note": "Kaynak: Wikipedia - Ses",
+      "shots": [
+        {
+          "type": "image",
+          "cue": "Kulak zarına",
+          "query": "human eardrum",
+          "prompt": "Cinematic close shot of a glowing human eardrum model in a bright scientific studio, highly detailed, sharp focus.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "card",
+          "cue": "20 Hertz",
+          "query": "",
+          "prompt": "",
+          "card": "20 Hz",
+          "card_sub": "İşitme alt sınırı"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ses",
+      "url": "https://tr.wikipedia.org/wiki/Ses",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Outer space",
+      "url": "https://en.wikipedia.org/wiki/Outer_space",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Vacuum",
+      "url": "https://en.wikipedia.org/wiki/Vacuum",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Sound",
+      "url": "https://en.wikipedia.org/wiki/Sound",
+      "publisher": "Wikipedia"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Ses dalgalarının yayılması için maddesel bir ortam gerekir.",
+      "proof": "Fiziksel boyutta ses, katı, sıvı veya gaz ortamlarda oluşan mekanik bir düzensizliktir.",
+      "source": "Ses",
+      "source_url": "https://tr.wikipedia.org/wiki/Ses"
+    },
+    {
+      "claim": "Uzay neredeyse mükemmel bir vakumdur ve madde yoğunluğu çok düşüktür.",
+      "proof": "Atomlar dört metreküpte yalnızca bir proton yoğunluğuna denk gelir.",
+      "source": "Outer space",
+      "source_url": "https://en.wikipedia.org/wiki/Outer_space"
+    }
+  ],
+  "story": null,
+  "story_series_id": null,
+  "directive": null,
+  "drive": {
+    "folder_id": "14LyHWwwnTZqnyY16D7SvCwdVCKPi41kH",
+    "video_id": "1w8NLDAYdAAj6e0BjIAMWKlpfvYjfFjGd",
+    "link": "https://drive.google.com/file/d/1w8NLDAYdAAj6e0BjIAMWKlpfvYjfFjGd/view?usp=drivesdk",
+    "thumb_id": "1YGymGFWCqznBGOVMDg-vJqNE9b0P6csw",
+    "script_id": "1QE6qQRNGRwEngMWdLDqizQ9_eQsgB7bV"
+  }
+}
