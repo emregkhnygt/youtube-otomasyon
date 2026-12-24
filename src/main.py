@@ -569,7 +569,7 @@ def run(args: argparse.Namespace) -> int:
             research=research,
         )
     except llm.GucluModelYok as exc:
-        if args.force or not _quota_returns_in_time(kind, cfg, now):
+        if args.force or not exc.gecici or not _quota_returns_in_time(kind, cfg, now):
             raise
         log.warning("%s. Video üretilmedi; kota yenilenince sonraki yedek saat dener.", str(exc)[:200])
         return 0

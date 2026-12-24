@@ -782,6 +782,10 @@ Sadece JSON döndür."""
 # Sağlayıcı çağrıları
 # --------------------------------------------------------------------------
 
+class KaliciLLMHatasi(RuntimeError):
+    """Beklemekle düzelmeyen istek hatası: geçersiz anahtar, izin yok, model yok (kota dışındaki 4xx)."""
+
+
 def _post_with_retry(url: str, *, payload: dict, headers: dict, tries: int = 3) -> dict:
     last_error: Exception | None = None
     for attempt in range(1, tries + 1):
@@ -805,17 +809,30 @@ def _post_with_retry(url: str, *, payload: dict, headers: dict, tries: int = 3) 
                 time.sleep(wait)
             elif not retryable:
                 break
-    raise RuntimeError(f"LLM isteği başarısız: {last_error}")
+    raise (RuntimeError if retryable else KaliciLLMHatasi)(f"LLM isteği başarısız: {last_error}")
 
 
 class GucluModelYok(RuntimeError):
-    """Metni yazacak ve denetleyecek güçlü modellerin hiçbiri yanıt vermedi (çoğunlukla günlük kota)."""
+    """Metni yazacak ve denetleyecek güçlü modellerin hiçbiri yanıt vermedi.
+
+    `gecici`: en az bir model kota/sunucu hatası verdi, beklemek işe yarayabilir. Hepsi kalıcı hata
+    verdiyse (bozuk anahtar gibi) False: iş hemen hata vermeli.
+    """
+
+    def __init__(self, message: str, gecici: bool = True):
+        super().__init__(message)
+        self.gecici = gecici
+
+
+def _strong_required(cfg: dict[str, Any], writer: bool) -> bool:
+    return writer and bool((cfg.get("content") or {}).get("require_strong_writer", False))
 
 
 def _call_gemini(prompt: str, cfg: dict[str, Any], schema: dict, writer: bool = False) -> dict:
     api_key = env("GEMINI_API_KEY", required=True)
     last_error: Exception | None = None
-    strong_only = writer and bool((cfg.get("content") or {}).get("require_strong_writer", False))
+    strong_only = _strong_required(cfg, writer)
+    gecici = False
     for model in (GEMINI_WRITER_MODELS if writer else []) + ([] if strong_only else GEMINI_MODELS):
         try:
             log.info("Gemini deneniyor: %s", model)
@@ -842,9 +859,10 @@ def _call_gemini(prompt: str, cfg: dict[str, Any], schema: dict, writer: bool = 
             return json.loads(_strip_code_fence(text))
         except Exception as exc:  # noqa: BLE001
             last_error = exc
+            gecici = gecici or not isinstance(exc, KaliciLLMHatasi)
             log.warning("Gemini modeli %s başarısız: %s", model, exc)
     if strong_only:
-        raise GucluModelYok(f"Güçlü Gemini modelleri yanıt vermedi: {last_error}")
+        raise GucluModelYok(f"Güçlü Gemini modelleri yanıt vermedi: {last_error}", gecici)
     raise RuntimeError(f"Tüm Gemini modelleri başarısız: {last_error}")
 
 
@@ -904,6 +922,9 @@ def _generate_json(prompt: str, cfg: dict[str, Any], schema: dict, writer: bool 
         raise RuntimeError(
             "Hiçbir LLM anahtarı yok. GEMINI_API_KEY veya OPENROUTER_API_KEY eklemelisin."
         )
+
+    if _strong_required(cfg, writer) and "gemini" not in providers:
+        raise GucluModelYok("GEMINI_API_KEY yok; metni yalnız güçlü Gemini modelleri yazabilir", gecici=False)
 
     errors: list[str] = []
     for provider in providers:
@@ -1532,7 +1553,8 @@ def _enforce_narration_length(
 
     Model kelime sayısı talimatına çoğu zaman yaklaşık uyar; bu adım videonun
     hedeflenen süreye (Shorts 45-55 sn, uzun 5-7 dk) gerçekten oturmasını sağlar.
-    Başarısız olursa taslak aynen korunur; üretim aksamaz.
+    Başarısız olursa taslak aynen korunur; üretim aksamaz. Tek istisna: güçlü model
+    zorunluysa ve yanıt vermiyorsa (GucluModelYok) video üretilmez.
     """
     targets = LENGTH_TARGETS.get(kind)
     scenes = script.get("scenes") or []
@@ -1570,6 +1592,8 @@ def _enforce_narration_length(
                 targets["low"],
                 targets["high"],
             )
+        except GucluModelYok:
+            raise
         except Exception as exc:  # noqa: BLE001
             log.warning("Seslendirme uzunluğu ayarlanamadı, taslak korunuyor: %s", exc)
             return script

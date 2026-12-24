@@ -56,3 +56,41 @@ def test_kota_yayina_yetisir_mi(saat, beklenen):
 
 def test_kanal_ayarinda_kural_acik():
     assert CFG["content"]["require_strong_writer"] is True
+
+
+def test_gemini_anahtari_yoksa_openrouter_yazmaz(denenen, monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY")
+    with pytest.raises(llm.GucluModelYok) as hata:
+        llm._generate_json("x", ayar(True), {}, writer=True)
+    assert hata.value.gecici is False and denenen == []
+
+
+def test_uzunluk_ayarinda_kota_biterse_taslak_kullanilmaz(denenen):
+    taslak = {"title": "x", "scenes": [{"narration": "Çok kısa bir taslak.", "shots": []}]}
+    with pytest.raises(llm.GucluModelYok):
+        llm._enforce_narration_length(taslak, "short", ayar(True), "fiction", None)
+
+
+@pytest.mark.parametrize("kodlar,gecici", [([403] * 4, False), ([429] * 4, True), ([404, 404, 429, 404], True)])
+def test_bozuk_anahtar_kota_sanilmaz(monkeypatch, kodlar, gecici):
+    sira = iter(kodlar)
+
+    class Yanit:
+        text = "hata"
+
+        def __init__(self, kod):
+            self.status_code = kod
+
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setattr(llm.time, "sleep", lambda _s: None)
+    durum = {}
+
+    def post(url, **_k):
+        if url not in durum:
+            durum[url] = next(sira)
+        return Yanit(durum[url])
+
+    monkeypatch.setattr(llm.requests, "post", post)
+    with pytest.raises(llm.GucluModelYok) as hata:
+        llm._generate_json("x", ayar(True), {}, writer=True)
+    assert hata.value.gecici is gecici
