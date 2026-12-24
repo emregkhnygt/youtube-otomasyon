@@ -1,5 +1,5 @@
 import { D, T, C, TAU, W, H, lerp, seg, ss, eo, ei, eio, back, clamp, mix, line, kozmo, uzay, yildizlar, kur } from '../ortak.js';
-const { BAS, SON, DUR, ne, env, film } = await kur('b1/', { c: .3, d: .5 }, 1.3); export { DUR };
+const _k = await kur('b1/', { c: .3, d: .5 }, 1.3); const { BAS, SON, DUR, ne, env, film } = _k; export const _z = _k; export { DUR };
 const daire = (g, x, y, r, c) => { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fillStyle = c; g.fill(); };
 function gunes(g, x, y, r, t, { isin = 1 } = {}) {
   g.save(); g.translate(x, y); D.glow(g, 0, 0, r * 3, '#ff9a2e', .55); D.glow(g, 0, 0, r * 1.8, '#ffd36b', .5);
@@ -26,7 +26,7 @@ function sK(g, t, u) { uzay(g, t); const es = ne('k', 'eski'), ce = ne('k', 'esk
   for (let i = 0; i < 5; i++) D.beam(g, 540, 400, Math.PI / 2 + (i - 2) * .22 + .02 * Math.sin(t + i), 1150, 190, .20, '#ffe08a'); g.restore(); const son = seg(t, es - 1.1, es - .05); sahil(g, t); kozmo(g, 330, 1010 + 12 * Math.sin(t * 2), 1.02, { t, agiz: env('k', t), bak: son > 0 ? .8 : 0, goz: son > .6 ? 0 : -.8 });
   if (son > 0) { const y = lerp(430, 1080, ei(son)), v = Math.max(0, t - es); foton(g, lerp(560, 800, son), y - 60 * Math.abs(Math.sin(Math.min(v, .6) / .6 * Math.PI)) * (v > 0 ? 1 : 0), 1.12, { t, yol: son < 1 ? Math.PI / 2 - .35 : null, bak: -1 }); }
   if (t > ce - .2) { const e = back(seg(t, ce - .2, ce + .15), 2); g.save(); g.translate(790, 760); g.scale(e, e); g.rotate(-.05); rakam(g, 'ESKİ!', 0, 0, 150); g.restore(); }
-  const m = back(seg(u, .15, .7)); if (m > 0) { g.save(); g.translate(170, 190); g.scale(m, m); T.floorMedallion(g, '1', 0, 0, 120, { sub: 'BÖLÜM', lit: 1 }); g.restore(); } }
+  const m = back(seg(u, .15, .7)); if (m > 0 && !globalThis.UZUN) { g.save(); g.translate(170, 190); g.scale(m, m); T.floorMedallion(g, '1', 0, 0, 120, { sub: 'BÖLÜM', lit: 1 }); g.restore(); } }
 function sA(g, t, u) { uzay(g, t); const bi = ne('a', 'bir'), si = ne('a', 'sığar'); const z = lerp(1.9, 1, eio(seg(u, 0, 1.4))); gunes(g, 540, 900, 330 * z + 12 * Math.exp(-Math.max(0, t - si) * 4), t);
   const N = 64; for (let i = 0; i < N; i++) { const t0 = bi - .5 + i / N * (si - bi + .7), p = (t - t0) / .75; if (p <= 0 || p >= 1) continue; const a = -Math.PI * (.12 + .76 * D.hash(i * 3)), r = lerp(900, 120, ei(p)); dunya(g, 540 + Math.cos(a) * r, 900 + Math.sin(a) * r * 1.05, lerp(52, 12, ei(p)), t + i); }
   if (u < 1.9) { const e = seg(u, 1.0, 1.5) * (1 - seg(u, 1.7, 1.9)); if (e > 0) { g.globalAlpha = e; dunya(g, 950, 1360, 26, t); line(g, [[790, 1290], [915, 1345]], 4); T.goldText(g, 'DÜNYA', 740, 1290, { size: 54, font: T.FONTS.sans, weight: 700 }); g.globalAlpha = 1; } }

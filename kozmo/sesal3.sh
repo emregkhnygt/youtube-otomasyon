@@ -1,0 +1,2 @@
+S=$(cat /tmp/shau); cd /home/claude/sesdal; for i in $(seq 30); do R=$(gh run list -b ses/deneme -L6 --json databaseId,headSha -q ".[]|select(.headSha==\"$S\")|.databaseId"); [ -n "$R" ] && break; sleep 4; done
+timeout 500 gh run watch $R >/dev/null 2>&1; gh run view $R --log | grep -E "SONUC|bo1 gem|Error" | sed 's/.*Z //'; rm -rf /tmp/uu; gh run download $R -D /tmp/uu && cp /tmp/uu/sesler/* /home/claude/evren/bo1/; cd /home/claude/evren && python3 ses_isle.py bo1

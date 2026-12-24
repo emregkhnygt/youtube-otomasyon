@@ -1,6 +1,6 @@
 import { D, T, C, TAU, W, H, lerp, seg, ss, eo, ei, eio, back, clamp, mix, line, kozmo, uzay, yildizlar, kur } from '../ortak.js';
 import { daire, gunes, dunya, foton, rakam, pl, tas, buz, bolum, sahil, zemin, termo, penguen, venus, gaz, halka, saturn, uranus, neptun, mars, saat, etiket, pat, ok, siradaki, gozluk } from '../cisim.js';
-const { BAS, SON, DUR, ne, env, film } = await kur('b3/', { d: .4 }, 1.4); export { DUR };
+const _k = await kur('b3/', { d: .4 }, 1.4); const { BAS, SON, DUR, ne, env, film } = _k; export const _z = _k; export { DUR };
 const nef = (t, h = 2) => 12 * Math.sin(t * h);
 function sK(g, t, u) { uzay(g, t); const yl = ne('k', 'yıl'), p = seg(u, .5, yl - BAS.k + .9), a = -Math.PI / 2 + p * TAU, cx = 560, cy = 800; for (const q of [0, 1]) D.gline(g, D.arcPts(cx, cy, 390 + q * 14, 0, TAU, 100, 250 + q * 9), { w: q ? 1.5 : 5, bb: [100, 400, 980, 1100], glow: .4 }); const x = cx + Math.cos(a) * 390, y = cy + Math.sin(a) * 250, on = Math.sin(a) > 0, V = () => { venus(g, x, y, on ? 105 : 78, t); g.save(); g.translate(x, y); g.rotate(-p * TAU * 225 / 243); line(g, [[0, 0], [0, -150]], 7); D.airbrush(g, [[0, -150], [62, -128], [0, -104]], { base: '#c23a2a', light: '#ff9a7a', rim: 2 }); g.restore(); }; if (!on) V(); gunes(g, cx, cy, 130, t); if (on) V(); kozmo(g, 280, 1310 + nef(t), .8, { t, agiz: env('k', t), bak: .7, goz: -.7 });
   saat(g, 790, 1330, 150, Math.round(p * 100) + '%', 'YIL', p); bolum(g, 3, u); pat(g, 620, 290, -.04, back(seg(t, yl - .1, yl + .3), 2), () => rakam(g, 'YIL BİTTİ!', 60, 0, 118)); }

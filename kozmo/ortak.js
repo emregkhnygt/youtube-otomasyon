@@ -43,7 +43,8 @@ export async function kur(dir, PAY = {}, kuyruk = 1.2) {
   const film = SAHNE => (g, t) => { const say = K.find(k => t < SON[k]) ?? son, i = K.indexOf(say), b0 = j => j ? SON[K[j - 1]] : 0; g.save(); SAHNE[say](g, t, t - b0(i)); g.restore();
     if (i) { const u = (t - b0(i)) / .5; if (u < 1) { const e = eio(u); og.setTransform(1, 0, 0, 1, 0, 0); og.globalAlpha = 1; SAHNE[K[i - 1]](og, b0(i) - .01, b0(i) - .01 - b0(i - 1)); for (const k of [0, 1]) { const w = 540 * (1 - e); g.drawImage(off, k * 540, 0, 540, H, k ? W - w : 0, 0, w, H); line(g, [[k ? W - w : w, 0], [k ? W - w : w, H]], 7, { glow: 1 }); } } }
     D.vignette(g, W, H, .42);
+    if (globalThis.UZUN) return;
     parca.forEach((c, j) => { const a = c[0][0] - .05, b = Math.min(j + 1 < parca.length ? parca[j + 1][0][0] - .05 : DUR, c.at(-1)[1] + .7); if (t < a || t >= b) return; const s = c.map(x => x[2]).join(' '); T.subtitleCard(g, s, { p: clamp(.62 + (t - a) / .18), cx: 540, cy: 1655, size: 60, maxW: 1010 });
       if (t > a + .08) { const F = T.FONTS.sans, tw = T.measure(g, s, 60, F, 1, 600); let pre = ''; for (const w of c) { if (t >= w[0] && t < w[1] + .05) { g.save(); g.font = `600 60px ${F}`; g.letterSpacing = '1px'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#ffc545'; g.fillText(w[2], 540 - tw / 2 + (pre ? T.measure(g, pre, 60, F, 1, 600) : 0), 1655 + 60 * .08); g.restore(); break; } pre += w[2] + ' '; } } }); };
-  return { K, BAS, SON, DUR, ne, env, film };
+  return { K, BAS, SON, DUR, ne, env, film, parca };
 }

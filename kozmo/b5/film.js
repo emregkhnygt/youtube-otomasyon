@@ -1,6 +1,6 @@
 import { D, T, C, TAU, W, H, lerp, seg, ss, eo, ei, eio, back, clamp, mix, line, kozmo, uzay, yildizlar, kur } from '../ortak.js';
 import { daire, gunes, dunya, foton, rakam, pl, tas, buz, bolum, sahil, zemin, termo, penguen, venus, gaz, halka, saturn, uranus, neptun, mars, saat, etiket, pat, ok, siradaki, gozluk } from '../cisim.js';
-const { BAS, SON, DUR, ne, env, film } = await kur('b5/', { c: .4 }, 1.4); export { DUR };
+const _k = await kur('b5/', { c: .4 }, 1.4); const { BAS, SON, DUR, ne, env, film } = _k; export const _z = _k; export { DUR };
 const nef = (t, h = 2) => 12 * Math.sin(t * h);
 const kizil = (g, y) => zemin(g, y, '#8a2c14', '#a83c1c', '#c85a2c');
 function gok(g, a, b, c) { const G = g.createLinearGradient(0, 0, 0, 1400); G.addColorStop(0, a); G.addColorStop(.6, b); G.addColorStop(1, c); g.fillStyle = G; g.fillRect(0, 0, W, H); }
