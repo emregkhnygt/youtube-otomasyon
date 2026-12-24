@@ -1,4 +1,4 @@
-import os, json, sys
+import os, json, sys, glob, hashlib
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
@@ -7,6 +7,11 @@ c = Credentials(token=None, refresh_token=os.environ["YOUTUBE_REFRESH_TOKEN"], t
 y = build("youtube", "v3", credentials=c, cache_discovery=False)
 for m in json.load(open("liste.json", encoding="utf-8")):
     n = m["no"]
+    parca = sorted(glob.glob(f"{n}.mp4.p*"))
+    if parca:
+        with open(f"{n}.mp4", "wb") as o:
+            for p in parca: o.write(open(p, "rb").read())
+        assert hashlib.sha256(open(f"{n}.mp4", "rb").read()).hexdigest() == open(f"{n}.sha").read().strip(), "dosya bozuk"
     try:
         r = y.videos().insert(part="snippet,status", body={
             "snippet": {"title": m["baslik"], "description": m["aciklama"], "categoryId": "27", "defaultLanguage": "tr", "defaultAudioLanguage": "tr", "tags": m["etiketler"]},
