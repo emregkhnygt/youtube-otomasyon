@@ -1,104 +1,114 @@
 {
-  "fetched_at": "2026-12-25T05:59:46Z",
+  "fetched_at": "2026-12-25T12:56:16Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "düzce hava durumu",
+      "title": "emre belözoğlu",
       "source": "google_trends",
-      "meta": "200+"
+      "meta": "2000+"
     },
     {
-      "title": "doğu perinçek",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "edremit hava durumu",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "25 aralık ne günü",
+      "title": "mehmet fatih kacır",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "binyamin netanyahu",
+      "title": "oğulcan inan kızıl goncalar",
       "source": "google_trends",
-      "meta": "500+"
+      "meta": "2000+"
     },
     {
-      "title": "öğretim üyesi",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "fethiye hava durumu",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "eğitim",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "izmir",
+      "title": "para cezası",
       "source": "google_trends",
       "meta": "1000+"
     },
     {
-      "title": "erol özvar",
+      "title": "keba otomotiv",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "kandilli",
+      "source": "google_trends",
+      "meta": "2000+"
+    },
+    {
+      "title": "çeşme",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "AB Konseyi Dönem Başkanı İrlanda'dan açıklama: Türkiye'nin kapsama alınması tartışıldı mı? Made in Europe'da son teklifin ayrıntıları",
+      "title": "veri ihlali",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "memur zammı 2027",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "matteo politano",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "Milli muharip uçağı KAAN P1 ilk uçuşunu gerçekleştirdi. Dünya basını ne dedi?",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Gök Vatan’da milli gurur: KAAN 1 ilk uçuşunu başarıyla gerçekleştirdi",
+      "title": "İnönü'nün mezarı başında soğuk rüzgarlar... Özel'den Kılıçdaroğlu'na dikkat çeken tavır",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "S-400'lerin Endonezya'ya transferi başladı",
+      "title": "İmamoğlu'nun 'diploma' davası ertelendi... 'Mutabakat içinde rekabet' sözlerine sert tepki: 'Recep Tayyip Kılıçdaroğlu'nu tebrik ederim!'",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Asgari ücreti bilmişti: Dev bankadan Türkiye'de seçim tahmini",
+      "title": "Yeniden Refah'ta darp iddialarının ardından bir istifa daha: Suat Kılıç partiden ayrıldı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "'YÖK üyelerinin kişisel bilgilerini yayma' davasında duruşma yarın",
+      "title": "Resmi Gazete'de: Çok sayıda atama ve görevden alma",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Yeniden Refah'ta bir ayrılık daha: Ali Yüksel'in ardından Suat Kılıç da istifa etti",
+      "title": "Asgari ücrete güçlü destek",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Milyonların beklediği emekli maaş artışı haberi Bakan Şimşek'ten geldi",
+      "title": "İstanbul'da sosyal medya tuzağı: Bir şişe içkiye 90 bin lira hesap çıkardılar",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "TOBB seçimi erkene alındı... Erken seçim ayarı denildi... Odatv peşine düştü: Tarih nasıl belirlendi",
+      "title": "İzmir açıklarında 40 düzensiz göçmen yakalandı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İzmir'de iki ayrı operasyonda 46 kaçak göçmen yakalandı",
+      "title": "Reuters: S-400’ler Endonezya yolcusu",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Mülki idarede 152 ismi kapsayan kararname Resmi Gazete'de: Vali Yardımcılıklarına yeni atamalar",
+      "title": "Konya'da 3 kişiye mezar olan binayla ilgili ilk ifade! Bile bile kiralamışlar",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "İsrail polisinden insanlık dışı görüntü! Baygın haldeki Filistinli kadınla selfie çektiler",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Paris'in göbeğinde rezil görüntüler! Alman turistin kamerasına yansıdı",
       "source": "google_news",
       "meta": ""
     },
@@ -108,49 +118,14 @@
       "meta": ""
     },
     {
-      "title": "BM'de büyük güçler uzlaşamadı, tarihî bir ilk yaşandı",
+      "title": "Yunan basını yazdı: Trump'ın Türkiye telkini İsrail'de nasıl yankılandı?",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Trump’ın tek bir korkusu var: Ya Türkiye İsrail’e saldırırsa! İsrail Başbakanı’nın yüzüne: “Sakın Türkiye’yi karşına alma, buna gücün yetmez”. Araplar, İsrail savaşlarının bedelini artık ödememeli. İntihar ederler, Körfez yok olur. Türkiye’nin İsrail için bir “zaman pla",
+      "title": "Doğalgazdan elektriğe yeni ceza dönemi: Rakamlar belli oldu",
       "source": "google_news",
       "meta": ""
-    },
-    {
-      "title": "Zelenskiy'den Putin'e açık çağrı: Biz hazırız",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "BDDK'dan kredi kartı limitlerine yeni düzenleme",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Güneşli Günler",
-      "source": "wikipedia",
-      "meta": "7.617 görüntülenme"
-    },
-    {
-      "title": "Clint Eastwood",
-      "source": "wikipedia",
-      "meta": "5.037 görüntülenme"
-    },
-    {
-      "title": "Olgun Şimşek",
-      "source": "wikipedia",
-      "meta": "4.652 görüntülenme"
-    },
-    {
-      "title": "XHamster",
-      "source": "wikipedia",
-      "meta": "4.388 görüntülenme"
-    },
-    {
-      "title": "Burçin Orhon",
-      "source": "wikipedia",
-      "meta": "4.138 görüntülenme"
     }
   ]
 }
