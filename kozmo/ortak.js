@@ -4,7 +4,7 @@ export { D, T }; export const { C, TAU, lerp, seg, ss, eo, ei, eio, back, clamp,
 export const line = (g, p, w = 2.4, o = {}) => D.gline(g, p, { w, bb: [0, 0, W, H], ...o });
 // ---- KOZMO: gezegen kafalı anlatıcı
 export function yildizlar(g, n, x0, y0, w, h, t, sd = 1) { for (let i = 0; i < n; i++) { const a = D.hash(i * 1.7 + sd), b = D.hash(i * 3.3 + sd * 2), q = D.hash(i * 5.1 + sd * 3); const al = .35 + .65 * Math.sin(t * (1 + q * 2) + i) ** 2; if (q > .86) D.sparkle(g, x0 + a * w, y0 + b * h, 8 + q * 14, { alpha: al }); else { g.beginPath(); g.arc(x0 + a * w, y0 + b * h, 1 + q * 2.4, 0, TAU); g.fillStyle = `rgba(255,240,205,${al})`; g.fill(); } } }
-function el(g, x, y, yon, isaret, s = 1) { g.save(); g.translate(x, y); g.scale(yon * s, s); D.glow(g, 0, 0, 90, '#7fb6ff', .3);
+export function el(g, x, y, yon, isaret, s = 1) { g.save(); g.translate(x, y); g.scale(yon * s, s); D.glow(g, 0, 0, 90, '#7fb6ff', .3);
   if (isaret) D.airbrush(g, [[14, -22], [104, -30], [112, -20], [106, -9], [16, -2]], { base: '#f2e8d5', dark: '#a08f6b', rim: 2 });
   D.airbrush(g, isaret ? [[-34, -26], [8, -34], [36, -22], [42, 6], [30, 32], [-10, 36], [-36, 24]] : [[-30, 30], [-40, -6], [-26, -14], [-30, -58], [-16, -62], [-8, -20], [0, -70], [15, -70], [15, -20], [28, -58], [42, -52], [34, -8], [54, -24], [62, -12], [34, 30], [2, 40]], { base: '#f2e8d5', dark: '#a08f6b', rim: 2 });
   D.airbrush(g, isaret ? [[-58, -32], [-34, -32], [-34, 32], [-58, 32]] : [[-32, 32], [34, 32], [38, 56], [-36, 56]], { base: C.gold1, light: C.goldHi, dark: C.gold0 }); g.restore(); }

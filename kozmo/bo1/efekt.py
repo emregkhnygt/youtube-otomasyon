@@ -1,4 +1,5 @@
-PAY={'b':.3,'c':.3};KUYRUK=3.6
+import json
+JD=json.load(open('jen/sure.json'))['kisa'];PAY={'k':JD+.2,'b':.3,'c':.3};KUYRUK=3.6
 sus=lambda ne,B,S:[]
 def efekt(ne,B,S):
     A=S['e']+3.6-3.9

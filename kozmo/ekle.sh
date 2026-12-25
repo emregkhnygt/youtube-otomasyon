@@ -1,0 +1,4 @@
+#!/bin/bash
+# ekle.sh film jenerik kesim cikti : jenerigi filmin icine, verilen saniyeye yerlestirir
+F="$1"; J="$2"; T=$3; O="$4"; D=$(ffprobe -v error -show_entries stream=duration -select_streams v -of csv=p=0 "$J")
+ffmpeg -nostdin -v error -y -i "$F" -i "$J" -filter_complex "[0:v]split[a][b];[a]trim=end=$T,setpts=PTS-STARTPTS,fps=30[v1];[b]trim=start=$T,setpts=PTS-STARTPTS,fps=30[v3];[1:v]setpts=PTS-STARTPTS,fps=30[v2];[0:a]asplit[c][d];[c]atrim=end=$T,asetpts=PTS-STARTPTS,afade=t=out:st=$(python3 -c "print($T-.14)"):d=0.14[a1];[d]atrim=start=$T,asetpts=PTS-STARTPTS,afade=t=in:d=0.16[a3];[1:a]apad,atrim=end=$D,asetpts=PTS-STARTPTS[a2];[v1][a1][v2][a2][v3][a3]concat=n=3:v=1:a=1[v][a]" -map "[v]" -map "[a]" -c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p -c:a aac -ar 48000 -b:a 192k -movflags +faststart "$O"

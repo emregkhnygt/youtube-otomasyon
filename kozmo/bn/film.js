@@ -1,0 +1,2 @@
+import { noelJenerik } from '../noel_jenerik.js'; let Q = { noel: 5, na: 1.35, nb: 3.0 }, Z = null; try { Q = await (await fetch('noel/sure.json')).json(); Z = await (await fetch('noel/zaman.json')).json(); } catch {} export const DUR = Q.noel;
+export const renderFilm = (g, t) => { let a = 0; if (Z) for (const [k, b] of [['a', Q.na], ['b', Q.nb]]) a = a || Z[k].zarf[Math.floor((t - b) * 24)] || 0; noelJenerik(g, t, { sure: DUR, agiz: a, Tb: Q.na + .7 }); };
