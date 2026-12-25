@@ -1,0 +1,267 @@
+{
+  "generated_at": "2026-12-25T06:15:19.823941+00:00",
+  "kind": "short",
+  "mode": "realistic",
+  "topic": "S-400 hava savunma sistemleri başka bir ülkeye nasıl satılır?",
+  "topic_source": "trend",
+  "topic_angle": "trend",
+  "trend_ref": "S-400'lerin Endonezya'ya transferi başladı",
+  "title": "S-400 Satın Almanın Gizli Bedeli: Bir Füze Neleri Değiştirir?",
+  "description": "S-400 hava savunma sistemlerinin satışı sadece askeri değil, büyük bir diplomatik krizi de beraberinde getiriyor. Türkiye'den Endonezya'ya uzanan transfer gündeminde S-400 alımının perde arkasını inceliyoruz.\n\nKanıtlar:\n1. Türkiye ile Rusya 2017 sonunda 2.5 milyar dolarlık S-400 anlaşması imzaladı: 2017 sonlarında Türk ve Rus yetkililer S-400 hava savunma sistemi teslimatı için 2.5 milyar dolarlık anlaşma imzaladı. (Kaynak: S-400 missile system)\n2. Türkiye Temmuz 2019'da F-35 programından çıkarıldı ve yatırdığı 1.4 milyar dolar iade edilmedi: Türkiye, S-400 alımı gerekçesiyle Temmuz 2019'da F-35 programından çıkarıldı; Ocak 2023 itibarıyla 1.4 milyar dolarlık ödeme iade edilmedi. (Kaynak: Lockheed Martin F-35 Lightning II)\n3. Hindistan tatbikatında S-400 sistemi hedef uçakların yüzde 80'ini düşürdü veya kilitlendi: Temmuz 2024'te Hindistan Hava Kuvvetleri tatbikatında S-400 sistemi agresör uçakların %80'ini kilitledi ve vurdu. (Kaynak: S-400 missile system)\n\nKaynakça:\n1. S-400 (Wikipedia): https://tr.wikipedia.org/wiki/S-400\n2. S-400 missile system (Wikipedia): https://en.wikipedia.org/wiki/S-400_missile_system\n3. Lockheed Martin F-35 Lightning II (Wikipedia): https://en.wikipedia.org/wiki/Lockheed_Martin_F-35_Lightning_II\n4. Anti-aircraft warfare (Wikipedia): https://en.wikipedia.org/wiki/Anti-aircraft_warfare\n5. Russia–Turkey relations (Wikipedia): https://en.wikipedia.org/wiki/Russia%E2%80%93Turkey_relations\n\n#s400 #savunmasanayii #shorts #askeriteknoloji #keşfet #ilginçbilgiler #bilgi #merak",
+  "tags": [
+    "s400",
+    "s-400",
+    "hava savunma sistemi",
+    "f-35",
+    "türkiye rusya",
+    "rusya s400",
+    "savunma sanayii",
+    "füze sistemi",
+    "askeri teknoloji",
+    "endonezya s400",
+    "jeopolitik",
+    "savaş uçağı",
+    "radar teknolojisi",
+    "diplomasi",
+    "savunmasanayii",
+    "askeriteknoloji",
+    "keşfet",
+    "ilginçbilgiler"
+  ],
+  "hashtags": [
+    "#s400",
+    "#savunmasanayii",
+    "#shorts",
+    "#askeriteknoloji",
+    "#keşfet",
+    "#ilginçbilgiler",
+    "#bilgi",
+    "#merak"
+  ],
+  "publish_at_utc": "2026-12-25T09:30:00.000Z",
+  "video_id": "AMs4NeHpkYc",
+  "duration_seconds": 56.0,
+  "scenes": [
+    {
+      "narration": "Rusya'dan dünyanın en güçlü hava savunma sistemini almak basit bir alışveriş değildir. 2017 yılında Türkiye 2.5 milyar dolarlık S-400 anlaşması yaptı.",
+      "visual_prompt": "Massive mobile military missile launch vehicle with large radar trucks parked on a snowy plain, dark blue twilight lighting, cinematic wide shot.",
+      "visual_type": "image",
+      "text_overlay": "S-400 Anlaşmasının Bedeli",
+      "stock_query": "",
+      "source_note": "Kaynak: Wikipedia - S-400 missile system",
+      "shots": [
+        {
+          "type": "image",
+          "cue": "Rusya'dan dünyanın",
+          "query": "missile launcher truck",
+          "prompt": "Massive mobile military missile launch vehicle with large radar trucks parked on a snowy plain, dark blue twilight lighting, cinematic wide shot.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "card",
+          "cue": "2017 yılında",
+          "query": "",
+          "prompt": "",
+          "card": "2017",
+          "card_sub": "S-400 Anlaşma Yılı"
+        },
+        {
+          "type": "card",
+          "cue": "2.5 milyar",
+          "query": "",
+          "prompt": "",
+          "card": "2.5 Milyar $",
+          "card_sub": "Anlaşma Toplam Tutarı"
+        }
+      ]
+    },
+    {
+      "narration": "Bu füzeler 400 kilometre menzile sahip. Radarda ufacık görünen gizli hedefleri bile 90 kilometre uzaktan anında tespit edebiliyor.",
+      "visual_prompt": "Glowing military radar control screen inside a dark bunker showing targeting metrics and radar cross section vectors.",
+      "visual_type": "image",
+      "text_overlay": "Radar ve Menzil Gücü",
+      "stock_query": "",
+      "source_note": "Kaynak: Wikipedia - S-400",
+      "shots": [
+        {
+          "type": "card",
+          "cue": "400 kilometre",
+          "query": "",
+          "prompt": "",
+          "card": "400 km",
+          "card_sub": "Maksimum Menzil"
+        },
+        {
+          "type": "photo",
+          "cue": "90 kilometre",
+          "query": "radar screen",
+          "prompt": "Glowing military radar control screen inside a dark bunker showing targeting metrics and radar cross section vectors.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "Fakat bu silahı almak askeri dengeleri baştan yazıyor. Sistemi kurduğunuz an müttefiklerle aranızdaki diplomatik krizler aniden patlak veriyor.",
+      "visual_prompt": "High level international diplomatic summit room with empty wooden conference tables and flags under spotlighting.",
+      "visual_type": "image",
+      "text_overlay": "Askeri Dengeler Değişiyor",
+      "stock_query": "",
+      "source_note": "Kaynak: Wikipedia - Russia-Turkey relations",
+      "shots": [
+        {
+          "type": "image",
+          "cue": "Fakat bu silahı",
+          "query": "diplomatic summit",
+          "prompt": "High level international diplomatic summit room with empty wooden conference tables and flags under spotlighting.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "image",
+          "cue": "müttefiklerle aranızdaki",
+          "query": "military document stamp",
+          "prompt": "Close-up of hands stamping a classified military document with red ink stamp.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "Türkiye 2019 Temmuz ayında bu alım sebebiyle F-35 uçağı programından çıkarıldı. Önceden yatırılan 1.4 milyar dolar ise iade edilmedi.",
+      "visual_prompt": "Lockheed Martin F-35 stealth fighter jet flying through stormy dark sky, dramatically illuminated.",
+      "visual_type": "image",
+      "text_overlay": "F-35 Krizinin Perde Arkası",
+      "stock_query": "",
+      "source_note": "Kaynak: Wikipedia - Lockheed Martin F-35",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "Türkiye 2019",
+          "query": "F-35 fighter jet",
+          "prompt": "Lockheed Martin F-35 stealth fighter jet flying through stormy dark sky, dramatically illuminated.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "card",
+          "cue": "1.4 milyar",
+          "query": "",
+          "prompt": "",
+          "card": "1.4 Milyar $",
+          "card_sub": "Ödenen ve İade Edilmeyen Tutar"
+        }
+      ]
+    },
+    {
+      "narration": "Sistemi 2014'te alan Çin dışında Hindistan da kullandı. Hindistan tatbikatında S-400'ün düşman jetlerinin yüzde 80'ini düşürdüğü açıklandı.",
+      "visual_prompt": "Military fighter jets flying in formation over a desert mountains landscape during air defense exercises.",
+      "visual_type": "image",
+      "text_overlay": "Küresel Kullanım ve Tatbikatlar",
+      "stock_query": "",
+      "source_note": "Kaynak: Wikipedia - S-400 missile system",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "Sistemi 2014'te",
+          "query": "fighter jet formation",
+          "prompt": "Military fighter jets flying in formation over a desert mountains landscape during air defense exercises.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "card",
+          "cue": "yüzde 80'ini",
+          "query": "",
+          "prompt": "",
+          "card": "%80",
+          "card_sub": "Tatbikattaki Hedef Kilitlenme Oranı"
+        }
+      ]
+    },
+    {
+      "narration": "Bir ülkenin gökyüzünü korumak için seçtiği tek bir füze, bazen müttefikler arasındaki tüm dengeleri işte böyle değiştiriyor.",
+      "visual_prompt": "Silhouette of a missile defense system vehicle against a dramatic golden sunset sky, wide epic view.",
+      "visual_type": "image",
+      "text_overlay": "Gökyüzünün Jeopolitik Bedeli",
+      "stock_query": "",
+      "source_note": "Kaynak: Wikipedia - Anti-aircraft warfare",
+      "shots": [
+        {
+          "type": "image",
+          "cue": "Bir ülkenin",
+          "query": "missile system sunset",
+          "prompt": "Silhouette of a missile defense system vehicle against a dramatic golden sunset sky, wide epic view.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "image",
+          "cue": "bazen müttefikler",
+          "query": "global defense network map",
+          "prompt": "Global world map visual with neon network defense lines glowing in a high-tech command center.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "S-400",
+      "url": "https://tr.wikipedia.org/wiki/S-400",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "S-400 missile system",
+      "url": "https://en.wikipedia.org/wiki/S-400_missile_system",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Lockheed Martin F-35 Lightning II",
+      "url": "https://en.wikipedia.org/wiki/Lockheed_Martin_F-35_Lightning_II",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Anti-aircraft warfare",
+      "url": "https://en.wikipedia.org/wiki/Anti-aircraft_warfare",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Russia–Turkey relations",
+      "url": "https://en.wikipedia.org/wiki/Russia%E2%80%93Turkey_relations",
+      "publisher": "Wikipedia"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Türkiye ile Rusya 2017 sonunda 2.5 milyar dolarlık S-400 anlaşması imzaladı.",
+      "proof": "2017 sonlarında Türk ve Rus yetkililer S-400 hava savunma sistemi teslimatı için 2.5 milyar dolarlık anlaşma imzaladı.",
+      "source": "S-400 missile system",
+      "source_url": "https://en.wikipedia.org/wiki/S-400_missile_system"
+    },
+    {
+      "claim": "Türkiye Temmuz 2019'da F-35 programından çıkarıldı ve yatırdığı 1.4 milyar dolar iade edilmedi.",
+      "proof": "Türkiye, S-400 alımı gerekçesiyle Temmuz 2019'da F-35 programından çıkarıldı; Ocak 2023 itibarıyla 1.4 milyar dolarlık ödeme iade edilmedi.",
+      "source": "Lockheed Martin F-35 Lightning II",
+      "source_url": "https://en.wikipedia.org/wiki/Lockheed_Martin_F-35_Lightning_II"
+    },
+    {
+      "claim": "Hindistan tatbikatında S-400 sistemi hedef uçakların yüzde 80'ini düşürdü veya kilitlendi.",
+      "proof": "Temmuz 2024'te Hindistan Hava Kuvvetleri tatbikatında S-400 sistemi agresör uçakların %80'ini kilitledi ve vurdu.",
+      "source": "S-400 missile system",
+      "source_url": "https://en.wikipedia.org/wiki/S-400_missile_system"
+    }
+  ],
+  "story": null,
+  "story_series_id": null,
+  "directive": null,
+  "drive": {
+    "folder_id": "14LyHWwwnTZqnyY16D7SvCwdVCKPi41kH",
+    "video_id": "1ZB_5fyicPJEa4YMJlMQxSbyDin7jVV1i",
+    "link": "https://drive.google.com/file/d/1ZB_5fyicPJEa4YMJlMQxSbyDin7jVV1i/view?usp=drivesdk",
+    "thumb_id": "1wCfztNGcUBFurefbT2p0Q4IN6ZXKFlLm",
+    "script_id": "17fgWtMncQrIzSxhKh9_g7JjMyWKwb3dk"
+  }
+}

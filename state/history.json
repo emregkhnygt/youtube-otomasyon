@@ -7,7 +7,8 @@
     "Ya asgari ücret tamamen dijital kripto paralardan ödenseydi ne olurdu?",
     "Gram altın fiyatı yükselirken insanlar neden fiziksel altına hücum ediyor?",
     "Altın fiyatlarındaki dalgalanmalar insan beyninde hangi tepkileri tetikler?",
-    "Uzayda ses neden duyulmaz?"
+    "Uzayda ses neden duyulmaz?",
+    "S-400 hava savunma sistemleri başka bir ülkeye nasıl satılır?"
   ],
   "videos": [
     {
@@ -322,6 +323,54 @@
       "drive_link": "https://drive.google.com/file/d/1w8NLDAYdAAj6e0BjIAMWKlpfvYjfFjGd/view?usp=drivesdk",
       "archive_path": "state/archive/20261224-060244-short.json",
       "created_at": "2026-12-24T06:13:05.397165+00:00"
+    },
+    {
+      "type": "short",
+      "mode": "realistic",
+      "topic": "S-400 hava savunma sistemleri başka bir ülkeye nasıl satılır?",
+      "topic_source": "trend",
+      "topic_angle": "trend",
+      "trend_ref": "S-400'lerin Endonezya'ya transferi başladı",
+      "title": "S-400 Satın Almanın Gizli Bedeli: Bir Füze Neleri Değiştirir?",
+      "video_id": "AMs4NeHpkYc",
+      "url": "https://youtu.be/AMs4NeHpkYc",
+      "publish_at_utc": "2026-12-25T09:30:00.000Z",
+      "duration_seconds": 56.0,
+      "scenes": 6,
+      "dry_run": false,
+      "sources_count": 5,
+      "evidence_count": 3,
+      "sources": [
+        {
+          "title": "S-400",
+          "url": "https://tr.wikipedia.org/wiki/S-400",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "S-400 missile system",
+          "url": "https://en.wikipedia.org/wiki/S-400_missile_system",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Lockheed Martin F-35 Lightning II",
+          "url": "https://en.wikipedia.org/wiki/Lockheed_Martin_F-35_Lightning_II",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Anti-aircraft warfare",
+          "url": "https://en.wikipedia.org/wiki/Anti-aircraft_warfare",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Russia–Turkey relations",
+          "url": "https://en.wikipedia.org/wiki/Russia%E2%80%93Turkey_relations",
+          "publisher": "Wikipedia"
+        }
+      ],
+      "story": null,
+      "drive_link": "https://drive.google.com/file/d/1ZB_5fyicPJEa4YMJlMQxSbyDin7jVV1i/view?usp=drivesdk",
+      "archive_path": "state/archive/20261225-055946-short.json",
+      "created_at": "2026-12-25T06:15:26.260726+00:00"
     }
   ],
   "uploads": [
@@ -331,6 +380,13 @@
       "publish_at_utc": "2026-12-24T09:30:00.000Z",
       "topic": "Uzayda ses neden duyulmaz?",
       "created_at": "2026-12-24T06:13:00.061434+00:00"
+    },
+    {
+      "type": "short",
+      "video_id": "AMs4NeHpkYc",
+      "publish_at_utc": "2026-12-25T09:30:00.000Z",
+      "topic": "S-400 hava savunma sistemleri başka bir ülkeye nasıl satılır?",
+      "created_at": "2026-12-25T06:15:19.823383+00:00"
     }
   ]
 }

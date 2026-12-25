@@ -1,56 +1,61 @@
 {
-  "fetched_at": "2026-12-24T19:44:57Z",
+  "fetched_at": "2026-12-25T05:59:46Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "denetim",
+      "title": "düzce hava durumu",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "doğu perinçek",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "edremit hava durumu",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "25 aralık ne günü",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "binyamin netanyahu",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "öğretim üyesi",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "fethiye hava durumu",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "eğitim",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "izmir",
       "source": "google_trends",
       "meta": "1000+"
     },
     {
-      "title": "beşiktaş puan durumu",
+      "title": "erol özvar",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "sam altman",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "mükemmel anneler",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "yenibelde neresi",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "manisa büyükşehir belediyesi",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "selma konak",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "botaş spor",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "سيراميكا كليوباترا ضد الأهلي",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "وضعیت هوای فردا",
-      "source": "google_trends",
-      "meta": "2000+"
+      "title": "AB Konseyi Dönem Başkanı İrlanda'dan açıklama: Türkiye'nin kapsama alınması tartışıldı mı? Made in Europe'da son teklifin ayrıntıları",
+      "source": "google_news",
+      "meta": ""
     },
     {
       "title": "Gök Vatan’da milli gurur: KAAN 1 ilk uçuşunu başarıyla gerçekleştirdi",
@@ -58,22 +63,7 @@
       "meta": ""
     },
     {
-      "title": "'Darp' iddialarının ardından: YRP'li Suat Kılıç istifa ettiğini duyurdu",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Kalkınma Yolu Projesi'nde imzalar atıldı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "MSB’den S-400 açıklaması: S-400’lerin sahipliğinden çıkma sürecini başlattık",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Milyonların beklediği emekli maaş artışı haberi Bakan Şimşek'ten geldi",
+      "title": "S-400'lerin Endonezya'ya transferi başladı",
       "source": "google_news",
       "meta": ""
     },
@@ -83,32 +73,37 @@
       "meta": ""
     },
     {
-      "title": "Bakan Kacır: Türkiye'nin otomotiv sektörü \"Made in EU\"ya hazır",
+      "title": "'YÖK üyelerinin kişisel bilgilerini yayma' davasında duruşma yarın",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Termometre dibi gördü! Sokaklarda sıra dışı çözümler devreye girdi: Güneşin üşüdüğü şehir",
+      "title": "Yeniden Refah'ta bir ayrılık daha: Ali Yüksel'in ardından Suat Kılıç da istifa etti",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "101 gün sonra: Gazeteci Tuğba Tekerek hakkında tahliye kararı",
+      "title": "Milyonların beklediği emekli maaş artışı haberi Bakan Şimşek'ten geldi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "'Casusluk' davasında ara karar: Merdan Yanardağ ev hapsiyle tahliye edildi",
+      "title": "TOBB seçimi erkene alındı... Erken seçim ayarı denildi... Odatv peşine düştü: Tarih nasıl belirlendi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Şam'da araç patlaması: 2 ölü, 6 yaralı",
+      "title": "İzmir'de iki ayrı operasyonda 46 kaçak göçmen yakalandı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Rusya'dan AB'ye misilleme: 146 kişi kara listeye alındı",
+      "title": "Mülki idarede 152 ismi kapsayan kararname Resmi Gazete'de: Vali Yardımcılıklarına yeni atamalar",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "ABD Başkanı Trump: \"İlerleyen zamanda Küba'ya ne olacağını göreceğiz\"",
       "source": "google_news",
       "meta": ""
     },
@@ -118,39 +113,44 @@
       "meta": ""
     },
     {
-      "title": "Özbekistan Cumhurbaşkanı’nın kızı Mekke'de! Görüntülere büyük tepki var",
+      "title": "Trump’ın tek bir korkusu var: Ya Türkiye İsrail’e saldırırsa! İsrail Başbakanı’nın yüzüne: “Sakın Türkiye’yi karşına alma, buna gücün yetmez”. Araplar, İsrail savaşlarının bedelini artık ödememeli. İntihar ederler, Körfez yok olur. Türkiye’nin İsrail için bir “zaman pla",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "BDDK'dan kredi kartı limitlerinde yeni düzenleme",
+      "title": "Zelenskiy'den Putin'e açık çağrı: Biz hazırız",
       "source": "google_news",
       "meta": ""
+    },
+    {
+      "title": "BDDK'dan kredi kartı limitlerine yeni düzenleme",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Güneşli Günler",
+      "source": "wikipedia",
+      "meta": "7.617 görüntülenme"
     },
     {
       "title": "Clint Eastwood",
       "source": "wikipedia",
-      "meta": "19.138 görüntülenme"
+      "meta": "5.037 görüntülenme"
     },
     {
-      "title": "Has Murad Paşa",
+      "title": "Olgun Şimşek",
       "source": "wikipedia",
-      "meta": "9.125 görüntülenme"
+      "meta": "4.652 görüntülenme"
     },
     {
-      "title": "Bir sonraki Türkiye genel seçimleri",
+      "title": "XHamster",
       "source": "wikipedia",
-      "meta": "5.114 görüntülenme"
+      "meta": "4.388 görüntülenme"
     },
     {
-      "title": "Özgür Çevik",
+      "title": "Burçin Orhon",
       "source": "wikipedia",
-      "meta": "4.444 görüntülenme"
-    },
-    {
-      "title": "M12 (İstanbul Metrosu)",
-      "source": "wikipedia",
-      "meta": "3.629 görüntülenme"
+      "meta": "4.138 görüntülenme"
     }
   ]
 }
