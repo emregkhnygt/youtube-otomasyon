@@ -259,8 +259,10 @@ class ShotBuilder:
 
     def _fetch(self, shot: dict[str, Any], stem: str) -> dict[str, Any] | None:
         if shot.get("file"):  # elle seçilmiş fotoğraf
+            path = Path(shot["file"])
             self.stats["photo"] += 1
-            return {"kind": "image", "path": Path(shot["file"]), "source": "photo"}
+            kind = "video" if path.suffix.lower() == ".mp4" else "image"  # elle seçilmiş klip de olabilir
+            return {"kind": kind, "path": path, "source": "photo"}
         query = str(shot.get("query") or "").strip()
         # Hareketli gerçek çekim varsa her zaman önce o
         order = ["stock", "photo", "image"] if shot["type"] == "photo" else ["stock", "image", "photo"]

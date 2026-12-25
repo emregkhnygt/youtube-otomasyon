@@ -1,0 +1,212 @@
+{
+ "title": "Okyanustan Gelen Bu Sesi Yıllarca Kimse Çözemedi (3. Bölüm)",
+ "topic": "1997'de kaydedilen Bloop sesi ve buz depremi",
+ "description": "1997'de Pasifik Okyanusu'ndaki su altı mikrofonları tuhaf bir ses yakaladı: Bloop. Yıllarca canavar bile denildi. Cevap Antarktika'nın buzundan çıktı.\n\nVideodaki ses, NOAA'nın gerçek kaydıdır ve 16 kat hızlandırılmıştır.\n\n1. bölüm: Uzay Sessiz mi? Bir Kara Deliğin Sesi Var\n2. bölüm: Mars'ta Ses Kaydettiler, Mikrofonu Bozuk Sandılar\n\nSes: NOAA/PMEL. Buz görüntüleri: NASA Operation IceBridge.\nSeslendirme yapay zekâ ile üretilmiştir.",
+ "hashtags": [
+  "#shorts",
+  "#bloop",
+  "#okyanus",
+  "#gizem",
+  "#bilim",
+  "#ilginçbilgiler"
+ ],
+ "tags": [
+  "bloop",
+  "bloop sesi",
+  "okyanustan gelen ses",
+  "deniz canavarı",
+  "buz depremi",
+  "antarktika",
+  "noaa",
+  "gizemli sesler",
+  "bilim",
+  "ilginç bilgiler"
+ ],
+ "sources": [
+  {
+   "title": "What is the bloop?",
+   "url": "https://oceanservice.noaa.gov/facts/bloop.html",
+   "publisher": "NOAA"
+  },
+  {
+   "title": "Icequakes (Bloop)",
+   "url": "https://www.pmel.noaa.gov/acoustics/sounds/bloop.html",
+   "publisher": "NOAA PMEL"
+  },
+  {
+   "title": "The sea monster goes 'bloop'—or does it?",
+   "url": "https://www.popsci.com/environment/sea-monster-bloop-sound/",
+   "publisher": "Popular Science"
+  }
+ ],
+ "evidence": [],
+ "scenes": [
+  {
+   "narration": "Bu ses okyanusun içinde binlerce kilometre yol aldı. Ve yıllarca kimse ne olduğunu çözemedi. Dinle.",
+   "source_note": "Kaynak: NOAA",
+   "text_overlay": "Bu ses ne?",
+   "visual_prompt": "Dark deep ocean, realistic, no text",
+   "visual_type": "image",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "image",
+     "cue": "Bu ses",
+     "query": "deep ocean underwater dark",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    },
+    {
+     "type": "image",
+     "cue": "Ve yıllarca",
+     "query": "ocean waves aerial storm",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    }
+   ]
+  },
+  {
+   "narration": "Yıl 1997. Bilim insanları Pasifik'te deniz altındaki yanardağları dinliyordu. Bunu duyunca şaşırdılar, adını Bloop koydular.",
+   "source_note": "Kaynak: NOAA",
+   "text_overlay": "Adı: Bloop",
+   "visual_prompt": "Dark deep ocean, realistic, no text",
+   "visual_type": "image",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "card",
+     "cue": "Yıl 1997",
+     "query": "",
+     "prompt": "",
+     "card": "1997",
+     "card_sub": "Pasifik Okyanusu"
+    },
+    {
+     "type": "image",
+     "cue": "deniz altındaki",
+     "query": "underwater volcano lava",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    },
+    {
+     "type": "image",
+     "cue": "adını Bloop",
+     "query": "underwater bubbles dark",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    }
+   ]
+  },
+  {
+   "narration": "Kimi gizli askerî deney dedi, kimi dev mürekkep balığı. Çünkü ses, mavi balinanınkinden bile çok daha uzağa gitmişti.",
+   "source_note": "Kaynak: NOAA, Popular Science",
+   "text_overlay": "Canavar mı?",
+   "visual_prompt": "Dark deep ocean, realistic, no text",
+   "visual_type": "image",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "image",
+     "cue": "Kimi gizli",
+     "query": "submarine",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    },
+    {
+     "type": "image",
+     "cue": "kimi dev",
+     "query": "squid octopus underwater",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    },
+    {
+     "type": "image",
+     "cue": "mavi balinanınkinden",
+     "query": "whale underwater",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    }
+   ]
+  },
+  {
+   "narration": "Suçlu canavar değilmiş, buzmuş! Antarktika'da dev bir buz dağı çatlayıp kopuyordu. Bilim insanları buna buz depremi diyor.",
+   "source_note": "Kaynak: NOAA",
+   "text_overlay": "Buz depremi",
+   "visual_prompt": "Dark deep ocean, realistic, no text",
+   "visual_type": "image",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "photo",
+     "cue": "Suçlu canavar",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "dunya.mp4"
+    },
+    {
+     "type": "photo",
+     "cue": "dev bir buz",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "yarik.mp4"
+    },
+    {
+     "type": "photo",
+     "cue": "Bilim insanları",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "catlak.mp4"
+    }
+   ]
+  },
+  {
+   "narration": "Bir sır daha: duyduğun kayıt on altı kat hızlandırıldı. Gerçekte o gürültü bir dakika kadar sürdü. Sen ilk duyduğunda ne sandın?",
+   "source_note": "Kaynak: NOAA",
+   "text_overlay": "16 kat hızlı",
+   "visual_prompt": "Dark deep ocean, realistic, no text",
+   "visual_type": "image",
+   "stock_query": "",
+   "shots": [
+    {
+     "type": "card",
+     "cue": "Bir sır daha",
+     "query": "",
+     "prompt": "",
+     "card": "16 kat",
+     "card_sub": "hızlandırılmış kayıt"
+    },
+    {
+     "type": "photo",
+     "cue": "Gerçekte o",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "buzlar.mp4"
+    },
+    {
+     "type": "photo",
+     "cue": "Sen ilk",
+     "query": "",
+     "prompt": "",
+     "card": "",
+     "card_sub": "",
+     "file": "buzdag.mp4"
+    }
+   ]
+  }
+ ]
+}
