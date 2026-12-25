@@ -101,12 +101,13 @@
      "card_sub": ""
     },
     {
-     "type": "image",
+     "type": "photo",
      "cue": "adını Bloop",
-     "query": "underwater bubbles dark",
+     "query": "",
      "prompt": "",
      "card": "",
-     "card_sub": ""
+     "card_sub": "",
+     "file": "spektrum.mp4"
     }
    ]
   },
@@ -135,12 +136,12 @@
      "card_sub": ""
     },
     {
-     "type": "image",
+     "type": "card",
      "cue": "mavi balinanınkinden",
-     "query": "whale underwater",
+     "query": "",
      "prompt": "",
-     "card": "",
-     "card_sub": ""
+     "card": "3.200 km",
+     "card_sub": "mavi balinanın sesi: yaklaşık 1.600 km"
     }
    ]
   },
