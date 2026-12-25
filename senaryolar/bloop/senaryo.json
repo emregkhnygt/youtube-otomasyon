@@ -94,6 +94,14 @@
     },
     {
      "type": "image",
+     "cue": "Bunu duyunca",
+     "query": "sound wave",
+     "prompt": "",
+     "card": "",
+     "card_sub": ""
+    },
+    {
+     "type": "image",
      "cue": "adını Bloop",
      "query": "underwater bubbles dark",
      "prompt": "",
