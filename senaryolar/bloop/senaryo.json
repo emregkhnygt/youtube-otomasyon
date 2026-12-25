@@ -58,12 +58,13 @@
      "card_sub": ""
     },
     {
-     "type": "image",
+     "type": "photo",
      "cue": "Ve yıllarca",
-     "query": "ocean waves aerial storm",
+     "query": "",
      "prompt": "",
      "card": "",
-     "card_sub": ""
+     "card_sub": "",
+     "file": "kiyi.mp4"
     }
    ]
   },
@@ -86,7 +87,7 @@
     {
      "type": "image",
      "cue": "deniz altındaki",
-     "query": "underwater volcano lava",
+     "query": "lava flow",
      "prompt": "",
      "card": "",
      "card_sub": ""
@@ -102,7 +103,7 @@
    ]
   },
   {
-   "narration": "Kimi gizli askerî deney dedi, kimi dev mürekkep balığı. Çünkü ses, mavi balinanınkinden bile çok daha uzağa gitmişti.",
+   "narration": "Kimi gizli askerî deney dedi, kimi bilinmeyen dev bir canlı. Çünkü ses, mavi balinanınkinden bile çok daha uzağa gitmişti.",
    "source_note": "Kaynak: NOAA, Popular Science",
    "text_overlay": "Canavar mı?",
    "visual_prompt": "Dark deep ocean, realistic, no text",
@@ -119,8 +120,8 @@
     },
     {
      "type": "image",
-     "cue": "kimi dev",
-     "query": "squid octopus underwater",
+     "cue": "kimi bilinmeyen",
+     "query": "octopus underwater",
      "prompt": "",
      "card": "",
      "card_sub": ""
