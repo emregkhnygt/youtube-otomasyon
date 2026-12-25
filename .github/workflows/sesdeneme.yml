@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q requests faster-whisper && python sesdeneme/uret.py jen bo2 bo3 bo4 bo5 bo6 bo7 bo8 bo9
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q requests faster-whisper && python sesdeneme/uret.py noel kadro
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - uses: actions/upload-artifact@v4
