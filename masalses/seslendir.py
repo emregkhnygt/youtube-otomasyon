@@ -32,7 +32,9 @@ def gruplar(anlatici):
             'D': ('Laomedeia', 'Sen minicik, neşeli bir su damlasını ve küçük bir yıldızı seslendiren çizgi film oyuncususun. Sesin ince ve kıpır kıpır. '),
             'F': ('Fenrir', 'Sen masaldaki şefkatli, sıcak sesli erkek karakterleri seslendiren bir oyuncusun. Yavaş ve yumuşak konuş. ')}
 # karakter: (grup, tını kaydırma). 1'den büyük = daha küçük karakter
-KARAKTER = {'N': ('N', 1.0), 'A': ('N', 0.93), 'K': ('K', 1.08), 'D': ('D', 1.13), 'P': ('D', 1.24), 'G': ('F', 0.95), 'B': ('F', 1.0), 'T': ('F', 0.88)}
+KARAKTER = {'N': ('N', 1.0), 'A': ('N', 0.93), 'K': ('K', 1.08), 'D': ('D', 1.13), 'P': ('D', 1.24), 'G': ('F', 0.95), 'B': ('F', 1.0), 'T': ('F', 0.88),
+            'O': ('K', 0.97), 'I': ('D', 1.19)}   # O: Gölge, I: Işıl (4. bölüm)
+TEMPO = {'N': 0.94, 'A': 0.94, 'K': 0.96, 'D': 0.93, 'P': 0.97, 'G': 0.9, 'B': 0.88, 'T': 0.88, 'O': 0.93, 'I': 0.95}   # uyku masalı temposu; perde değişmez
 SINIR = 150      # istek başına en çok kelime; uzun metinde model sona doğru bozuluyor
 ESIK = 0.8       # duyulan kelimelerin en az bu kadarı metinle tutmalı
 SAYI = {str(i): w for i, w in enumerate('sıfır bir iki üç dört beş altı yedi sekiz dokuz on'.split())}
@@ -65,12 +67,12 @@ def istek(metin, yon, ses, tarz=TARZ['N']):
                          'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': ses}}}}}
         for d in range(3):
             r = requests.post(url, headers={'x-goog-api-key': key}, timeout=400, json=veri)
-            if r.status_code not in (429, 500, 503) or 'PerDay' in r.text: break
+            if r.status_code not in (429, 500, 503) or re.search('PerDay|per day', r.text): break
             time.sleep(35)
         if not r.ok:
             print(f'  {m}: HTTP {r.status_code}, sıradaki model deneniyor', re.sub(r'\s+', ' ', r.text)[:200])
             if r.status_code in (401, 403): sys.exit('Anahtar kabul edilmedi.')
-            if r.status_code in (400, 404) or 'PerDay' in r.text: MODELLER.remove(m)
+            if r.status_code in (400, 404) or re.search('PerDay|per day', r.text): MODELLER.remove(m)
             continue
         v = _ses_bul(r.json())
         if not v: print(f'  {m}: boş cevap'); continue
@@ -163,14 +165,14 @@ def main():
     for id_, *segs in satir:
         top, S, W, cur = [], [], [], 0.0
         for i in range(len(segs)):
-            k, y, w = cik[id_, i]; t = KARAKTER[k][1]
-            if t != 1: y = np.frombuffer(ff('-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'asetrate={int(SR*t)},aresample={SR},atempo={1/t:.5f}', '-f', 'f32le', '-', veri=y.tobytes()), np.float32).copy()
+            k, y, w = cik[id_, i]; t = KARAKTER[k][1]; h = TEMPO[k]
+            if t != 1 or h != 1: y = np.frombuffer(ff('-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'asetrate={int(SR*t)},aresample={SR},atempo={h/t:.5f}', '-f', 'f32le', '-', veri=y.tobytes()), np.float32).copy()
             v = np.where(np.abs(y) > max(.008, np.percentile(np.abs(y), 99) * .05))[0]
             if len(v) < SR * .1: sys.exit(f'{id_} repliği boş çıktı; çıktılar değiştirilmedi.')
             a, b = max(0, v[0] - int(.05 * SR)), min(len(y), v[-1] + int(.14 * SR)); y = y[a:b].copy(); f = int(.02 * SR); y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f)
             y = np.clip(y * .085 / np.sqrt(np.mean(y[np.abs(y) > .01] ** 2)), -.97, .97); L = len(y) / SR
             if i: top.append(np.zeros(int(.38 * SR), np.float32)); cur += .38
-            S.append([k, round(cur, 3), round(cur + L, 3)]); W += [[re.sub(r'^\W+|\W+$', '', q), round(cur + min(L, max(0, u - a / SR)), 3)] for q, u in w]; top.append(y); cur += L
+            S.append([k, round(cur, 3), round(cur + L, 3)]); W += [[re.sub(r'^\W+|\W+$', '', q), round(cur + min(L, max(0, u / h - a / SR)), 3)] for q, u in w]; top.append(y); cur += L
         y = np.concatenate(top).astype(np.float32); n = SR // 25; e = np.array([np.sqrt(np.mean(y[i:i + n] ** 2)) for i in range(0, len(y), n)]); yaz[id_] = y
         bilgi[id_] = {'d': round(len(y) / SR, 3), 's': S, 'w': W, 'z': [int(v) for v in np.clip((e / np.percentile(e, 95) - .08) / .92, 0, 1) * 99]}
     os.makedirs(f'{B}/ses/satirlar', exist_ok=True)

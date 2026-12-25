@@ -1,0 +1,564 @@
+[
+[
+"L01",
+[
+"N",
+"Merhaba çocuklar! Kuzey'in Masal Dünyası'na hoş geldiniz. Bu gece Kuzey'le birlikte, kaybolan bir gölgenin peşine düşeceğiz."
+]
+],
+[
+"L02",
+[
+"N",
+"Gece olmuştu. Kuzey yatağının üstünde oturuyor, gece lambasının ışığında elleriyle oynuyordu."
+]
+],
+[
+"L03",
+[
+"N",
+"İki elini birleştirdi, parmaklarını çırptı. Duvarda kocaman bir kuş uçtu!"
+],
+[
+"K",
+"Uç, uç, uç!"
+]
+],
+[
+"L04",
+[
+"N",
+"Sonra iki parmağını kaldırdı. Peki çocuklar, bu kim olabilir? İki uzun kulağı var!"
+]
+],
+[
+"L05",
+[
+"N",
+"Tavşan! Kuzey kıkır kıkır güldü. Duvardaki gölgesi de onunla birlikte güldü."
+]
+],
+[
+"L06",
+[
+"N",
+"Derken lamba bir göz kırptı, bir daha kırptı ve söndü. Oda karanlık oldu."
+]
+],
+[
+"L07",
+[
+"K",
+"Gölgem? Neredesin?"
+]
+],
+[
+"L08",
+[
+"N",
+"Kuzey elini salladı. Duvarda kimse el sallamadı."
+]
+],
+[
+"L09",
+[
+"N",
+"Tam o sırada, yastığının altındaki yıldız anahtarı pırıl pırıl parladı. Pencereye bir ışık kondu. Bu Pırıl'dı!"
+]
+],
+[
+"L10",
+[
+"P",
+"Kuzey, neden üzgünsün?"
+],
+[
+"K",
+"Gölgem gitti. Galiba karanlıktan korktu."
+]
+],
+[
+"L11",
+[
+"P",
+"Peki sen? Sen korktun mu?"
+],
+[
+"K",
+"Birazcık."
+]
+],
+[
+"L12",
+[
+"P",
+"Birazcık korkmak ayıp değil. Haydi, elimi tut, onu birlikte arayalım!"
+]
+],
+[
+"L13",
+[
+"N",
+"Kuzey anahtara dokundu. Oda mavi ve altın ışıklarla doldu. Bir anda kahraman oldu!"
+]
+],
+[
+"L14",
+[
+"N",
+"Şimşek scooter vınnn diye havalandı. Uyuyan kasabanın üstünden usulca geçtiler."
+]
+],
+[
+"L15",
+[
+"N",
+"Ormana vardılar. Ağaçlar yan yana uyuyordu. Kuzey yere baktı. Orada da gölgesi yoktu."
+]
+],
+[
+"L16",
+[
+"K",
+"Gölgeeem! Buradaysan ses ver!"
+]
+],
+[
+"L17",
+[
+"N",
+"Bir çıtırtı duyuldu. Çıt! Kuzey, Pırıl'ın elini sıkıca tuttu."
+]
+],
+[
+"L18",
+[
+"N",
+"Karanlığın içinde iki yuvarlak göz açıldı."
+]
+],
+[
+"L19",
+[
+"T",
+"Huu huu! Korkma evlat. Ben Baykuş Dede. Benim ormanım gece de aynı orman, sadece ışıkları kapalı."
+]
+],
+[
+"L20",
+[
+"N",
+"Kuzey derin bir nefes aldı. Haydi çocuklar, siz de alın. Burnumuzdan yavaşça alıyoruz... ağzımızdan yavaşça veriyoruz."
+]
+],
+[
+"L21",
+[
+"N",
+"Kuzey bir daha baktı. O korkunç kocaman şey, meğer bir çalıymış!"
+],
+[
+"K",
+"Merhaba çalı!"
+]
+],
+[
+"L22",
+[
+"K",
+"Baykuş Dede, benim gölgemi gördün mü?"
+],
+[
+"T",
+"Gölgeler ışığın arkadaşıdır evlat. Önce bir ışık bul."
+]
+],
+[
+"L23",
+[
+"N",
+"O anda otların arasında minicik bir ışık yandı, söndü. Yandı, söndü."
+]
+],
+[
+"L24",
+[
+"I",
+"Merhaba! Ben Işıl. Benim ışığım çok küçük, onunla bir işe yaramam ki."
+],
+[
+"K",
+"Bize tam da senin ışığın lazım!"
+]
+],
+[
+"L25",
+[
+"N",
+"Işıl parladı. Ve bakın ne oldu! Kuzey'in ayaklarının dibinde küçücük, solgun bir gölge belirdi."
+]
+],
+[
+"L26",
+[
+"O",
+"Kuzey! Buradayım!"
+],
+[
+"K",
+"Gölgem!"
+]
+],
+[
+"L27",
+[
+"N",
+"Ama Işıl'ın ışığı sönünce, gölge de yok oldu."
+],
+[
+"K",
+"Yine gitti!"
+]
+],
+[
+"L28",
+[
+"N",
+"Çocuklar, siz fark ettiniz mi? Işık yanınca gölge geldi, ışık sönünce gölge gitti."
+]
+],
+[
+"L29",
+[
+"K",
+"Yani gölgem kaçmadı! Işık olmadığı için onu göremedim!"
+],
+[
+"T",
+"Aferin evlat. İşte şimdi buldun."
+]
+],
+[
+"L30",
+[
+"N",
+"Işıl ormana doğru seslendi."
+],
+[
+"I",
+"Arkadaşlar! Birlikte parlayalım mı?"
+]
+],
+[
+"L31",
+[
+"N",
+"Haydi çocuklar, yanan ateşböceklerini birlikte sayalım!"
+]
+],
+[
+"S01",
+[
+"N",
+"Bir."
+]
+],
+[
+"S02",
+[
+"N",
+"İki."
+]
+],
+[
+"S03",
+[
+"N",
+"Üç."
+]
+],
+[
+"S04",
+[
+"N",
+"Dört."
+]
+],
+[
+"S05",
+[
+"N",
+"Beş."
+]
+],
+[
+"S06",
+[
+"N",
+"Altı."
+]
+],
+[
+"S07",
+[
+"N",
+"Yedi."
+]
+],
+[
+"S08",
+[
+"N",
+"Sekiz."
+]
+],
+[
+"S09",
+[
+"N",
+"Dokuz."
+]
+],
+[
+"S10",
+[
+"N",
+"On!"
+]
+],
+[
+"L32",
+[
+"N",
+"Orman ışıl ışıl oldu! Gölge ayağa kalktı, kollarını iki yana açtı."
+],
+[
+"O",
+"Oh, ne güzel! Şimdi dans edebilirim!"
+]
+],
+[
+"L33",
+[
+"I",
+"Demek küçük ışıklar bir araya gelince kocaman oluyormuş!"
+]
+],
+[
+"L34",
+[
+"K",
+"Peki gölge, sen nasıl oluyorsun?"
+]
+],
+[
+"L35",
+[
+"O",
+"Işık sana doğru koşar. Ama senin içinden geçemez. Arkanda ışığın varamadığı bir yer kalır. İşte o benim!"
+]
+],
+[
+"L36",
+[
+"N",
+"Kuzey ışığa yaklaştı. Gölgesi büyüdü, büyüdü, dev gibi oldu!"
+],
+[
+"K",
+"Hey, ben devim!"
+]
+],
+[
+"L37",
+[
+"N",
+"Sonra ışıktan uzaklaştı. Gölgesi küçüldü, küçüldü, eski boyuna döndü."
+]
+],
+[
+"L38",
+[
+"N",
+"Peki çocuklar, ışık önümüzdeyse gölgemiz nerede durur?"
+]
+],
+[
+"L39",
+[
+"N",
+"Arkamızda! Işık arkamızdaysa, gölgemiz önümüzden yürür."
+]
+],
+[
+"L40",
+[
+"N",
+"Baykuş Dede kanadını açtı, yerde kocaman bir kuş belirdi. Pırıl döndü, ama onun gölgesi hiç çıkmadı."
+]
+],
+[
+"L41",
+[
+"P",
+"Benim gölgem yok, çünkü ışığın kendisi benim!"
+]
+],
+[
+"L42",
+[
+"K",
+"Baykuş Dede, peki gece neden karanlık?"
+],
+[
+"T",
+"Yukarı gel de göstereyim."
+]
+],
+[
+"L43",
+[
+"N",
+"Hep birlikte yükseldiler. Daha yukarı, daha yukarı! Sonunda Dünya'yı kocaman, mavi bir top gibi gördüler."
+]
+],
+[
+"L44",
+[
+"N",
+"Topun bir yanına Güneş vuruyordu, orası gündüzdü. Öbür yanı ise karanlıktı."
+]
+],
+[
+"L45",
+[
+"K",
+"Dünya'nın da gölgesi var!"
+],
+[
+"T",
+"Evet evlat. Gece, Dünya'nın kendi gölgesidir. Dünya döner, sabah olur."
+]
+],
+[
+"L46",
+[
+"N",
+"Kuzey gülümsedi. Gece artık ona yabancı değildi."
+],
+[
+"K",
+"Demek gece, kocaman bir gölgeymiş. Ben gölgeleri severim!"
+]
+],
+[
+"L47",
+[
+"N",
+"Kuzey ateşböceklerine el salladı."
+],
+[
+"I",
+"Artık biliyorum. Benim ışığım küçük ama işe yarıyor!"
+]
+],
+[
+"L48",
+[
+"N",
+"Şimşek scooter gecenin içinden sessizce süzüldü. Kuzey odasına indi, kostümü yeniden lacivert pijama oldu."
+]
+],
+[
+"L49",
+[
+"N",
+"Oda yine karanlıktı. Ama bu sefer Kuzey korkmadı. Derin bir nefes aldı ve bekledi."
+]
+],
+[
+"L50",
+[
+"N",
+"Gözleri yavaş yavaş alıştı. Dolabını gördü, ayıcığını gördü. Her şey yerli yerindeydi."
+]
+],
+[
+"L51",
+[
+"N",
+"Kapı usulca açıldı. Babası elinde küçük bir fenerle geldi."
+],
+[
+"B",
+"Lamban sönmüş oğlum. Korktun mu?"
+],
+[
+"K",
+"Biraz korktum baba. Sonra gölgemi buldum."
+]
+],
+[
+"L52",
+[
+"N",
+"Babası feneri duvara tuttu. Duvarda biri büyük, biri küçük iki gölge belirdi. Babası sağ gözünü kırptı, eliyle okey işareti yaptı. Kuzey de aynısını yaptı."
+]
+],
+[
+"L53",
+[
+"N",
+"İki gölge birbirine sarıldı. Sonra babası Kuzey'i yatırdı, yorganını örttü."
+]
+],
+[
+"L54",
+[
+"N",
+"Haydi çocuklar, gözlerimizi kapatıp yolu bir kez daha gezelim."
+]
+],
+[
+"L55",
+[
+"N",
+"Işık geldi, gölge göründü."
+]
+],
+[
+"L56",
+[
+"N",
+"Işığa yaklaştık, gölge büyüdü."
+]
+],
+[
+"L57",
+[
+"N",
+"Işık söndü, gölge dinlenmeye gitti."
+]
+],
+[
+"L58",
+[
+"N",
+"Dünya döndü, gece oldu. Birazdan yine dönecek, sabah olacak."
+]
+],
+[
+"L59",
+[
+"N",
+"Yarın güneşli bir yerde yere bakın. Yanınızda biri varsa, ona el sallayın. O da size el sallayacak."
+]
+],
+[
+"L60",
+[
+"N",
+"İyi geceler Kuzey. O güç senin içinde, minicik yüreğinde. İyi geceler çocuklar."
+]
+]
+]

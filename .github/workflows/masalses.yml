@@ -10,9 +10,9 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests numpy && python masalses/seslendir.py masalses/b3 --yalniz-oku
+      - run: pip install -q requests numpy && python masalses/seslendir.py masalses/b4 --yalniz-oku
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - if: always()
         uses: actions/upload-artifact@v4
-        with: {name: sesler, path: masalses/b3/ses/ham, retention-days: 2}
+        with: {name: sesler, path: masalses/b4/ses/ham, retention-days: 2}
