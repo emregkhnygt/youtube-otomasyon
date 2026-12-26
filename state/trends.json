@@ -1,74 +1,64 @@
 {
-  "fetched_at": "2026-12-26T12:16:35Z",
+  "fetched_at": "2026-12-26T18:36:14Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "galatasaray - türk telekom",
+      "title": "wizards - trail blazers",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "aston villa - leeds united",
+      "title": "liverpool",
       "source": "google_trends",
-      "meta": "2000+"
+      "meta": "5000+"
     },
     {
-      "title": "ziraat kupası kura çekimi",
-      "source": "google_trends",
-      "meta": "10000+"
-    },
-    {
-      "title": "26 aralık",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "ankara elektrik kesintisi",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "nur kuyumculuk gölcük",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "is bankası emekli promosyonu",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "harry potter dizisi 1 bölüm",
-      "source": "google_trends",
-      "meta": "2000+"
-    },
-    {
-      "title": "banka",
+      "title": "rafael nadal",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "atlético madrid",
+      "title": "nadal",
       "source": "google_trends",
-      "meta": "2000+"
+      "meta": "200+"
     },
     {
-      "title": "Erdoğan’ın İzmir gündemi: Körfez’in altından metro, Çeşme’ye ücretsiz otoyol!",
+      "title": "rangers",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "harry potter felsefe taşı",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "güldür güldür oyuncuları",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "وضعیت هوای فردا",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "météo demain",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "погода завтра",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "Cumhurbaşkanı Erdoğan, İzmir Büyükşehir Belediyesi'ni ziyaret etti",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Reuters: Endonezya Türkiye'den S-400'leri alacağı yönündeki haberleri yalanladı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Son dakika... Uludağ'da 72 kişi mahsur kaldı: Kurtarma çalışmaları sürüyor",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Ev sahibine 875 bin TL hibe, kiracıya 125 bin TL destek verilecek: Sadece tek bir şehirde uygulanacak",
+      "title": "ALFASYSTEMS'e operasyon: Yasa dışı bahsin kasası yakalandı",
       "source": "google_news",
       "meta": ""
     },
@@ -78,27 +68,42 @@
       "meta": ""
     },
     {
-      "title": "Rekabet Kurumu'ndan 27 restorana 'fiyat' soruşturması: Burger King, Domino’s, Starbucks ve Simit Sarayı...",
+      "title": "Uludağ’da telesiyej arızası: Mahsur kalan 64 kişi kurtarıldı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Balkanlar'dan gelen soğuk hava vuracak: Birçok ilde sağanak ve fırtına bekleniyor! AKOM'dan İstanbul için yılbaşı uyarısı",
+      "title": "Murat Bakan, Cemil Tugay'ın iddialarını tek tek yanıtladı: “Savcılığa giden yazının altında imzanız var mı?”",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "ATAM Başkanı Prof. Dr. Ahmet Kılınç: Atatürk'ün niyeti Ankara'ya cuma günü ulaşmaktı, patlayan lastik bir gün geciktirdi",
+      "title": "Ankara'da yarın bazı yollar araç trafiğine kapatılacak, otobüs güzergahları değişecek",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İçişleri Bakanlığı duyurdu: Sergey Magin Antalya’da yakalandı",
+      "title": "13. Yargı Paketi'nde nafaka düzenlemesi iddiası: Alt sınır getirilecek",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "DİSK Başkanı Çerkezoğlu'ndan asgari ücrete tepki ve ortak mücadele çağrısı: 'Bu ücreti kabul etmiyoruz'",
+      "title": "Öğrencilerin anlattıkları kan dondurdu: Öğretmen sınıfa silah getirip tehdit etmiş!",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Reuters: Endonezya Türkiye'den S-400'leri alacağı yönündeki haberleri yalanladı",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "TÜGVA’nın ‘gösterisi’ için seferberlik: Okullara 1 Ocak yürüyüşü talimatı",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Uçuşlar kısıtlandı, savaş gemisi sınırda! Savaş hazırlıkları başladı: ABD'ye yeryüzündeki cehennem' uyarısı",
       "source": "google_news",
       "meta": ""
     },
@@ -108,7 +113,7 @@
       "meta": ""
     },
     {
-      "title": "ABD'den çifte kıskaç! Uçuş rotaları değişti, savaş gemisi sınırda",
+      "title": "Baltık Denizi’nde Rus keşif uçağı alarmı: Polonya savaş uçakları havalandı",
       "source": "google_news",
       "meta": ""
     },
@@ -118,39 +123,34 @@
       "meta": ""
     },
     {
-      "title": "Finlandiya: Düşürülen nesne Rus seyir füzesi",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
       "title": "Çeyrek, gram ve yarım altın fiyatları bugün ne kadar? (26 Aralık 2026 güncel altın satış fiyatları)",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "XHamster",
-      "source": "wikipedia",
-      "meta": "4.875 görüntülenme"
-    },
-    {
       "title": "Güneşli Günler",
       "source": "wikipedia",
-      "meta": "4.203 görüntülenme"
+      "meta": "7.617 görüntülenme"
     },
     {
-      "title": "TUSAŞ Kaan",
+      "title": "Clint Eastwood",
       "source": "wikipedia",
-      "meta": "3.693 görüntülenme"
+      "meta": "5.037 görüntülenme"
     },
     {
-      "title": "Noel",
+      "title": "Olgun Şimşek",
       "source": "wikipedia",
-      "meta": "3.344 görüntülenme"
+      "meta": "4.652 görüntülenme"
     },
     {
-      "title": "Bir sonraki Türkiye genel seçimleri",
+      "title": "XHamster",
       "source": "wikipedia",
-      "meta": "3.322 görüntülenme"
+      "meta": "4.388 görüntülenme"
+    },
+    {
+      "title": "Burçin Orhon",
+      "source": "wikipedia",
+      "meta": "4.138 görüntülenme"
     }
   ]
 }
