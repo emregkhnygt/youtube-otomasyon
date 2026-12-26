@@ -1,129 +1,129 @@
 {
-  "fetched_at": "2026-12-26T05:52:49Z",
+  "fetched_at": "2026-12-26T12:16:35Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "alanya hava durumu",
+      "title": "galatasaray - türk telekom",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "tesla",
+      "title": "aston villa - leeds united",
+      "source": "google_trends",
+      "meta": "2000+"
+    },
+    {
+      "title": "ziraat kupası kura çekimi",
+      "source": "google_trends",
+      "meta": "10000+"
+    },
+    {
+      "title": "26 aralık",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "van hava durumu",
+      "title": "ankara elektrik kesintisi",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "nur kuyumculuk gölcük",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "is bankası emekli promosyonu",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "jhon durán",
+      "title": "harry potter dizisi 1 bölüm",
       "source": "google_trends",
-      "meta": "100+"
+      "meta": "2000+"
     },
     {
-      "title": "giresun hava durumu",
+      "title": "banka",
       "source": "google_trends",
-      "meta": "100+"
+      "meta": "500+"
     },
     {
-      "title": "anayasa mahkemesi",
+      "title": "atlético madrid",
       "source": "google_trends",
-      "meta": "100+"
+      "meta": "2000+"
     },
     {
-      "title": "wetter",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "hava durumu konya",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "fındık",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "danilo",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "Şu İsrail meselesini yeniden konuşalım",
+      "title": "Erdoğan’ın İzmir gündemi: Körfez’in altından metro, Çeşme’ye ücretsiz otoyol!",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Resmi Gazete'de yayımlandı: 11 kuruluş ve 9 kişinin mal varlıkları donduruldu",
+      "title": "Reuters: Endonezya Türkiye'den S-400'leri alacağı yönündeki haberleri yalanladı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Akın Gürlek'in 'İmamoğlu' rahatsızlığı: 'Bizi kimse koltuğumuzdan alamaz'",
+      "title": "Son dakika... Uludağ'da 72 kişi mahsur kaldı: Kurtarma çalışmaları sürüyor",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Özgür Erdursun emeklinin refah payını hesapladı: Kim, ne kadar ilave zam alacak?",
+      "title": "Ev sahibine 875 bin TL hibe, kiracıya 125 bin TL destek verilecek: Sadece tek bir şehirde uygulanacak",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Peş peşe gelen istifaların ardından Erbakan sessizliğini bozdu!",
+      "title": "Emekli maaşlarında yeni hesap! 65 yaş ve prim günü detayı ortaya çıktı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "S-400'lerin Endonezya'ya transferi başladı",
+      "title": "Rekabet Kurumu'ndan 27 restorana 'fiyat' soruşturması: Burger King, Domino’s, Starbucks ve Simit Sarayı...",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İzmir'de kentsel dönüşüm için hibe ve kredi desteği kararı",
+      "title": "Balkanlar'dan gelen soğuk hava vuracak: Birçok ilde sağanak ve fırtına bekleniyor! AKOM'dan İstanbul için yılbaşı uyarısı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "KAAN’a TÜBİTAK imzası... Bakan Kacır'dan projedeki tüm paydaşlara tebrik",
+      "title": "ATAM Başkanı Prof. Dr. Ahmet Kılınç: Atatürk'ün niyeti Ankara'ya cuma günü ulaşmaktı, patlayan lastik bir gün geciktirdi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "ekonomim.com açıklıyor: Seçilemeyen Yönetim Kurulu üyeleri TOBB seçimlerini öne çekti",
+      "title": "İçişleri Bakanlığı duyurdu: Sergey Magin Antalya’da yakalandı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "2027 asgari ücret kararı Resmi Gazete'de",
+      "title": "DİSK Başkanı Çerkezoğlu'ndan asgari ücrete tepki ve ortak mücadele çağrısı: 'Bu ücreti kabul etmiyoruz'",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Hazımsızlığın böylesi! Güney Kıbrıs'ta Türkçe selam krizi: Ortalık karıştı",
+      "title": "Noel ateşkesi bitti! Rusya 1 saat sonra füze yağdırdı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Yemen ‘acil müdahale çağrısı’ yaptı",
+      "title": "ABD'den çifte kıskaç! Uçuş rotaları değişti, savaş gemisi sınırda",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Zelenskiy'den Putin'e açık çağrı: Biz hazırız",
+      "title": "Saida Mirziyoyeva Kabe'ye konvoyla geldi... Polis eşliğinde ibadetini yaptı, 5 kamerayla klip çektirdi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "ABD Başkanı Trump: \"İlerleyen zamanda Küba'ya ne olacağını göreceğiz\"",
+      "title": "Finlandiya: Düşürülen nesne Rus seyir füzesi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Çin'den ABD'nin çip kısıtlamalarına misilleme uyarısı",
+      "title": "Çeyrek, gram ve yarım altın fiyatları bugün ne kadar? (26 Aralık 2026 güncel altın satış fiyatları)",
       "source": "google_news",
       "meta": ""
     },
