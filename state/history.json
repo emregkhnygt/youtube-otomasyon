@@ -8,7 +8,8 @@
     "Gram altın fiyatı yükselirken insanlar neden fiziksel altına hücum ediyor?",
     "Altın fiyatlarındaki dalgalanmalar insan beyninde hangi tepkileri tetikler?",
     "Uzayda ses neden duyulmaz?",
-    "S-400 hava savunma sistemleri başka bir ülkeye nasıl satılır?"
+    "S-400 hava savunma sistemleri başka bir ülkeye nasıl satılır?",
+    "Beyninin %90'ını kullanmadığın efsanesi nereden çıktı?"
   ],
   "videos": [
     {
@@ -371,6 +372,54 @@
       "drive_link": "https://drive.google.com/file/d/1ZB_5fyicPJEa4YMJlMQxSbyDin7jVV1i/view?usp=drivesdk",
       "archive_path": "state/archive/20261225-055946-short.json",
       "created_at": "2026-12-25T06:15:26.260726+00:00"
+    },
+    {
+      "type": "short",
+      "mode": "realistic",
+      "topic": "Beyninin %90'ını kullanmadığın efsanesi nereden çıktı?",
+      "topic_source": "queue",
+      "topic_angle": null,
+      "trend_ref": null,
+      "title": "Beynimizin Yüzde 10'unu mu Kullanıyoruz? Gerçek Ne?",
+      "video_id": "xj6f_i11NXU",
+      "url": "https://youtu.be/xj6f_i11NXU",
+      "publish_at_utc": "2026-12-26T09:30:00.000Z",
+      "duration_seconds": 51.9,
+      "scenes": 6,
+      "dry_run": false,
+      "sources_count": 5,
+      "evidence_count": 3,
+      "sources": [
+        {
+          "title": "Ten-percent-of-the-brain myth",
+          "url": "https://en.wikipedia.org/wiki/Ten-percent-of-the-brain_myth",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Human brain",
+          "url": "https://en.wikipedia.org/wiki/Human_brain",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Nöropsikoloji",
+          "url": "https://tr.wikipedia.org/wiki/N%C3%B6ropsikoloji",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Neurology",
+          "url": "https://en.wikipedia.org/wiki/Neurology",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "William James",
+          "url": "https://en.wikipedia.org/wiki/William_James",
+          "publisher": "Wikipedia"
+        }
+      ],
+      "story": null,
+      "drive_link": "https://drive.google.com/file/d/1wFtqgfXRSO0AHZGVtUbUMa0p_0Fg-c3m/view?usp=drivesdk",
+      "archive_path": "state/archive/20261226-055247-short.json",
+      "created_at": "2026-12-26T06:07:47.900775+00:00"
     }
   ],
   "uploads": [
@@ -387,6 +436,13 @@
       "publish_at_utc": "2026-12-25T09:30:00.000Z",
       "topic": "S-400 hava savunma sistemleri başka bir ülkeye nasıl satılır?",
       "created_at": "2026-12-25T06:15:19.823383+00:00"
+    },
+    {
+      "type": "short",
+      "video_id": "xj6f_i11NXU",
+      "publish_at_utc": "2026-12-26T09:30:00.000Z",
+      "topic": "Beyninin %90'ını kullanmadığın efsanesi nereden çıktı?",
+      "created_at": "2026-12-26T06:07:44.313531+00:00"
     }
   ]
 }

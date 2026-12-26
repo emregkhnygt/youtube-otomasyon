@@ -1,0 +1,289 @@
+{
+  "generated_at": "2026-12-26T06:07:44.314464+00:00",
+  "kind": "short",
+  "mode": "realistic",
+  "topic": "Beyninin %90'ını kullanmadığın efsanesi nereden çıktı?",
+  "topic_source": "queue",
+  "topic_angle": null,
+  "trend_ref": "",
+  "title": "Beynimizin Yüzde 10'unu mu Kullanıyoruz? Gerçek Ne?",
+  "description": "Beynimizin sadece yüzde 10'unu kullandığımız iddiasının arkasındaki tarihi yanlış anlaşılmaları ve bilimsel gerçekleri keşfedin.\n\nKanıtlar:\n1. Beynimizin yüzde 10'unu kullandığımız efsanesi 1936 yılında basılan bir kitabın önsözüyle popülerleşti: Lowell Thomas, Dale Carnegie'nin 1936 tarihli kitabının önsözünde William James'in ortalama bir insanın zihinsel kapasitesinin yalnızca yüzde 10'unu geliştirdiğini söylediğini yazmıştır. (Kaynak: Ten-percent-of-the-brain myth)\n2. İnsan beyni vücut ağırlığının yüzde 2'si kadardır ancak enerjinin yüzde 20'sini harcar: Yetişkin bir insan beyni vücut ağırlığının yaklaşık yüzde 2'sini oluşturur ancak vücut enerjisinin yüzde 20'sine kadarını tüketir. (Kaynak: Ten-percent-of-the-brain myth)\n3. Bir gün içinde beynin yüzde 100'ü kullanılır ve beyinde 86 milyar nöron vardır: Mayo Clinic nöroloğu John Henley gün içinde beynin yüzde 100'ünün kullanıldığını belirtmektedir; ayrıca yetişkin insan beyni yaklaşık 86 milyar nöron içerir. (Kaynak: Human brain)\n\nKaynakça:\n1. Ten-percent-of-the-brain myth (Wikipedia): https://en.wikipedia.org/wiki/Ten-percent-of-the-brain_myth\n2. Human brain (Wikipedia): https://en.wikipedia.org/wiki/Human_brain\n3. Nöropsikoloji (Wikipedia): https://tr.wikipedia.org/wiki/N%C3%B6ropsikoloji\n4. Neurology (Wikipedia): https://en.wikipedia.org/wiki/Neurology\n5. William James (Wikipedia): https://en.wikipedia.org/wiki/William_James\n\n#nörobilim #beyin #shorts #bilimselgerçekler #bilgi #keşfet #ilginçbilgiler #merak",
+  "tags": [
+    "beyin",
+    "nörobilim",
+    "yüzde 10 efsanesi",
+    "nöron",
+    "biyoloji",
+    "bilim",
+    "psikoloji",
+    "william james",
+    "vücut enerjisi",
+    "mayo clinic",
+    "insan beyni",
+    "efsaneler",
+    "bilimselgerçekler",
+    "bilgi",
+    "keşfet",
+    "ilginçbilgiler"
+  ],
+  "hashtags": [
+    "#nörobilim",
+    "#beyin",
+    "#shorts",
+    "#bilimselgerçekler",
+    "#bilgi",
+    "#keşfet",
+    "#ilginçbilgiler",
+    "#merak"
+  ],
+  "publish_at_utc": "2026-12-26T09:30:00.000Z",
+  "video_id": "xj6f_i11NXU",
+  "duration_seconds": 51.9,
+  "scenes": [
+    {
+      "narration": "Beyninin sadece yüzde 10'unu kullandığın bilgisi tam bir şehir efsanesi. Peki bu büyük yalan nereden çıktı?",
+      "visual_prompt": "A brightly lit realistic anatomical brain model sitting on a wooden desk in a modern research laboratory.",
+      "visual_type": "image",
+      "text_overlay": "BÜYÜK YALAN",
+      "stock_query": "",
+      "source_note": "Kaynak: Ten-percent-of-the-brain myth",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "Beyninin sadece",
+          "query": "brain anatomy model",
+          "prompt": "A close up photo of a detailed medical brain model on a clean desk under bright laboratory light.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "card",
+          "cue": "yüzde 10'unu",
+          "query": "",
+          "prompt": "",
+          "card": "%10",
+          "card_sub": "Efsaneleşen yanlış oran"
+        },
+        {
+          "type": "image",
+          "cue": "Peki bu",
+          "query": "brain research lab",
+          "prompt": "A bright medium shot of a scientist pointing at a brain diagram illuminated on a glass screen.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "Her şey 1936 yılında basılan bir kitabın önsözüyle başladı. Amerikalı yazar Lowell Thomas Harvardlı bir profesörün sözünü yanlış aktardı.",
+      "visual_prompt": "An open vintage hardcover book from the 1930s resting on a mahogany desk near a warm desk lamp.",
+      "visual_type": "image",
+      "text_overlay": "1936 KİŞİSEL GELİŞİM",
+      "stock_query": "",
+      "source_note": "Kaynak: Ten-percent-of-the-brain myth",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "Her şey",
+          "query": "vintage hardcover book",
+          "prompt": "A detailed close up photograph of an authentic vintage 1930s hardcover book sitting on a library table.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "card",
+          "cue": "1936 yılında",
+          "query": "",
+          "prompt": "",
+          "card": "1936",
+          "card_sub": "Yanlış alıntının yapıldığı yıl"
+        },
+        {
+          "type": "image",
+          "cue": "Amerikalı yazar",
+          "query": "1930s author typewriter",
+          "prompt": "A 1930s male writer sitting at a typewriter in a sunlit room writing on white paper.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "Zaten 1929 yılındaki bir almanakta insanın başarabileceklerinin sınırı yoktur yazıyordu. İnsanlar bu cümleyi zihinlerinde gizli güçler var diye yorumladı.",
+      "visual_prompt": "An open antique printed almanac book on an old wooden table lit by soft morning sunlight.",
+      "visual_type": "image",
+      "text_overlay": "GİZLİ GÜÇ EFSANESİ",
+      "stock_query": "",
+      "source_note": "Kaynak: Ten-percent-of-the-brain myth",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "Zaten 1929",
+          "query": "antique almanac book",
+          "prompt": "A close up photo of an antique printed book page with vintage typography lying open on a desk.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "image",
+          "cue": "İnsanlar bu",
+          "query": "person thinking library",
+          "prompt": "A wide shot of a person sitting in contemplation in a bright sunlit library surrounded by books.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "Oysa bu organ yetişkin bir insanda ortalama 1.4 kilogram ağırlığındadır. Yani vücut ağırlığının sadece yüzde 2 kadarıdır.",
+      "visual_prompt": "A human brain model resting on a precise medical weight scale in a bright modern medical facility.",
+      "visual_type": "image",
+      "text_overlay": "FİZİKSEL AĞIRLIK",
+      "stock_query": "",
+      "source_note": "Kaynak: Human brain",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "Oysa bu",
+          "query": "brain weight scale",
+          "prompt": "A bright photography shot of a human brain model sitting on a digital medical scale in a laboratory.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "card",
+          "cue": "yüzde 2",
+          "query": "",
+          "prompt": "",
+          "card": "%2",
+          "card_sub": "Vücut ağırlığına oranı"
+        }
+      ]
+    },
+    {
+      "narration": "Küçüktür ama vücuttaki toplam enerjinin yüzde 20 kadarını tek başına harcar. İçinde yaklaşık 86 milyar nöron taşır.",
+      "visual_prompt": "A high-tech biological visual depicting dynamic neural activity and glowing synapse connections inside a brain model.",
+      "visual_type": "image",
+      "text_overlay": "86 MİLYAR NÖRON",
+      "stock_query": "",
+      "source_note": "Kaynak: Ten-percent-of-the-brain myth",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "Küçüktür ama",
+          "query": "human brain energy",
+          "prompt": "A bright medical visualization of energy pathways connecting to a human brain in vibrant lighting.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "card",
+          "cue": "yüzde 20",
+          "query": "",
+          "prompt": "",
+          "card": "%20",
+          "card_sub": "Tüketilen enerji miktarı"
+        },
+        {
+          "type": "photo",
+          "cue": "İçinde tam",
+          "query": "brain neurons microscope",
+          "prompt": "A detailed microscopic view of blue biological neurons and glowing synapse signals under microscope view.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "Klinik araştırmalar gün içinde beyninin yüzde 100'ünü mutlaka kullandığını kanıtlıyor. Hasar gören yer anında işlevini kaybediyor.",
+      "visual_prompt": "A doctor in a modern medical clinic reviewing high resolution digital brain scans showing active brain regions.",
+      "visual_type": "image",
+      "text_overlay": "KESİNTİSİZ ÇALIŞMA",
+      "stock_query": "",
+      "source_note": "Kaynak: Ten-percent-of-the-brain myth",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "Klinik araştırmalar",
+          "query": "neurologist brain scan",
+          "prompt": "A doctor in a white lab coat studying colorful digital brain scan monitors in a bright hospital room.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "card",
+          "cue": "yüzde 100'ünü",
+          "query": "",
+          "prompt": "",
+          "card": "%100",
+          "card_sub": "Günlük kullanılan kapasite"
+        },
+        {
+          "type": "image",
+          "cue": "Hasar gören",
+          "query": "medical display brain scan",
+          "prompt": "A close up view of a digital medical screen displaying highlighted brain regions in a bright medical bay.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ten-percent-of-the-brain myth",
+      "url": "https://en.wikipedia.org/wiki/Ten-percent-of-the-brain_myth",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Human brain",
+      "url": "https://en.wikipedia.org/wiki/Human_brain",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Nöropsikoloji",
+      "url": "https://tr.wikipedia.org/wiki/N%C3%B6ropsikoloji",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Neurology",
+      "url": "https://en.wikipedia.org/wiki/Neurology",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "William James",
+      "url": "https://en.wikipedia.org/wiki/William_James",
+      "publisher": "Wikipedia"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Beynimizin yüzde 10'unu kullandığımız efsanesi 1936 yılında basılan bir kitabın önsözüyle popülerleşti.",
+      "proof": "Lowell Thomas, Dale Carnegie'nin 1936 tarihli kitabının önsözünde William James'in ortalama bir insanın zihinsel kapasitesinin yalnızca yüzde 10'unu geliştirdiğini söylediğini yazmıştır.",
+      "source": "Ten-percent-of-the-brain myth",
+      "source_url": "https://en.wikipedia.org/wiki/Ten-percent-of-the-brain_myth"
+    },
+    {
+      "claim": "İnsan beyni vücut ağırlığının yüzde 2'si kadardır ancak enerjinin yüzde 20'sini harcar.",
+      "proof": "Yetişkin bir insan beyni vücut ağırlığının yaklaşık yüzde 2'sini oluşturur ancak vücut enerjisinin yüzde 20'sine kadarını tüketir.",
+      "source": "Ten-percent-of-the-brain myth",
+      "source_url": "https://en.wikipedia.org/wiki/Ten-percent-of-the-brain_myth"
+    },
+    {
+      "claim": "Bir gün içinde beynin yüzde 100'ü kullanılır ve beyinde 86 milyar nöron vardır.",
+      "proof": "Mayo Clinic nöroloğu John Henley gün içinde beynin yüzde 100'ünün kullanıldığını belirtmektedir; ayrıca yetişkin insan beyni yaklaşık 86 milyar nöron içerir.",
+      "source": "Human brain",
+      "source_url": "https://en.wikipedia.org/wiki/Human_brain"
+    }
+  ],
+  "story": null,
+  "story_series_id": null,
+  "directive": null,
+  "drive": {
+    "folder_id": "14LyHWwwnTZqnyY16D7SvCwdVCKPi41kH",
+    "video_id": "1wFtqgfXRSO0AHZGVtUbUMa0p_0Fg-c3m",
+    "link": "https://drive.google.com/file/d/1wFtqgfXRSO0AHZGVtUbUMa0p_0Fg-c3m/view?usp=drivesdk",
+    "thumb_id": "1dt9KUMd-0KYGmyH5fZ-v-6g2fpVz6W8C",
+    "script_id": "1UAzpSW09x2eBJonO7due7WqmWDPYyH6S"
+  }
+}

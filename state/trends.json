@@ -1,56 +1,81 @@
 {
-  "fetched_at": "2026-12-25T19:31:49Z",
+  "fetched_at": "2026-12-26T05:52:49Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "paraguay",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "arjantin",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "şili",
+      "title": "alanya hava durumu",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "istanbul boğazı",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "tele1",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "devlet personel alımı",
-      "source": "google_trends",
-      "meta": "2000+"
-    },
-    {
-      "title": "jade chan",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "arda ünyay",
+      "title": "tesla",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "gravenberch",
+      "title": "van hava durumu",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "jhon durán",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "cliff booth",
+      "title": "giresun hava durumu",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "anayasa mahkemesi",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "wetter",
       "source": "google_trends",
       "meta": "200+"
+    },
+    {
+      "title": "hava durumu konya",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "fındık",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "danilo",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "Şu İsrail meselesini yeniden konuşalım",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Resmi Gazete'de yayımlandı: 11 kuruluş ve 9 kişinin mal varlıkları donduruldu",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Akın Gürlek'in 'İmamoğlu' rahatsızlığı: 'Bizi kimse koltuğumuzdan alamaz'",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Özgür Erdursun emeklinin refah payını hesapladı: Kim, ne kadar ilave zam alacak?",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Peş peşe gelen istifaların ardından Erbakan sessizliğini bozdu!",
+      "source": "google_news",
+      "meta": ""
     },
     {
       "title": "S-400'lerin Endonezya'ya transferi başladı",
@@ -58,32 +83,12 @@
       "meta": ""
     },
     {
-      "title": "Mehmet Şimşek'ten emekli maaşı açıklaması: \"Ailemde de emekliler var\"",
+      "title": "İzmir'de kentsel dönüşüm için hibe ve kredi desteği kararı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İBB Soruşturması: 19 kişiye tutuklama talebi",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "İmamoğlu'nun 'diploma' davası ertelendi... 'Mutabakat içinde rekabet' sözlerine sert tepki: 'Recep Tayyip Kılıçdaroğlu'nu tebrik ederim!'",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Gök Vatan’da milli gurur: KAAN 1 ilk uçuşunu başarıyla gerçekleştirdi",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Yıllar sonra ilk! Erdoğan'ın İzmir programındaki o detay dikkat çekti",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "300 milyon lirayı Türkiye'de aklayacaklardı! Interpol'ün aradığı çete lideri İstanbul'da yakalandı",
+      "title": "KAAN’a TÜBİTAK imzası... Bakan Kacır'dan projedeki tüm paydaşlara tebrik",
       "source": "google_news",
       "meta": ""
     },
@@ -93,64 +98,59 @@
       "meta": ""
     },
     {
-      "title": "Mansur Yavaş: 'Parti değişikliği söz konusu değil'",
+      "title": "2027 asgari ücret kararı Resmi Gazete'de",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Semicenk Gazze’nin yarım kalan hayalleri için söyledi",
+      "title": "Hazımsızlığın böylesi! Güney Kıbrıs'ta Türkçe selam krizi: Ortalık karıştı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Çin’den ABD’ye Küba uyarısı: Trump saldırı için gelecek haftaya işaret etmişti",
+      "title": "Yemen ‘acil müdahale çağrısı’ yaptı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "2026’da karbon emisyonlarında beklenmedik düşüş",
+      "title": "Zelenskiy'den Putin'e açık çağrı: Biz hazırız",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Finlandiya: Düşürülen nesne Rus seyir füzesi",
+      "title": "ABD Başkanı Trump: \"İlerleyen zamanda Küba'ya ne olacağını göreceğiz\"",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Alışveriş merkezinde para yağmuru! Dolarları kapmak için yarıştılar",
+      "title": "Çin'den ABD'nin çip kısıtlamalarına misilleme uyarısı",
       "source": "google_news",
       "meta": ""
-    },
-    {
-      "title": "Altın fiyatlarında yükseliş sürüyor: Gram, çeyrek ve Cumhuriyet altını bugün ne kadar oldu? Güncel altın fiyatları 25 Aralık 2026 Cuma...",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Güneşli Günler",
-      "source": "wikipedia",
-      "meta": "7.617 görüntülenme"
-    },
-    {
-      "title": "Clint Eastwood",
-      "source": "wikipedia",
-      "meta": "5.037 görüntülenme"
-    },
-    {
-      "title": "Olgun Şimşek",
-      "source": "wikipedia",
-      "meta": "4.652 görüntülenme"
     },
     {
       "title": "XHamster",
       "source": "wikipedia",
-      "meta": "4.388 görüntülenme"
+      "meta": "4.875 görüntülenme"
     },
     {
-      "title": "Burçin Orhon",
+      "title": "Güneşli Günler",
       "source": "wikipedia",
-      "meta": "4.138 görüntülenme"
+      "meta": "4.203 görüntülenme"
+    },
+    {
+      "title": "TUSAŞ Kaan",
+      "source": "wikipedia",
+      "meta": "3.693 görüntülenme"
+    },
+    {
+      "title": "Noel",
+      "source": "wikipedia",
+      "meta": "3.344 görüntülenme"
+    },
+    {
+      "title": "Bir sonraki Türkiye genel seçimleri",
+      "source": "wikipedia",
+      "meta": "3.322 görüntülenme"
     }
   ]
 }
