@@ -1,131 +1,156 @@
 {
-  "fetched_at": "2026-12-27T05:44:12Z",
+  "fetched_at": "2026-12-27T12:31:14Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "memur zammı 2027",
+      "title": "hearts - hibernian",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "clippers - grizzlies",
+      "title": "ikindi namazı",
+      "source": "google_trends",
+      "meta": "5000+"
+    },
+    {
+      "title": "scott mctominay",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "mersin",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "sergej jakirović",
+      "title": "jordan loyd",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "corona virüsü",
+      "title": "para birimi",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "çılgın sayısal loto çekilişi",
+      "title": "salgın mı var",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "faiz oranı",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "yunanistan",
       "source": "google_trends",
       "meta": "2000+"
     },
     {
-      "title": "ممثل",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "météo",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "meteoroloji",
+      "title": "stephen bitok",
       "source": "google_trends",
       "meta": "1000+"
     },
     {
-      "title": "türk hava yolları",
+      "title": "bjk transfer",
       "source": "google_trends",
-      "meta": "200+"
+      "meta": "500+"
     },
     {
-      "title": "Saldırı konuşulurken ABD'den 'Küba yalnızlaştı' videosu",
+      "title": "Küba'ya müdahale kapıda: Trump'tan dikkat çeken hamle",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Erdoğan’ın İzmir mitingi: 40 noktadan servis, yarım meydan",
+      "title": "Peş peşe depremlerle sarsılan Muradiye, “Genel Hayata Etkili Afet Bölgesi” ilan edildi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Dolandırıcıların yeni ortağı yapay zekâ: Yüzünüze sesinize güvenmeyin",
+      "title": "Antalya'yı sağanak vurdu: Yollar şelaleye döndü, araçlar suya gömüldü",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Cumhurbaşkanı Erdoğan: Yarısı Bizden kampanyamızı İzmir'de de başlatıyoruz",
+      "title": "5 milyon kişi tapuya koştu. 2B arazilerinde engel kalktı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Eisenkot hükümetini protesto eden aşırı sağcılar İsrail polisiyle çatıştı",
+      "title": "Son dakika: MHP Genel Başkanı Devlet Bahçeli'den \"Barış 2027\" mesajı | Son dakika haberleri",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Kılıçdaroğlu siyaseti bırakacağı tarihi açıkladı",
+      "title": "Kesenin ağzı açıldı... Cumhurbaşkanı Erdoğan'ın ziyareti öncesi müjde geldi: 1 milyon 750 bin TL verilecek! 12 ay faizsiz, 120 ay vade...",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "1+1 eve 60 bin liralık su faturası şoku: 'Hamam mı işletiyorum?'",
+      "title": "Âkif’ten bize ne kaldı?",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Çapa Tıp Fakültesi'nde gizli kamera skandalı! Sapık iş arkadaşı çıktı",
+      "title": "CHP Lideri Kılıçdaroğlu: “CHP’ye dönüş kriteri kirlenmemiş olmak, Nuri Aslan’in gerekçesi makul”",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Okuldaki taciz iddiasında baskı yapan müdüre de soruşturma açıldı",
+      "title": "AKOM açıkladı: İstanbul'da yılbaşında hava nasıl olacak?",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "SOL Parti'den Ankara'da asgari ücret eylemi: \"Yoksulluk işçiye, kâr patrona; fedakârlık emekçiye, ayrıcalık sermayeye\"",
+      "title": "Kayseri'de gözler bugün inecek 2 uçağa çevrildi!",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Ünlü rapçinin konserinde izdiham: 10 kişi hayatını kaybetti",
+      "title": "İran Cumhurbaşkanı: \"Füze ve İHA üretiminin kesintisiz sürmesini sağlayacak şekilde planlama yaptık\"",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Ateşkes bitti! Rusya füze yağdırdı",
+      "title": "Husiler: Suudi Arabistan, Sana'daki Cumhurbaşkanlığı Sarayı'nı hedef aldı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İran destekli Husiler, Riyad'a hava saldırısı düzenledi: 2 kişi hayatını kaybetti, 24 yaralı",
+      "title": "Sırbistan'da cumhurbaşkanlığı yarışı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Görüntüleri tepki çekmişti! Özbekistan Cumhurbaşkanı'nın kızı Kabe'nin içine girmiş",
+      "title": "İsrail basını yazdı: Yeni hükümet katliam için tarih verdi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Çeyrek, gram ve yarım altın fiyatları bugün ne kadar? (26 Aralık 2026 güncel altın satış fiyatları)",
+      "title": "Çin'de ödeme kuruluşlarına yapay zeka destekli siber saldırı",
       "source": "google_news",
       "meta": ""
+    },
+    {
+      "title": "Nene Hatun",
+      "source": "wikipedia",
+      "meta": "10.727 görüntülenme"
+    },
+    {
+      "title": "Pakize Barışta",
+      "source": "wikipedia",
+      "meta": "8.495 görüntülenme"
+    },
+    {
+      "title": "XHamster",
+      "source": "wikipedia",
+      "meta": "5.385 görüntülenme"
+    },
+    {
+      "title": "Güneşli Günler",
+      "source": "wikipedia",
+      "meta": "3.698 görüntülenme"
+    },
+    {
+      "title": "Bir sonraki Türkiye genel seçimleri",
+      "source": "wikipedia",
+      "meta": "3.533 görüntülenme"
     }
   ]
 }
