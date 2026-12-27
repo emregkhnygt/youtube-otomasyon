@@ -1,124 +1,124 @@
 {
-  "fetched_at": "2026-12-26T18:36:14Z",
+  "fetched_at": "2026-12-27T05:44:12Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "wizards - trail blazers",
+      "title": "memur zammı 2027",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "liverpool",
+      "title": "clippers - grizzlies",
       "source": "google_trends",
-      "meta": "5000+"
+      "meta": "100+"
     },
     {
-      "title": "rafael nadal",
+      "title": "mersin",
       "source": "google_trends",
-      "meta": "500+"
+      "meta": "100+"
     },
     {
-      "title": "nadal",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "rangers",
+      "title": "sergej jakirović",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "harry potter felsefe taşı",
+      "title": "corona virüsü",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "çılgın sayısal loto çekilişi",
+      "source": "google_trends",
+      "meta": "2000+"
+    },
+    {
+      "title": "ممثل",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "météo",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "meteoroloji",
       "source": "google_trends",
       "meta": "1000+"
     },
     {
-      "title": "güldür güldür oyuncuları",
+      "title": "türk hava yolları",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "وضعیت هوای فردا",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "météo demain",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "погода завтра",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "Cumhurbaşkanı Erdoğan, İzmir Büyükşehir Belediyesi'ni ziyaret etti",
+      "title": "Saldırı konuşulurken ABD'den 'Küba yalnızlaştı' videosu",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "ALFASYSTEMS'e operasyon: Yasa dışı bahsin kasası yakalandı",
+      "title": "Erdoğan’ın İzmir mitingi: 40 noktadan servis, yarım meydan",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Emekli maaşlarında yeni hesap! 65 yaş ve prim günü detayı ortaya çıktı",
+      "title": "Dolandırıcıların yeni ortağı yapay zekâ: Yüzünüze sesinize güvenmeyin",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Uludağ’da telesiyej arızası: Mahsur kalan 64 kişi kurtarıldı",
+      "title": "Cumhurbaşkanı Erdoğan: Yarısı Bizden kampanyamızı İzmir'de de başlatıyoruz",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Murat Bakan, Cemil Tugay'ın iddialarını tek tek yanıtladı: “Savcılığa giden yazının altında imzanız var mı?”",
+      "title": "Eisenkot hükümetini protesto eden aşırı sağcılar İsrail polisiyle çatıştı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Ankara'da yarın bazı yollar araç trafiğine kapatılacak, otobüs güzergahları değişecek",
+      "title": "Kılıçdaroğlu siyaseti bırakacağı tarihi açıkladı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "13. Yargı Paketi'nde nafaka düzenlemesi iddiası: Alt sınır getirilecek",
+      "title": "1+1 eve 60 bin liralık su faturası şoku: 'Hamam mı işletiyorum?'",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Öğrencilerin anlattıkları kan dondurdu: Öğretmen sınıfa silah getirip tehdit etmiş!",
+      "title": "Çapa Tıp Fakültesi'nde gizli kamera skandalı! Sapık iş arkadaşı çıktı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Reuters: Endonezya Türkiye'den S-400'leri alacağı yönündeki haberleri yalanladı",
+      "title": "Okuldaki taciz iddiasında baskı yapan müdüre de soruşturma açıldı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "TÜGVA’nın ‘gösterisi’ için seferberlik: Okullara 1 Ocak yürüyüşü talimatı",
+      "title": "SOL Parti'den Ankara'da asgari ücret eylemi: \"Yoksulluk işçiye, kâr patrona; fedakârlık emekçiye, ayrıcalık sermayeye\"",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Uçuşlar kısıtlandı, savaş gemisi sınırda! Savaş hazırlıkları başladı: ABD'ye yeryüzündeki cehennem' uyarısı",
+      "title": "Ünlü rapçinin konserinde izdiham: 10 kişi hayatını kaybetti",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Noel ateşkesi bitti! Rusya 1 saat sonra füze yağdırdı",
+      "title": "Ateşkes bitti! Rusya füze yağdırdı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Baltık Denizi’nde Rus keşif uçağı alarmı: Polonya savaş uçakları havalandı",
+      "title": "İran destekli Husiler, Riyad'a hava saldırısı düzenledi: 2 kişi hayatını kaybetti, 24 yaralı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Saida Mirziyoyeva Kabe'ye konvoyla geldi... Polis eşliğinde ibadetini yaptı, 5 kamerayla klip çektirdi",
+      "title": "Görüntüleri tepki çekmişti! Özbekistan Cumhurbaşkanı'nın kızı Kabe'nin içine girmiş",
       "source": "google_news",
       "meta": ""
     },
@@ -126,31 +126,6 @@
       "title": "Çeyrek, gram ve yarım altın fiyatları bugün ne kadar? (26 Aralık 2026 güncel altın satış fiyatları)",
       "source": "google_news",
       "meta": ""
-    },
-    {
-      "title": "Güneşli Günler",
-      "source": "wikipedia",
-      "meta": "7.617 görüntülenme"
-    },
-    {
-      "title": "Clint Eastwood",
-      "source": "wikipedia",
-      "meta": "5.037 görüntülenme"
-    },
-    {
-      "title": "Olgun Şimşek",
-      "source": "wikipedia",
-      "meta": "4.652 görüntülenme"
-    },
-    {
-      "title": "XHamster",
-      "source": "wikipedia",
-      "meta": "4.388 görüntülenme"
-    },
-    {
-      "title": "Burçin Orhon",
-      "source": "wikipedia",
-      "meta": "4.138 görüntülenme"
     }
   ]
 }
