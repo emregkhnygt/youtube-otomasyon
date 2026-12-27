@@ -1,69 +1,79 @@
 {
-  "fetched_at": "2026-12-27T12:31:14Z",
+  "fetched_at": "2026-12-27T18:41:12Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "hearts - hibernian",
+      "title": "الأهرام ضد الزمالك",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "ikindi namazı",
-      "source": "google_trends",
-      "meta": "5000+"
-    },
-    {
-      "title": "scott mctominay",
+      "title": "orhan gencebay",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "jordan loyd",
+      "title": "crystal palace - arsenal",
       "source": "google_trends",
-      "meta": "200+"
+      "meta": "5000+"
     },
     {
-      "title": "para birimi",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "salgın mı var",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "faiz oranı",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "yunanistan",
-      "source": "google_trends",
-      "meta": "2000+"
-    },
-    {
-      "title": "stephen bitok",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "bjk transfer",
+      "title": "siyaset",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "Küba'ya müdahale kapıda: Trump'tan dikkat çeken hamle",
+      "title": "كريستال بالاس ضد آرسنال",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "m united",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "rashford",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "kuba",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "kiralık konut",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "wetter morgen",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "Meteoroloji'den sağanak yağış, kuvvetli rüzgar ve kar uyarısı | Antalya'da ve Muğla'da sağanak: Sokaklar suya gömüldü",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Peş peşe depremlerle sarsılan Muradiye, “Genel Hayata Etkili Afet Bölgesi” ilan edildi",
+      "title": "Depremin yaşandığı Muradiye afet bölgesi ilan edildi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Antalya'yı sağanak vurdu: Yollar şelaleye döndü, araçlar suya gömüldü",
+      "title": "Havana'dan Washington'a 'hazırlık yapıyoruz' mesajı: 'Ne teslimiyet ne de sürpriz olacak'",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Galatasaray Çağdaş Faktoring - Fenerbahçe Tarfin finali çıkan olaylar sebebiyle ertelendi!",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Geri manevra yapan minibüs altına aldığı esnafı metrelerce sürükledi",
       "source": "google_news",
       "meta": ""
     },
@@ -73,57 +83,47 @@
       "meta": ""
     },
     {
-      "title": "Son dakika: MHP Genel Başkanı Devlet Bahçeli'den \"Barış 2027\" mesajı | Son dakika haberleri",
+      "title": "İstiklal Marşı'nın şairi Mehmet Akif Ersoy Edirnekapı’daki kabri başında anıldı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Kesenin ağzı açıldı... Cumhurbaşkanı Erdoğan'ın ziyareti öncesi müjde geldi: 1 milyon 750 bin TL verilecek! 12 ay faizsiz, 120 ay vade...",
+      "title": "Fatih Altaylı: Kılıçdaroğlu'nun güvenli limanının koordinatları; Erdoğan’ın bir kez daha aday olması ve seçilebilmesi için gereken şartları oluşturmak ve CHP'ye kolay kolay toparlanamayacağı bir hasar vermek",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Âkif’ten bize ne kaldı?",
+      "title": "Adana'da korkunç olay... Müdür yardımcısını darbedip, silahla vurarak öldürdü",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "CHP Lideri Kılıçdaroğlu: “CHP’ye dönüş kriteri kirlenmemiş olmak, Nuri Aslan’in gerekçesi makul”",
+      "title": "Atatürk'ün Ankara’ya gelişinin 107. yılında Özgür Özel'den mesaj",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "AKOM açıkladı: İstanbul'da yılbaşında hava nasıl olacak?",
+      "title": "Rusya lideri Vladimir Putin’den yeni yıl öncesi Trump, Avrupa ve Ukrayna çıkışı! 'Kulağıma fısıldadığını açıklamayacağım'",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Kayseri'de gözler bugün inecek 2 uçağa çevrildi!",
+      "title": "İsrail sokakları yine gergin: Netanyahu yeni hükümeti devirmek istiyor",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İran Cumhurbaşkanı: \"Füze ve İHA üretiminin kesintisiz sürmesini sağlayacak şekilde planlama yaptık\"",
+      "title": "Sırbistan'daki erken cumhurbaşkanı seçiminde oy verme işlemi başladı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Husiler: Suudi Arabistan, Sana'daki Cumhurbaşkanlığı Sarayı'nı hedef aldı",
+      "title": "İran: Nükleer politikamız değişmedi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Sırbistan'da cumhurbaşkanlığı yarışı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "İsrail basını yazdı: Yeni hükümet katliam için tarih verdi",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Çin'de ödeme kuruluşlarına yapay zeka destekli siber saldırı",
+      "title": "Güney Koreli şirketten yeni hamle: Çipte liderlik yarışı kızışıyor",
       "source": "google_news",
       "meta": ""
     },
