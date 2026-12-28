@@ -1,56 +1,131 @@
 {
-  "fetched_at": "2026-12-28T06:31:19Z",
+  "fetched_at": "2026-12-28T15:21:50Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "virüs",
+      "title": "ht spor canlı",
       "source": "google_trends",
-      "meta": "500+"
+      "meta": "20000+"
     },
     {
-      "title": "gümüş",
-      "source": "google_trends",
-      "meta": "5000+"
-    },
-    {
-      "title": "boşanma",
+      "title": "bursa elektrik kesintisi son dakika",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "ramazan bayramı ne zaman 2027",
+      "title": "virgil van dijk",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "kıyı emniyeti genel müdürlüğü",
       "source": "google_trends",
       "meta": "2000+"
     },
     {
-      "title": "ömür usta dizisi 14 bölüm",
-      "source": "google_trends",
-      "meta": "5000+"
-    },
-    {
-      "title": "nuggets - pacers",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "burs",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "masterchef son bölüm",
-      "source": "google_trends",
-      "meta": "5000+"
-    },
-    {
-      "title": "grand theft auto vi",
+      "title": "aday",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "t.c. resmî gazete",
+      "title": "vestel fyy",
       "source": "google_trends",
-      "meta": "100+"
+      "meta": "2000+"
+    },
+    {
+      "title": "ihracat",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "tutuklama",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "27 aralık 2026 süper loto sonuçları",
+      "source": "google_trends",
+      "meta": "2000+"
+    },
+    {
+      "title": "imdb",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "ABD Başkanı Trump, Küba'ya saldırı düzenlediklerini duyurdu",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Depremin yaşandığı Muradiye afet bölgesi ilan edildi",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Akın Gürlek duyurdu... 3 ilde 'arek cevizi' soruşturması: 5 şüpheli tutuklandı",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Esenyurt'ta 11 katlı bina yıkım sırasında yola çöktü",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "YENİ Parti'nin fon vurgunu raporu: Hulusi Akar, hakkındaki iddialara yanıt verdi",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Muğla'da 5 ve 4.8 büyüklüklerinde depremler",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "KPSS 2026/2'de en düşük puanla alım yapan kadrolar belli oldu",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Yapay zekayla şantaj: Lise müdürü intihar etti",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Kuşadalı’nın kaleminden Mehmed Âkif’e veda | Aktüel Haberleri",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "28 Aralık... Atatürk... Ve ‘içeride birlik’",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Fransa'da hastanelerde salgın alarmı! 'İki katına çıktı'",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Brezilya'da 5. seviye ısı alarmı ilk kez devreye alındı",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Çin ABD’nin ticaret engellerine yönelik iki soruşturmayı tamamladı",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Sırbistan'da öğrenci hareketinin adayı cumhurbaşkanı seçildi",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "ABD'de ticaret açığında rekor",
+      "source": "google_news",
+      "meta": ""
     },
     {
       "title": "Naim Süleymanoğlu",
@@ -76,41 +151,6 @@
       "title": "Bir sonraki Türkiye genel seçimleri",
       "source": "wikipedia",
       "meta": "3.581 görüntülenme"
-    },
-    {
-      "title": "Fedon",
-      "source": "wikipedia",
-      "meta": "3.487 görüntülenme"
-    },
-    {
-      "title": "Deniz Baysal",
-      "source": "wikipedia",
-      "meta": "3.459 görüntülenme"
-    },
-    {
-      "title": "Türkiye",
-      "source": "wikipedia",
-      "meta": "3.312 görüntülenme"
-    },
-    {
-      "title": "Cem Yiğit Üzümoğlu",
-      "source": "wikipedia",
-      "meta": "3.207 görüntülenme"
-    },
-    {
-      "title": "Yüzölçümlerine göre ülkeler listesi",
-      "source": "wikipedia",
-      "meta": "3.175 görüntülenme"
-    },
-    {
-      "title": "Güneşli Günler",
-      "source": "wikipedia",
-      "meta": "2.969 görüntülenme"
-    },
-    {
-      "title": "Cinsel ilişki",
-      "source": "wikipedia",
-      "meta": "2.925 görüntülenme"
     }
   ]
 }
