@@ -1,0 +1,253 @@
+{
+  "generated_at": "2026-12-28T06:52:02.866503+00:00",
+  "kind": "short",
+  "mode": "realistic",
+  "topic": "Dünya neden gümüş stoklarını bir anda tüketmeye başladı?",
+  "topic_source": "trend",
+  "topic_angle": "trend",
+  "trend_ref": "gümüş",
+  "title": "Gümüş Gerçekten Bitiyor mu? 52 Yıl Sonra Ne Olacak?",
+  "description": "Dünya genelinde hızla tükenen gümüş rezervlerini ve 2078 yılı tahminini inceliyoruz. Sanayideki dev tüketim ile cebimizdeki teknolojinin gümüşle olan bağını öğrenin.\n\nKanıtlar:\n1. Dünya'da yaklaşık 52 yıllık gümüş rezervi kalmıştır ve yeni kaynak bulunmazsa 2078'de tükenebilir: Wikipedia Gümüş maddesine göre günümüzde 52 yıllık gümüş rezervi kaldığı ve yeni rezerv keşfedilmezse 2078 yılında rezervlerin tükenebileceği tahmin edilmektedir. (Kaynak: Gümüş)\n2. 1860 yılında İspanya'da sekiz tonluk gümüş külçe çıkarılmıştır: Wikipedia Gümüş maddesinde İspanya'da 1860'ta sekiz tonluk bir külçenin çıkartıldığı kaydedilmiştir. (Kaynak: Gümüş)\n\nKaynakça:\n1. Gümüş (Wikipedia): https://tr.wikipedia.org/wiki/G%C3%BCm%C3%BC%C5%9F\n2. Silver mining (Wikipedia): https://en.wikipedia.org/wiki/Silver_mining\n3. Precious metal (Wikipedia): https://en.wikipedia.org/wiki/Precious_metal\n4. Değerli metal (Wikipedia): https://tr.wikipedia.org/wiki/De%C4%9Ferli_metal\n5. Silver (Wikipedia): https://en.wikipedia.org/wiki/Silver\n\nFotoğraflar:\nNative silver-bearing hydrothermal vein (mine near Joachimst / James St. John (CC BY 2.0: https://creativecommons.org/licenses/by/2.0) https://commons.wikimedia.org/wiki/File:Native_silver-bearing_hydrothermal_vein_(mine_near_Joachimsthal,_Bohemia)_3.jpg\n\n#gümüş #gümüşfiyatları #shorts #değerlimetaller #bilgi #ilginçbilgiler #keşfet #merak",
+  "tags": [
+    "gümüş",
+    "gümüş rezervi",
+    "değerli metaller",
+    "madencilik",
+    "altın gümüş",
+    "endüstriyel metal",
+    "gümüş fiyatı",
+    "teknoloji hammaddesi",
+    "dünya rezervleri",
+    "bilim",
+    "tarih",
+    "ilginç gerçekler",
+    "gümüş madeni",
+    "gümüşfiyatları",
+    "değerlimetaller",
+    "bilgi",
+    "ilginçbilgiler",
+    "ekonomi"
+  ],
+  "hashtags": [
+    "#gümüş",
+    "#gümüşfiyatları",
+    "#shorts",
+    "#değerlimetaller",
+    "#bilgi",
+    "#ilginçbilgiler",
+    "#keşfet",
+    "#merak"
+  ],
+  "publish_at_utc": "2026-12-28T09:30:00.000Z",
+  "video_id": "eCug05DlJIA",
+  "duration_seconds": 60.6,
+  "scenes": [
+    {
+      "narration": "Yerin altında sadece 52 yıllık gümüş rezervi kaldı. Eğer yeni maden yatağı bulunmazsa 2078 yılında toprağın altındaki bütün gümüş bitecek.",
+      "visual_prompt": "Cinematic medium shot of an underground dark mine with gleaming silver ore veins embedded in dark stone walls under industrial lights.",
+      "visual_type": "image",
+      "text_overlay": "52 Yıllık Rezerv Kaldı",
+      "stock_query": "",
+      "source_note": "Kaynak: Gümüş",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "Yerin altında",
+          "query": "silver ore vein",
+          "prompt": "Dark underground mine wall showing silver ore veins glistening under warm torch light.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "card",
+          "cue": "52 yıllık",
+          "query": "",
+          "prompt": "",
+          "card": "52 YIL",
+          "card_sub": "Kalan Tahmini Rezerv"
+        },
+        {
+          "type": "photo",
+          "cue": "2078 yılında",
+          "query": "empty mine tunnel",
+          "prompt": "Deep dark abandoned underground mine shaft receding into total darkness.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "Oysa insanlık bu parlak metali binlerce yıldır harcıyor. Milattan önce 800 yılında Nil nehri çevresinde gümüş paralar ticaret için elden ele geziyordu.",
+      "visual_prompt": "Historical cinematic shot of ancient silver coins resting on coarse linen cloth near the Nile riverbank during golden hour.",
+      "visual_type": "image",
+      "text_overlay": "Tarihin İlk Paraları",
+      "stock_query": "",
+      "source_note": "Kaynak: Gümüş",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "Oysa insanlık",
+          "query": "ancient silver coin",
+          "prompt": "Antique silver coins with historical stamped markings lying on an old wooden table under soft daylight.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "card",
+          "cue": "800 yılında",
+          "query": "",
+          "prompt": "",
+          "card": "MÖ 800",
+          "card_sub": "Nil Nehri Ticareti"
+        },
+        {
+          "type": "photo",
+          "cue": "elden ele",
+          "query": "Nile river ancient",
+          "prompt": "Wide view of the Nile river at sunset with ancient wooden sailing boats docked near the grassy bank.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "İspanya'da 1860 yılında sekiz tonluk tek parça dev bir gümüş külçesi topraktan çıkarıldı. O devirde gümüşün hiç bitmeyeceğine inanılıyordu.",
+      "visual_prompt": "Historical 19th century industrial warehouse displaying a colossal raw silver rock nugget resting on wooden pallets under sunlight shafts.",
+      "visual_type": "image",
+      "text_overlay": "Sekiz Tonluk Dev Külçe",
+      "stock_query": "",
+      "source_note": "Kaynak: Gümüş",
+      "shots": [
+        {
+          "type": "image",
+          "cue": "İspanya'da 1860",
+          "query": "giant silver block",
+          "prompt": "A colossal single piece of raw silver nugget resting inside a dusty 19th century Spanish mining barn illuminated by sunlight rays.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "İkinci Dünya Savaşı sırasında Amerika bakır kıtlığı çekince dev mıknatıslar için devlet depolarından 13540 ton gümüş harcadı.",
+      "visual_prompt": "Black and white historical high contrast image of heavy industrial electromagnetic machinery inside a 1940s wartime manufacturing facility.",
+      "visual_type": "image",
+      "text_overlay": "Savaşın Gizli Metali",
+      "stock_query": "",
+      "source_note": "Kaynak: Silver",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "İkinci Dünya",
+          "query": "1940s industrial factory",
+          "prompt": "Archival black and white photograph of massive industrial machines and electrical generators in a 1940s factory.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "photo",
+          "cue": "gümüş harcadı",
+          "query": "silver ingots vault",
+          "prompt": "Rows of polished solid silver bullion bars stacked tightly inside a dimly lit fortified bank vault.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "Modern dünya geldikçe tüketim patladı. Sadece 2008 yılında dünya çapında tam 25900 ton gümüş tüketildi.",
+      "visual_prompt": "Wide angle shot of a massive open pit mining site at sunrise with yellow heavy excavation equipment moving mineral earth.",
+      "visual_type": "image",
+      "text_overlay": "Devasa Yıllık Tüketim",
+      "stock_query": "",
+      "source_note": "Kaynak: Silver mining",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "Modern dünya",
+          "query": "open pit mine",
+          "prompt": "Vast open pit mine crater with colossal industrial haul trucks transporting raw crushed mineral rocks.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "Bugün madenler devasa talebe yetişemiyor. Cebindeki akıllı telefon bile yerin altındaki o 52 yıllık son gümüş rezervinden hızla besleniyor.",
+      "visual_prompt": "Extreme macro close up shot of a high tech computer circuit board showing metallic silver soldered points and glowing microchips.",
+      "visual_type": "image",
+      "text_overlay": "Cebimizdeki Metal",
+      "stock_query": "",
+      "source_note": "Kaynak: Gümüş",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "Bugün madenler",
+          "query": "circuit board soldering",
+          "prompt": "Macro photograph of a green electronic circuit board showing shiny metallic silver solder joints and silicon chips.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "photo",
+          "cue": "Cebindeki akıllı",
+          "query": "smartphone microchip",
+          "prompt": "Disassembled modern smartphone laying flat on a clean technician workbench revealing metallic inner microchips.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Gümüş",
+      "url": "https://tr.wikipedia.org/wiki/G%C3%BCm%C3%BC%C5%9F",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Silver mining",
+      "url": "https://en.wikipedia.org/wiki/Silver_mining",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Precious metal",
+      "url": "https://en.wikipedia.org/wiki/Precious_metal",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Değerli metal",
+      "url": "https://tr.wikipedia.org/wiki/De%C4%9Ferli_metal",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Silver",
+      "url": "https://en.wikipedia.org/wiki/Silver",
+      "publisher": "Wikipedia"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Dünya'da yaklaşık 52 yıllık gümüş rezervi kalmıştır ve yeni kaynak bulunmazsa 2078'de tükenebilir.",
+      "proof": "Wikipedia Gümüş maddesine göre günümüzde 52 yıllık gümüş rezervi kaldığı ve yeni rezerv keşfedilmezse 2078 yılında rezervlerin tükenebileceği tahmin edilmektedir.",
+      "source": "Gümüş",
+      "source_url": "https://tr.wikipedia.org/wiki/G%C3%BCm%C3%BC%C5%9F"
+    },
+    {
+      "claim": "1860 yılında İspanya'da sekiz tonluk gümüş külçe çıkarılmıştır.",
+      "proof": "Wikipedia Gümüş maddesinde İspanya'da 1860'ta sekiz tonluk bir külçenin çıkartıldığı kaydedilmiştir.",
+      "source": "Gümüş",
+      "source_url": "https://tr.wikipedia.org/wiki/G%C3%BCm%C3%BC%C5%9F"
+    }
+  ],
+  "story": null,
+  "story_series_id": null,
+  "directive": null,
+  "drive": {
+    "folder_id": "14LyHWwwnTZqnyY16D7SvCwdVCKPi41kH",
+    "video_id": "1W8TphGGR3HOtWv3aree6Af90lOrKCJrB",
+    "link": "https://drive.google.com/file/d/1W8TphGGR3HOtWv3aree6Af90lOrKCJrB/view?usp=drivesdk",
+    "thumb_id": "1yGMQttesU3uD6UU3LR10ab7q8N2FWmpH",
+    "script_id": "14S2jTotphSP5E1Vz83JLowpkEsjb_BCz"
+  }
+}

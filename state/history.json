@@ -9,7 +9,8 @@
     "Altın fiyatlarındaki dalgalanmalar insan beyninde hangi tepkileri tetikler?",
     "Uzayda ses neden duyulmaz?",
     "S-400 hava savunma sistemleri başka bir ülkeye nasıl satılır?",
-    "Beyninin %90'ını kullanmadığın efsanesi nereden çıktı?"
+    "Beyninin %90'ını kullanmadığın efsanesi nereden çıktı?",
+    "Dünya neden gümüş stoklarını bir anda tüketmeye başladı?"
   ],
   "videos": [
     {
@@ -420,6 +421,54 @@
       "drive_link": "https://drive.google.com/file/d/1wFtqgfXRSO0AHZGVtUbUMa0p_0Fg-c3m/view?usp=drivesdk",
       "archive_path": "state/archive/20261226-055247-short.json",
       "created_at": "2026-12-26T06:07:47.900775+00:00"
+    },
+    {
+      "type": "short",
+      "mode": "realistic",
+      "topic": "Dünya neden gümüş stoklarını bir anda tüketmeye başladı?",
+      "topic_source": "trend",
+      "topic_angle": "trend",
+      "trend_ref": "gümüş",
+      "title": "Gümüş Gerçekten Bitiyor mu? 52 Yıl Sonra Ne Olacak?",
+      "video_id": "eCug05DlJIA",
+      "url": "https://youtu.be/eCug05DlJIA",
+      "publish_at_utc": "2026-12-28T09:30:00.000Z",
+      "duration_seconds": 60.6,
+      "scenes": 6,
+      "dry_run": false,
+      "sources_count": 5,
+      "evidence_count": 2,
+      "sources": [
+        {
+          "title": "Gümüş",
+          "url": "https://tr.wikipedia.org/wiki/G%C3%BCm%C3%BC%C5%9F",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Silver mining",
+          "url": "https://en.wikipedia.org/wiki/Silver_mining",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Precious metal",
+          "url": "https://en.wikipedia.org/wiki/Precious_metal",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Değerli metal",
+          "url": "https://tr.wikipedia.org/wiki/De%C4%9Ferli_metal",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Silver",
+          "url": "https://en.wikipedia.org/wiki/Silver",
+          "publisher": "Wikipedia"
+        }
+      ],
+      "story": null,
+      "drive_link": "https://drive.google.com/file/d/1W8TphGGR3HOtWv3aree6Af90lOrKCJrB/view?usp=drivesdk",
+      "archive_path": "state/archive/20261228-063119-short.json",
+      "created_at": "2026-12-28T06:52:09.695658+00:00"
     }
   ],
   "uploads": [
@@ -443,6 +492,13 @@
       "publish_at_utc": "2026-12-26T09:30:00.000Z",
       "topic": "Beyninin %90'ını kullanmadığın efsanesi nereden çıktı?",
       "created_at": "2026-12-26T06:07:44.313531+00:00"
+    },
+    {
+      "type": "short",
+      "video_id": "eCug05DlJIA",
+      "publish_at_utc": "2026-12-28T09:30:00.000Z",
+      "topic": "Dünya neden gümüş stoklarını bir anda tüketmeye başladı?",
+      "created_at": "2026-12-28T06:52:02.865786+00:00"
     }
   ]
 }
