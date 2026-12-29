@@ -1,74 +1,64 @@
 {
-  "fetched_at": "2026-12-28T15:21:50Z",
+  "fetched_at": "2026-12-29T01:25:34Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "ht spor canlı",
-      "source": "google_trends",
-      "meta": "20000+"
-    },
-    {
-      "title": "bursa elektrik kesintisi son dakika",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "virgil van dijk",
+      "title": "dizi izle",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "kıyı emniyeti genel müdürlüğü",
-      "source": "google_trends",
-      "meta": "2000+"
-    },
-    {
-      "title": "aday",
+      "title": "ana gabriela",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "vestel fyy",
-      "source": "google_trends",
-      "meta": "2000+"
-    },
-    {
-      "title": "ihracat",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "tutuklama",
+      "title": "davy gui",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "27 aralık 2026 süper loto sonuçları",
-      "source": "google_trends",
-      "meta": "2000+"
-    },
-    {
-      "title": "imdb",
+      "title": "roberto fernandez",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "ABD Başkanı Trump, Küba'ya saldırı düzenlediklerini duyurdu",
+      "title": "uzak şehir fragman",
+      "source": "google_trends",
+      "meta": "5000+"
+    },
+    {
+      "title": "resmi gazete bugün",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "ogeday",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "resmi gazete",
+      "source": "google_trends",
+      "meta": "5000+"
+    },
+    {
+      "title": "muğla",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "ester",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "‘Sorunlar müzakereyle çözülmeli’ AK Parti Sözcüsü Çelik: Küba’nın egemenliğine saldırı kabul edilemez",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Depremin yaşandığı Muradiye afet bölgesi ilan edildi",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Akın Gürlek duyurdu... 3 ilde 'arek cevizi' soruşturması: 5 şüpheli tutuklandı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Esenyurt'ta 11 katlı bina yıkım sırasında yola çöktü",
+      "title": "Esenyurt'ta 16 katlı bina yıkım sırasında yola çöktü",
       "source": "google_news",
       "meta": ""
     },
@@ -78,12 +68,12 @@
       "meta": ""
     },
     {
-      "title": "Muğla'da 5 ve 4.8 büyüklüklerinde depremler",
+      "title": "Sırbistan’da seçim sonucu belli oldu: Saicic yüzde 86,6 ile kazandı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "KPSS 2026/2'de en düşük puanla alım yapan kadrolar belli oldu",
+      "title": "Yunanistan’da grip ve Kovid-19 alarmı: Hastaneler doluyor uzmanlardan salgın uyarısı",
       "source": "google_news",
       "meta": ""
     },
@@ -93,37 +83,47 @@
       "meta": ""
     },
     {
-      "title": "Kuşadalı’nın kaleminden Mehmed Âkif’e veda | Aktüel Haberleri",
+      "title": "Son dakika. Van'da 4,4 büyüklüğünde deprem",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "28 Aralık... Atatürk... Ve ‘içeride birlik’",
+      "title": "Çanakkale’nin Bayramiçli evladı Akif, bir milletin istiklâlini destanlaştırdı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Fransa'da hastanelerde salgın alarmı! 'İki katına çıktı'",
+      "title": "Bakan Çiftçi'den milyonları ilgilendiren hatırlatma: Kimlik kartınızın geçerlilik tarihini kontrol edin",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Brezilya'da 5. seviye ısı alarmı ilk kez devreye alındı",
+      "title": "Teoman'ın asgari ücret açıklaması gündem oldu: 'Devletin elinden gelen de budur'",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Çin ABD’nin ticaret engellerine yönelik iki soruşturmayı tamamladı",
+      "title": "İsrail Meclisi'nde ortalık fena karıştı! Ben-Gvir ve Feiglin salondan çıkarıldı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Sırbistan'da öğrenci hareketinin adayı cumhurbaşkanı seçildi",
+      "title": "Almanya'dan silah ihracatına 21 milyar euroluk rekor izin: İsrail yeniden ilk 10'da",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "ABD'de ticaret açığında rekor",
+      "title": "Türkiye'nin de aralarında bulunduğu 6 ülkeden \"Sudan\" açıklaması",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Davos’tan Cumhurbaşkanı Erdoğan’a davet",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Tüpraş’ta tesis faaliyetleri 45 gün duracak",
       "source": "google_news",
       "meta": ""
     },
