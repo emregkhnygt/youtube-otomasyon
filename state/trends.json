@@ -1,156 +1,156 @@
 {
-  "fetched_at": "2026-12-29T01:25:34Z",
+  "fetched_at": "2026-12-29T07:05:57Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "dizi izle",
+      "title": "gedson fernandes",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "havacılık",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "4c emekli maaşları ne zaman yatacak",
+      "source": "google_trends",
+      "meta": "5000+"
+    },
+    {
+      "title": "pasaport",
+      "source": "google_trends",
+      "meta": "5000+"
+    },
+    {
+      "title": "survivor türkiye",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "ana gabriela",
+      "title": "barış alper yılmaz",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "yusuf akçiçek",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "arabuluculuk ücret tarifesi 2027",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "davy gui",
+      "title": "çankırı haber",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "roberto fernandez",
+      "title": "posta",
       "source": "google_trends",
-      "meta": "200+"
+      "meta": "100+"
     },
     {
-      "title": "uzak şehir fragman",
-      "source": "google_trends",
-      "meta": "5000+"
-    },
-    {
-      "title": "resmi gazete bugün",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "ogeday",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "resmi gazete",
-      "source": "google_trends",
-      "meta": "5000+"
-    },
-    {
-      "title": "muğla",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "ester",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "‘Sorunlar müzakereyle çözülmeli’ AK Parti Sözcüsü Çelik: Küba’nın egemenliğine saldırı kabul edilemez",
+      "title": "Trump emri verdi ABD Küba’yı vurdu",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Esenyurt'ta 16 katlı bina yıkım sırasında yola çöktü",
+      "title": "Kamu konutlarında 2027 kira bedelleri açıklandı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "YENİ Parti'nin fon vurgunu raporu: Hulusi Akar, hakkındaki iddialara yanıt verdi",
+      "title": "Sakarya kıyılarına vurdu! İHA'nın sırrı Ankara'da çözülecek",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Sırbistan’da seçim sonucu belli oldu: Saicic yüzde 86,6 ile kazandı",
+      "title": "Yaklaşık 9 milyon kimlik kartının süresi doluyor: İçişleri bakanı topa tutuldu",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Yunanistan’da grip ve Kovid-19 alarmı: Hastaneler doluyor uzmanlardan salgın uyarısı",
+      "title": "Rusya'dan Akkuyu açıklaması: Santralde üretilen elektriğin şebekeye verileceği tarih açıklandı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Yapay zekayla şantaj: Lise müdürü intihar etti",
+      "title": "Hatay'da çorbacıya korkunç saldırı! İmam ve uzman çavuş öldü, 4 yaralı var",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Son dakika. Van'da 4,4 büyüklüğünde deprem",
+      "title": "Başvurusu reddedilmişti: Mahkemeden yeşil pasaport kararı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Çanakkale’nin Bayramiçli evladı Akif, bir milletin istiklâlini destanlaştırdı",
+      "title": "Son dakika... İstanbul'da yılbaşı önlemleri açıklandı: 8 ilçeye araç yasağı getirildi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Bakan Çiftçi'den milyonları ilgilendiren hatırlatma: Kimlik kartınızın geçerlilik tarihini kontrol edin",
+      "title": "Son dakika haberi: Meteoroloji'den uyarı! Sağanak yağmur ve karla karışık yağmur uyarısı | Son dakika haberleri",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Teoman'ın asgari ücret açıklaması gündem oldu: 'Devletin elinden gelen de budur'",
+      "title": "Ekmeğe yeni yıl zammı kapıda: Masada üç farklı fiyat var",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İsrail Meclisi'nde ortalık fena karıştı! Ben-Gvir ve Feiglin salondan çıkarıldı",
+      "title": "İsrail ordusundan yapay zeka ve robotik hamlesi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Almanya'dan silah ihracatına 21 milyar euroluk rekor izin: İsrail yeniden ilk 10'da",
+      "title": "Sırbistan'da öğrenci hareketinin adayı cumhurbaşkanı seçildi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Türkiye'nin de aralarında bulunduğu 6 ülkeden \"Sudan\" açıklaması",
+      "title": "'One minute' çıkışı hâlâ hafızalarda: Davos'tan tarihi rest sonrası Cumhurbaşkanı Erdoğan'a davet",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Davos’tan Cumhurbaşkanı Erdoğan’a davet",
+      "title": "Fidel Castro'nun kızından ailesine ağır sözler: Kaybettiğinizi anlayın",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Tüpraş’ta tesis faaliyetleri 45 gün duracak",
+      "title": "Türk otomotiv devi üretime ara veriyor",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Naim Süleymanoğlu",
+      "title": "Küba",
       "source": "wikipedia",
-      "meta": "6.631 görüntülenme"
+      "meta": "17.596 görüntülenme"
     },
     {
-      "title": "XHamster",
+      "title": "Uludere Olayı",
       "source": "wikipedia",
-      "meta": "4.115 görüntülenme"
+      "meta": "6.138 görüntülenme"
     },
     {
-      "title": "Pakize Barışta",
+      "title": "Fidel Castro",
       "source": "wikipedia",
-      "meta": "4.050 görüntülenme"
+      "meta": "5.060 görüntülenme"
     },
     {
-      "title": "Mehmet Âkif Ersoy",
+      "title": "Miguel Díaz-Canel",
       "source": "wikipedia",
-      "meta": "3.640 görüntülenme"
+      "meta": "4.378 görüntülenme"
     },
     {
-      "title": "Bir sonraki Türkiye genel seçimleri",
+      "title": "Che Guevara",
       "source": "wikipedia",
-      "meta": "3.581 görüntülenme"
+      "meta": "3.853 görüntülenme"
     }
   ]
 }
