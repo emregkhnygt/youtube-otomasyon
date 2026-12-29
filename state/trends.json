@@ -1,129 +1,129 @@
 {
-  "fetched_at": "2026-12-29T14:24:41Z",
+  "fetched_at": "2026-12-29T22:59:10Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "avrupa birliği",
+      "title": "watford",
       "source": "google_trends",
-      "meta": "1000+"
+      "meta": "100+"
     },
     {
-      "title": "arif kocabıyık",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "kocaelispor",
-      "source": "google_trends",
-      "meta": "5000+"
-    },
-    {
-      "title": "şahap kavcıoğlu",
+      "title": "resmi gazete",
       "source": "google_trends",
       "meta": "2000+"
     },
     {
-      "title": "abdullah öcalan",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "tatil",
-      "source": "google_trends",
-      "meta": "2000+"
-    },
-    {
-      "title": "fenerbahçe transfer",
-      "source": "google_trends",
-      "meta": "5000+"
-    },
-    {
-      "title": "zeytin",
+      "title": "13 yargı paketi infaz düzenlemesi",
       "source": "google_trends",
       "meta": "1000+"
     },
     {
-      "title": "peynir",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "fenerbahçe transfer haberleri",
+      "title": "anne yarısı 14. bölüm",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "ABD, Küba için alarm verdi: Havana'da hareketli dakikalar",
+      "title": "west ham",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "swansea city",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "ticaret bakanlığı",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "premier league",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "championship",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "tv 8 canlı izle",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "Bahçeli’den ezber bozan barış çağrısı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Kırmızı bültenle aranıyordu: Nilüfer Apartmanı davasının firari şüphelisi Türkiye’ye getirildi",
+      "title": "Başkan Erdoğan’dan kritik yapay zeka mesajı! Dünyada hakikat krizi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Sağlık Bakanlığı personel alımında gözler ÖSYM kılavuzunda",
+      "title": "'Küba'ya operasyon yolda!' Uzman isim tarih verdi: Trump yarım kalan işini tamamlayacak",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "6. sınıf öğrencisi Elif'in sır ölümü...",
+      "title": "İntihar eden okul müdürünün son görüntüleri ortaya çıktı: Şantajla ölüme sürüklenmişti",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Süreçte kritik adım: Barış ve Demokratik Toplum Koordinasyonu kuruldu, koordinatörü Abdullah Öcalan oldu",
+      "title": "Eskipazar Başkanı’ndan tepki çeken paylaşım",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Meteorolojiden uyarı: Lapa lapa kar geliyor, iki gün etkili olacak",
+      "title": "'Casusluk' davasında tahliye edilen Merdan Yanardağ'dan dikkat çeken açıklama: 'İmamoğlu'na göre, 19 Mart operasyonlarında Kılıçdaroğlu'nun onayı var'",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Fon soruşturmasında yeni gelişme... Danıştay'dan Şahap Kavcıoğlu kararı: Soruşturma izni kesinleşti!",
+      "title": "Ahmet Türk: Sözlerim bağlamından koparılarak “PKK silah bırakmıyor” şeklinde servis edildi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "TAYFUN korkusu manşetlerde! Atina ve Tel Aviv'de Türkiye gündemi",
+      "title": "Şahap Kavcıoğlu ve BDDK yöneticileri soruşturma iznine itiraz etmişti: Danıştay'dan ret",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "‘Yapay zeka kontrolsüz büyüyor’ Cumhurbaşkanı Erdoğan: Dünya bugün bir hakikat krizi ile karşı karşıya",
+      "title": "Milli füze TAYFUN Blok-3 envantere girdi! İsrail ve Yunanistan yankılandı: Biz F-35'lerle uğraşırken, Türkiye balistik füzeleri test ediyor",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Yaklaşık 9 milyon kimlik kartının süresi doluyor: İçişleri bakanı topa tutuldu",
+      "title": "'Kaçak emtia' soruşturmasında yeni gelişme: 8'i doktor, 9 kişi tutuklandı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Finlandiya-Rusya hattında füze krizi",
+      "title": "Rusya'dan Küba'ya destek telefonu: Putin, Miguel Diaz-Canel ile görüştü!",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Koltuğu kaybetti inadından vazgeçmiyor! Netanyahu, Eisenkot'u evsiz bıraktı: 'Tek şartı var'",
+      "title": "Komşu ülke satamadığı petrolü halka arz edecek",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "SON DAKİKA… Siyonist İsrail Güney Kıbrıs’ı satın alıyor! Milyarlarca euroluk yatırım, askeri anlaşma ve gayrimenkul satışı: 7 kat arttı!",
+      "title": "Son dakika... Trump gelişmeyi duyurdu: Ukrayna-Rusya arasında esir takası!",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İddia: Raul Castro ailesine \"ABD Küba'yı işgal ederse beni öldürün\" talimatı verdi",
+      "title": "Belediyeye ait binada cuma namazı yasağı: Aşırı sağcı parti AfD önayak oldu",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Borsada anlaşma ve geri alım rüzgarı: Bir günde ibre tersine döndü",
+      "title": "Japon devi otomobillerini geri çağırdı. Bedava değiştirecek",
       "source": "google_news",
       "meta": ""
     }
