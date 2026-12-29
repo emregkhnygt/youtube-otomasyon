@@ -1,69 +1,99 @@
 {
-  "fetched_at": "2026-12-29T07:05:57Z",
+  "fetched_at": "2026-12-29T14:24:41Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "gedson fernandes",
+      "title": "avrupa birliği",
       "source": "google_trends",
-      "meta": "200+"
+      "meta": "1000+"
     },
     {
-      "title": "havacılık",
+      "title": "arif kocabıyık",
       "source": "google_trends",
-      "meta": "100+"
+      "meta": "500+"
     },
     {
-      "title": "4c emekli maaşları ne zaman yatacak",
+      "title": "kocaelispor",
       "source": "google_trends",
       "meta": "5000+"
     },
     {
-      "title": "pasaport",
+      "title": "şahap kavcıoğlu",
+      "source": "google_trends",
+      "meta": "2000+"
+    },
+    {
+      "title": "abdullah öcalan",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "tatil",
+      "source": "google_trends",
+      "meta": "2000+"
+    },
+    {
+      "title": "fenerbahçe transfer",
       "source": "google_trends",
       "meta": "5000+"
     },
     {
-      "title": "survivor türkiye",
+      "title": "zeytin",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "peynir",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "fenerbahçe transfer haberleri",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "barış alper yılmaz",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "yusuf akçiçek",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "arabuluculuk ücret tarifesi 2027",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "çankırı haber",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "posta",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "Trump emri verdi ABD Küba’yı vurdu",
+      "title": "ABD, Küba için alarm verdi: Havana'da hareketli dakikalar",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Kamu konutlarında 2027 kira bedelleri açıklandı",
+      "title": "Kırmızı bültenle aranıyordu: Nilüfer Apartmanı davasının firari şüphelisi Türkiye’ye getirildi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Sakarya kıyılarına vurdu! İHA'nın sırrı Ankara'da çözülecek",
+      "title": "Sağlık Bakanlığı personel alımında gözler ÖSYM kılavuzunda",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "6. sınıf öğrencisi Elif'in sır ölümü...",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Süreçte kritik adım: Barış ve Demokratik Toplum Koordinasyonu kuruldu, koordinatörü Abdullah Öcalan oldu",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Meteorolojiden uyarı: Lapa lapa kar geliyor, iki gün etkili olacak",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Fon soruşturmasında yeni gelişme... Danıştay'dan Şahap Kavcıoğlu kararı: Soruşturma izni kesinleşti!",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "TAYFUN korkusu manşetlerde! Atina ve Tel Aviv'de Türkiye gündemi",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "‘Yapay zeka kontrolsüz büyüyor’ Cumhurbaşkanı Erdoğan: Dünya bugün bir hakikat krizi ile karşı karşıya",
       "source": "google_news",
       "meta": ""
     },
@@ -73,84 +103,29 @@
       "meta": ""
     },
     {
-      "title": "Rusya'dan Akkuyu açıklaması: Santralde üretilen elektriğin şebekeye verileceği tarih açıklandı",
+      "title": "Finlandiya-Rusya hattında füze krizi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Hatay'da çorbacıya korkunç saldırı! İmam ve uzman çavuş öldü, 4 yaralı var",
+      "title": "Koltuğu kaybetti inadından vazgeçmiyor! Netanyahu, Eisenkot'u evsiz bıraktı: 'Tek şartı var'",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Başvurusu reddedilmişti: Mahkemeden yeşil pasaport kararı",
+      "title": "SON DAKİKA… Siyonist İsrail Güney Kıbrıs’ı satın alıyor! Milyarlarca euroluk yatırım, askeri anlaşma ve gayrimenkul satışı: 7 kat arttı!",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Son dakika... İstanbul'da yılbaşı önlemleri açıklandı: 8 ilçeye araç yasağı getirildi",
+      "title": "İddia: Raul Castro ailesine \"ABD Küba'yı işgal ederse beni öldürün\" talimatı verdi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Son dakika haberi: Meteoroloji'den uyarı! Sağanak yağmur ve karla karışık yağmur uyarısı | Son dakika haberleri",
+      "title": "Borsada anlaşma ve geri alım rüzgarı: Bir günde ibre tersine döndü",
       "source": "google_news",
       "meta": ""
-    },
-    {
-      "title": "Ekmeğe yeni yıl zammı kapıda: Masada üç farklı fiyat var",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "İsrail ordusundan yapay zeka ve robotik hamlesi",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Sırbistan'da öğrenci hareketinin adayı cumhurbaşkanı seçildi",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "'One minute' çıkışı hâlâ hafızalarda: Davos'tan tarihi rest sonrası Cumhurbaşkanı Erdoğan'a davet",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Fidel Castro'nun kızından ailesine ağır sözler: Kaybettiğinizi anlayın",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Türk otomotiv devi üretime ara veriyor",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Küba",
-      "source": "wikipedia",
-      "meta": "17.596 görüntülenme"
-    },
-    {
-      "title": "Uludere Olayı",
-      "source": "wikipedia",
-      "meta": "6.138 görüntülenme"
-    },
-    {
-      "title": "Fidel Castro",
-      "source": "wikipedia",
-      "meta": "5.060 görüntülenme"
-    },
-    {
-      "title": "Miguel Díaz-Canel",
-      "source": "wikipedia",
-      "meta": "4.378 görüntülenme"
-    },
-    {
-      "title": "Che Guevara",
-      "source": "wikipedia",
-      "meta": "3.853 görüntülenme"
     }
   ]
 }
