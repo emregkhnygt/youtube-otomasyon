@@ -7,6 +7,7 @@ videoyu yeniden denemeden önce plandan çıkar, yoksa ikinci kez yüklenir.
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+import logging; logging.basicConfig(level=logging.INFO, format="%(message)s")
 from src import upload
 from src.config import load_config
 
