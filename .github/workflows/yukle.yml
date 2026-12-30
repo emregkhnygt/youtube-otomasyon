@@ -11,6 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - run: cat yayin/uzun.mp4.p* > yayin/uzun.mp4 && sha256sum -c yayin/uzun.sha256
       - run: pip install -q -r requirements.txt && python -m atolye.yukle
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}

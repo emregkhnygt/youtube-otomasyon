@@ -372,6 +372,7 @@ def upload_video(
             log.info("Yükleme: %%%.0f", status.progress() * 100)
 
     video_id = response["id"]
+    log.info("Kanal: %s", (response.get("snippet") or {}).get("channelTitle"))
     if waits_for_approval(cfg):
         log.info("GİZLİ yüklendi, onay bekliyor: https://studio.youtube.com/video/%s/edit", video_id)
     else:
