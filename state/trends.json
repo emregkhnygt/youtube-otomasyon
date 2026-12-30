@@ -1,116 +1,131 @@
 {
-  "fetched_at": "2026-12-30T13:31:50Z",
+  "fetched_at": "2026-12-30T20:31:43Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "gustavo varela fenerbahçe",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "diogenes santos",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "descenso",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "danışmanlık",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "haber 7",
-      "source": "google_trends",
-      "meta": "2000+"
-    },
-    {
-      "title": "adana demirspor",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "influenza",
+      "title": "manu",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "yılın kelimesi",
+      "title": "nesibe aydın gsk",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "man utd",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "pl",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "willock",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "anne yarısı",
+      "title": "keny arroyo",
       "source": "google_trends",
-      "meta": "5000+"
+      "meta": "200+"
     },
     {
-      "title": "matvey kislyak",
+      "title": "virtus bologna - olimpia milano",
       "source": "google_trends",
-      "meta": "2000+"
+      "meta": "200+"
     },
     {
-      "title": "Cem Sultan",
-      "source": "wikipedia",
-      "meta": "18.946 görüntülenme"
+      "title": "marcus rashford",
+      "source": "google_trends",
+      "meta": "200+"
     },
     {
-      "title": "Küba",
-      "source": "wikipedia",
-      "meta": "9.253 görüntülenme"
+      "title": "görkem sağlam",
+      "source": "google_trends",
+      "meta": "200+"
     },
     {
-      "title": "Otlukbeli Muharebesi",
-      "source": "wikipedia",
-      "meta": "6.150 görüntülenme"
+      "title": "newcastle",
+      "source": "google_trends",
+      "meta": "200+"
     },
     {
-      "title": "II. Mehmed",
-      "source": "wikipedia",
-      "meta": "5.924 görüntülenme"
+      "title": "MSB: S-400 Uzun Menzilli Hava ve Füze Savunma Sistemleri ülkemizden ayrıldı",
+      "source": "google_news",
+      "meta": ""
     },
     {
-      "title": "Fidel Castro",
-      "source": "wikipedia",
-      "meta": "5.861 görüntülenme"
+      "title": "Ahmet Türk’ün kızı Mizgin Türk yaşamını yitirdi",
+      "source": "google_news",
+      "meta": ""
     },
     {
-      "title": "Che Guevara",
-      "source": "wikipedia",
-      "meta": "5.747 görüntülenme"
+      "title": "Milyonlarca araç sahibini ilgilendiriyor: Bakanlık'tan MTV zammı kararı",
+      "source": "google_news",
+      "meta": ""
     },
     {
-      "title": "Raúl Castro",
-      "source": "wikipedia",
-      "meta": "4.025 görüntülenme"
+      "title": "Kocaeli'de kaldırım dördüncü kez çöktü: Bir ölü",
+      "source": "google_news",
+      "meta": ""
     },
     {
-      "title": "Susuz Yaz",
-      "source": "wikipedia",
-      "meta": "3.483 görüntülenme"
+      "title": "Meteorolojiden kuvvetli kar uyarısı. İşte yeni yıla kar altında girecek şehirler",
+      "source": "google_news",
+      "meta": ""
     },
     {
-      "title": "Arda Güler",
-      "source": "wikipedia",
-      "meta": "3.394 görüntülenme"
+      "title": "Havana Üniversitesi Marksizm Bölümünden Marxlenin Valdés: Küba eli kolu bağlı oturmayacak - Kavel Alpaslan",
+      "source": "google_news",
+      "meta": ""
     },
     {
-      "title": "Uzun Hasan",
-      "source": "wikipedia",
-      "meta": "3.369 görüntülenme"
+      "title": "Miçotakis'ten telekulak skandalına Türkiye bahanesi: 'Çöküş burada sona ermeli'",
+      "source": "google_news",
+      "meta": ""
     },
     {
-      "title": "Kâzım Koyuncu",
-      "source": "wikipedia",
-      "meta": "3.281 görüntülenme"
+      "title": "İstanbul’da yılbaşı ve Galata Köprüsü’ndeki yürüyüş nedeniyle kapanacak yollar açıklandı",
+      "source": "google_news",
+      "meta": ""
     },
     {
-      "title": "Şehzade Mustafa (II. Mehmed'in oğlu)",
-      "source": "wikipedia",
-      "meta": "3.078 görüntülenme"
+      "title": "Okul müdürü İsmail Bayram'ın ölümünde sır perdesi: İddialar, suçlamalar, cevapsız sorular",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "İçişleri Bakanı \"Engel yok\" demişti: Ahmet Özer göreve iade edilmedi",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Ukrayna'dan ateşkes öncesi saldırı: 10 ölü",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "NATO açık açık hedef gösterdi: Savaş dünyanın ötesine taşınıyor!",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Trump ile Putin'den kritik görüşme | Dış Haberler",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Husiler: Suudi Arabistan'ın çeşitli bölgelerinde 4 farklı noktayı hedef aldık",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Fed tutanakları: Neredeyse tüm üyelerden ilave faiz artışı sinyali",
+      "source": "google_news",
+      "meta": ""
     }
   ]
 }
