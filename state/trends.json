@@ -1,71 +1,56 @@
 {
-  "fetched_at": "2026-12-29T22:59:10Z",
+  "fetched_at": "2026-12-30T06:25:00Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "watford",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "resmi gazete",
-      "source": "google_trends",
-      "meta": "2000+"
-    },
-    {
-      "title": "13 yargı paketi infaz düzenlemesi",
+      "title": "tuzlu kahve",
       "source": "google_trends",
       "meta": "1000+"
     },
     {
-      "title": "anne yarısı 14. bölüm",
+      "title": "saat",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "west ham",
+      "title": "şüpheli",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "swansea city",
+      "title": "gazete",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "ticaret bakanlığı",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "premier league",
+      "title": "anne yarısı son bölüm izle",
       "source": "google_trends",
       "meta": "1000+"
     },
     {
-      "title": "championship",
+      "title": "sayaç",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "tv 8 canlı izle",
+      "title": "hayvan",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "alacabel tüneli",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "Bahçeli’den ezber bozan barış çağrısı",
-      "source": "google_news",
-      "meta": ""
+      "title": "hans niemann",
+      "source": "google_trends",
+      "meta": "100+"
     },
     {
-      "title": "Başkan Erdoğan’dan kritik yapay zeka mesajı! Dünyada hakikat krizi",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "'Küba'ya operasyon yolda!' Uzman isim tarih verdi: Trump yarım kalan işini tamamlayacak",
-      "source": "google_news",
-      "meta": ""
+      "title": "gayrimenkul yatırım ortaklığı",
+      "source": "google_trends",
+      "meta": "200+"
     },
     {
       "title": "İntihar eden okul müdürünün son görüntüleri ortaya çıktı: Şantajla ölüme sürüklenmişti",
@@ -73,59 +58,99 @@
       "meta": ""
     },
     {
-      "title": "Eskipazar Başkanı’ndan tepki çeken paylaşım",
+      "title": "67 yıldır süren zorbalık: Küba neden hedefte? - Berkant Gültekin yazdı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "'Casusluk' davasında tahliye edilen Merdan Yanardağ'dan dikkat çeken açıklama: 'İmamoğlu'na göre, 19 Mart operasyonlarında Kılıçdaroğlu'nun onayı var'",
+      "title": "Yunan ordusuna ağır darbe: Atina'nın hesapları altüst oldu",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Ahmet Türk: Sözlerim bağlamından koparılarak “PKK silah bırakmıyor” şeklinde servis edildi",
+      "title": "Meteorolojiden uyarı: Lapa lapa kar geliyor, iki gün etkili olacak",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Şahap Kavcıoğlu ve BDDK yöneticileri soruşturma iznine itiraz etmişti: Danıştay'dan ret",
+      "title": "Sağlık sektöründe rüşvet soruşturması: 8 doktor tutuklandı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Milli füze TAYFUN Blok-3 envantere girdi! İsrail ve Yunanistan yankılandı: Biz F-35'lerle uğraşırken, Türkiye balistik füzeleri test ediyor",
+      "title": "Market ve restoranlarda yeni uygulama başlıyor: Hamburger, döner, süt ve peynirde yeni yasaklar",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "'Kaçak emtia' soruşturmasında yeni gelişme: 8'i doktor, 9 kişi tutuklandı",
+      "title": "Cumhurbaşkanı Erdoğan talimatı verdi: Bu meseleyi bir an önce çözün",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Rusya'dan Küba'ya destek telefonu: Putin, Miguel Diaz-Canel ile görüştü!",
+      "title": "Sağlık Bakanlığı 29 bin 61 personel alacak",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Komşu ülke satamadığı petrolü halka arz edecek",
+      "title": "Pezeşkiyan'ın ilaç isyanı: Türkiye'den almak yerine Hindistan'dan 10 kat pahalıya aldık",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Son dakika... Trump gelişmeyi duyurdu: Ukrayna-Rusya arasında esir takası!",
+      "title": "Yurt dışından elektronik cihaz getirecekler için tarife belli oldu: Bandrol ücreti ne kadar?",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Belediyeye ait binada cuma namazı yasağı: Aşırı sağcı parti AfD önayak oldu",
+      "title": "Putin’den Avrupa’ya ilk özür: Kusura bakmayın yanlışlıkla attık",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Japon devi otomobillerini geri çağırdı. Bedava değiştirecek",
+      "title": "ABD'de 2 F-16 uçağı pistte çarpıştı",
       "source": "google_news",
       "meta": ""
+    },
+    {
+      "title": "11 yaşındaki çocuk Moğolistan'ın en büyük Budist lideri oldu",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Avrupa'da Beş Banka Siber Tehdit Nedeniyle Dijital Hizmetlerini Kapattı",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Altında 13 yılın en sert düşüşü! Gram altın 5 bin 900 liranın altını gördü: Piyasaların gözü Fed'de",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Cem Sultan",
+      "source": "wikipedia",
+      "meta": "18.946 görüntülenme"
+    },
+    {
+      "title": "Küba",
+      "source": "wikipedia",
+      "meta": "9.253 görüntülenme"
+    },
+    {
+      "title": "Otlukbeli Muharebesi",
+      "source": "wikipedia",
+      "meta": "6.150 görüntülenme"
+    },
+    {
+      "title": "II. Mehmed",
+      "source": "wikipedia",
+      "meta": "5.924 görüntülenme"
+    },
+    {
+      "title": "Fidel Castro",
+      "source": "wikipedia",
+      "meta": "5.861 görüntülenme"
     }
   ]
 }
