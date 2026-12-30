@@ -1,131 +1,56 @@
 {
-  "fetched_at": "2026-12-30T06:25:00Z",
+  "fetched_at": "2026-12-30T13:31:50Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "tuzlu kahve",
+      "title": "gustavo varela fenerbahçe",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "diogenes santos",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "descenso",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "danışmanlık",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "haber 7",
+      "source": "google_trends",
+      "meta": "2000+"
+    },
+    {
+      "title": "adana demirspor",
       "source": "google_trends",
       "meta": "1000+"
     },
     {
-      "title": "saat",
+      "title": "influenza",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "şüpheli",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "gazete",
+      "title": "yılın kelimesi",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "anne yarısı son bölüm izle",
+      "title": "anne yarısı",
       "source": "google_trends",
-      "meta": "1000+"
+      "meta": "5000+"
     },
     {
-      "title": "sayaç",
+      "title": "matvey kislyak",
       "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "hayvan",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "alacabel tüneli",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "hans niemann",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "gayrimenkul yatırım ortaklığı",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "İntihar eden okul müdürünün son görüntüleri ortaya çıktı: Şantajla ölüme sürüklenmişti",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "67 yıldır süren zorbalık: Küba neden hedefte? - Berkant Gültekin yazdı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Yunan ordusuna ağır darbe: Atina'nın hesapları altüst oldu",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Meteorolojiden uyarı: Lapa lapa kar geliyor, iki gün etkili olacak",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Sağlık sektöründe rüşvet soruşturması: 8 doktor tutuklandı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Market ve restoranlarda yeni uygulama başlıyor: Hamburger, döner, süt ve peynirde yeni yasaklar",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Cumhurbaşkanı Erdoğan talimatı verdi: Bu meseleyi bir an önce çözün",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Sağlık Bakanlığı 29 bin 61 personel alacak",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Pezeşkiyan'ın ilaç isyanı: Türkiye'den almak yerine Hindistan'dan 10 kat pahalıya aldık",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Yurt dışından elektronik cihaz getirecekler için tarife belli oldu: Bandrol ücreti ne kadar?",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Putin’den Avrupa’ya ilk özür: Kusura bakmayın yanlışlıkla attık",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "ABD'de 2 F-16 uçağı pistte çarpıştı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "11 yaşındaki çocuk Moğolistan'ın en büyük Budist lideri oldu",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Avrupa'da Beş Banka Siber Tehdit Nedeniyle Dijital Hizmetlerini Kapattı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Altında 13 yılın en sert düşüşü! Gram altın 5 bin 900 liranın altını gördü: Piyasaların gözü Fed'de",
-      "source": "google_news",
-      "meta": ""
+      "meta": "2000+"
     },
     {
       "title": "Cem Sultan",
@@ -151,6 +76,41 @@
       "title": "Fidel Castro",
       "source": "wikipedia",
       "meta": "5.861 görüntülenme"
+    },
+    {
+      "title": "Che Guevara",
+      "source": "wikipedia",
+      "meta": "5.747 görüntülenme"
+    },
+    {
+      "title": "Raúl Castro",
+      "source": "wikipedia",
+      "meta": "4.025 görüntülenme"
+    },
+    {
+      "title": "Susuz Yaz",
+      "source": "wikipedia",
+      "meta": "3.483 görüntülenme"
+    },
+    {
+      "title": "Arda Güler",
+      "source": "wikipedia",
+      "meta": "3.394 görüntülenme"
+    },
+    {
+      "title": "Uzun Hasan",
+      "source": "wikipedia",
+      "meta": "3.369 görüntülenme"
+    },
+    {
+      "title": "Kâzım Koyuncu",
+      "source": "wikipedia",
+      "meta": "3.281 görüntülenme"
+    },
+    {
+      "title": "Şehzade Mustafa (II. Mehmed'in oğlu)",
+      "source": "wikipedia",
+      "meta": "3.078 görüntülenme"
     }
   ]
 }
