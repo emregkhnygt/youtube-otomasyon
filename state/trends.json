@@ -1,129 +1,129 @@
 {
-  "fetched_at": "2026-12-31T06:20:43Z",
+  "fetched_at": "2026-12-31T13:47:18Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "yılın kelimesi",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "ermenistan",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "murat ceylan",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "happy new year",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "okul müdürü",
+      "title": "markantalya avm",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "sivas",
+      "title": "iett",
       "source": "google_trends",
-      "meta": "100+"
+      "meta": "200+"
     },
     {
-      "title": "muhsin yazıcıoğlu",
+      "title": "turkish airlines",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "arda ünyay",
       "source": "google_trends",
       "meta": "1000+"
     },
     {
-      "title": "kontrolmatik",
+      "title": "vize",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "ursula von der leyen",
+      "title": "christmas",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "şifreleme",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "son depremler",
+      "title": "tramvay",
       "source": "google_trends",
-      "meta": "2000+"
+      "meta": "200+"
     },
     {
-      "title": "Erzurum'da tur otobüsünün şarampole devrildiği kazada 23 kişi hayatını kaybetti, 25 kişi yaralandı",
+      "title": "fc schalke 04",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "sidny lopes cabral",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "Erzurum'da tur otobüsünün şarampole devrildiği kazada 23 kişi hayatını kaybetti, 26 kişi yaralandı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "MSB: S-400 hava savunma sistemi ülkemizden ayrıldı",
+      "title": "MSB'den yeni S400 açıklaması",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Kocaeli'de kaldırım dördüncü kez çöktü: Bir ölü",
+      "title": "Küba’ya dair yanlış sorular",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Havana Üniversitesi Marksizm Bölümünden Marxlenin Valdés: Küba eli kolu bağlı oturmayacak - Kavel Alpaslan",
+      "title": "Ünlü isimlerden Galata Köprüsü'ndeki Gazze'ye destek yürüyüşüne katılım çağrısı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Adalet Bakanı Akın Gürlek'ten 1000 hakim ve savcı yardımcısı alımına ilişkin paylaşım",
+      "title": "Mümtaz’er Türköne yazdı: 2027’nin gerçekliği",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Sigara ve akaryakıtta ÖTV düzenlemesi. Yeni vergi oranları belli oldu",
+      "title": "Bakan Çiftçi: Yılbaşı tedbirleri kapsamında 310 bini aşkın personel görev yapacak",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Anayasa Mahkemesi üyeliğine Şükran Doğan seçildi",
+      "title": "Emniyet 38 kadrolu personel alacak: Avukat, psikolog, teknisyen",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "EMEKLİ OCAK ZAMMI SON DAKİKA! Başkan Erdoğan talimatı verdi: 65 yaş sınırı düşüyor! İşte taban aylıkta yeni rakam",
+      "title": "Emekli maaşlarında yeni düzenleme iddiası: En düşük aylık 30 bin TL'ye çıkabilir",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İstanbul’da yılbaşı ve Galata Köprüsü’ndeki yürüyüş nedeniyle kapanacak yollar açıklandı",
+      "title": "40 virajlı yol devre dışı kalacak: Yeni tünel bugün açılıyor, yolculuk 12 dakikaya düşecek",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Eğitime kar engeli: Birçok ilde eğitime ara verildi",
+      "title": "MSB'den 50 bin personel alımı: KPSS şartı yok",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Trump'tan kabine üyeleriyle İran görüşmesi | Dış Haberler",
+      "title": "Ukrayna-Rusya 700 mahum takas etti",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Yasak aşk baskını! Karısını başka bir erkekle yakalayan adam dayak yedi",
+      "title": "Hürmüz Boğazı'nda mayın kabusu! İki buçuk saatte 7 tanker alev aldı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İsrail'in İran saldırılarında siviller evlerinde uyurken öldü! Bilanço ortaya çıktı",
+      "title": "Hindistan'da köy çığın altına gömüldü: Ölü sayısı 65'i geçti",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Sayısız kırılmanın yaşandığı yıl... İşte 2026 yılına damga vuran olaylar",
+      "title": "Dünyada yılbaşı coşkusu başladı: Yeni Zelanda 2027'ye merhaba dedi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Devlet tahvili ve kira sertifikalarında %0 stopaj 1 yıl uzatıldı.",
+      "title": "BİM ve A101'in kurucusundan sürpriz karar! 40 yıllık şirketini bırakıyor",
       "source": "google_news",
       "meta": ""
     },
