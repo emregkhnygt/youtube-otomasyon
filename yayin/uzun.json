@@ -1,112 +1,128 @@
 {
- "title": "Süleymaniye'yi Gerçekte Kim Yaptı? 1555'te Bir Gün",
- "topic": "Süleymaniye şantiyesinde bir gün",
- "description": "18 Temmuz 1555, perşembe. Süleymaniye'nin şantiyesinde 3.038 kişi çalışıyor. Bir taş ustasının gözünden soruyoruz: Bu camiyi gerçekte kim yaptı? Rakamlar şantiyenin muhasebe defterlerine dayanıyor; defterlerin kendisini değil, onları inceleyen araştırmacıların yayınlarını okuduk. Sinan'ın \"iki ayda\" hikâyesi kendi anlatısıdır, taş ustası hayalîdir. \"Canlandırma\" yazan sahneler, anlatıcı sesi ve müzik yapay zekâ ile üretilmiştir. Haritalar şematiktir.",
+ "title": "4.000 Yıl Önce Kayseri'de Bir Gün: Açılmayan Mektup",
+ "topic": "4.000 yıl önce Kaniş'te bir gün",
+ "description": "4.000 yıl önce Kayseri yakınlarındaki Kaniş şehrine bir kervan geliyor. Çantada kil zarflar içinde mektuplar var. Bu mektuplardan biri hiç açılmadı, içi ancak 2024'te röntgenle görüldü. Ne yazıyordu? Tabletlerin kendisini değil, onları inceleyen araştırmacıların yayınlarını okuduk. Mektuplar bizim sözümüzle özetlendi. Hepsi aynı gün gelmedi, biz aynı çantaya koyduk. Eşek sürücüsü hayalîdir. \"Canlandırma\" yazan sahneler, anlatıcı sesi ve müzik yapay zekâ ile üretilmiştir. Haritalar şematiktir.",
  "hashtags": [
-  "#Süleymaniye",
-  "#MimarSinan",
-  "#İstanbul",
-  "#OsmanlıTarihi",
+  "#Kayseri",
+  "#Kültepe",
+  "#Kaniş",
+  "#Asur",
   "#Tarih",
+  "#Arkeoloji",
   "#Belgesel",
   "#AcabasıVar"
  ],
  "tags": [
-  "süleymaniye camii",
-  "süleymaniye",
-  "mimar sinan",
-  "süleymaniye nasıl yapıldı",
-  "süleymaniye'yi kim yaptı",
-  "kanuni sultan süleyman",
-  "osmanlı tarihi",
-  "istanbul tarihi",
-  "1555",
-  "acemi oğlanlar",
-  "ömer lütfi barkan",
-  "süleymaniye testileri",
+  "kayseri",
+  "kültepe",
+  "kaniş",
+  "kaniş karum",
+  "asur",
+  "asurlu tüccarlar",
+  "kültepe tabletleri",
+  "çivi yazısı",
+  "açılmayan mektup",
+  "4000 yıl önce",
+  "anadolu tarihi",
+  "arkeoloji",
   "tarih belgeseli",
   "acabası var"
  ],
  "sources": [
   {
-   "title": "Süleymaniye Camii ve Külliyesi, Yavuz Sezer",
-   "publisher": "Büyük İstanbul Tarihi",
-   "url": "https://istanbultarihi.ist/assets/uploads/pdf/suleymaniye-camii-ve-kulliyesi-312.pdf"
+   "title": "Kil zarfların içindeki mektuplar, Michel ve ark. (2026)",
+   "publisher": "npj Heritage Science",
+   "url": "https://nature.com/articles/s40494-026-02568-7"
   },
   {
-   "title": "Süleymaniye Camii ve Külliyesi",
-   "publisher": "TDV İslâm Ansiklopedisi",
-   "url": "https://islamansiklopedisi.org.tr/suleymaniye-camii-ve-kulliyesi"
+   "title": "Tarama çalışması (2026)",
+   "publisher": "Hamburg Üniversitesi",
+   "url": "https://csmc.uni-hamburg.de/news/2026-05-26-enci.html"
   },
   {
-   "title": "Stefanos Yerasimos'la Süleymaniye üzerine",
-   "publisher": "Açık Radyo",
-   "url": "https://apacikradyo.com.tr/stefanos-yerasimosla-suleymaniye-uzerine"
+   "title": "Taram-Kubi'nin mektupları (2020)",
+   "publisher": "Hamburg Üniversitesi",
+   "url": "https://csmc.uni-hamburg.de/publications/mesopotamia/2020-10-31.html"
   },
   {
-   "title": "Süleymaniye'nin inşa organizasyonu, Kayıhan Çağlar",
-   "publisher": "Yedikıta",
-   "url": "https://yedikita.com.tr/mimarlik-tarihimizin-en-buyuk-insa-organizasyonlarindan-suleymaniye/"
+   "title": "Taram-Kubi",
+   "publisher": "CNRS Le Journal",
+   "url": "https://lejournal.cnrs.fr/nos-blogs/breves-mesopotamiennes-en-construction/taram-kubi-assyrienne-au-foyer-et-femme-daffaires"
   },
   {
-   "title": "Mimar Sinan'ın lojistik dehası, M. Sinan Genim",
-   "publisher": "Derin Tarih",
-   "url": "https://sinangenim.com/tr/medya/yayimlar-ve-bildiriler/mimar-sinanin-lojistik-deh%C3%A2si-805/"
+   "title": "Mektup yazan Asurlu kadınlar (2023)",
+   "publisher": "Archaeology",
+   "url": "https://archaeology.org/issues/november-december-2023/features/assyrian-women-of-letters/"
   },
   {
-   "title": "Forsalar ve ücretleri, Gül Şen (2023)",
-   "publisher": "De Gruyter",
-   "url": "https://degruyterbrill.com/document/doi/10.1515/9783111296913-006"
+   "title": "Asur ve Kaniş kadınları, C. Michel (2021)",
+   "publisher": "ANE Today",
+   "url": "https://anetoday.org/women-assur-kanesh/"
   },
   {
-   "title": "Süleymaniye Külliyesi, Erhan Afyoncu",
-   "publisher": "Sabah",
-   "url": "https://sabah.com.tr/yazarlar/erhan-afyoncu/2019/05/05/suleymaniye-kulliyesi-dokuz-yilda-bitirilmisti"
+   "title": "İlk iş kadınları, C. Michel (2021)",
+   "publisher": "The Conversation",
+   "url": "https://theconversation.com/archeologie-a-la-rencontre-des-premieres-femmes-daffaires-en-mesopotamie-167006"
   },
   {
-   "title": "Süleymaniye'nin inşası (2019)",
-   "publisher": "Daily Sabah",
-   "url": "https://dailysabah.com/feature/2019/09/10/background-on-the-construction-of-suleymaniye-mosque"
+   "title": "4.000 yıl önce Mezopotamya (2026)",
+   "publisher": "CNRS News",
+   "url": "https://news.cnrs.fr/articles/live-from-mesopotamia-4000-years-ago"
   },
   {
-   "title": "Acemi Oğlanı",
-   "publisher": "TDV İslâm Ansiklopedisi",
-   "url": "https://islamansiklopedisi.org.tr/acemi-oglani"
+   "title": "Asur'da ticaret ve kaçakçılık",
+   "publisher": "British Museum",
+   "url": "https://britishmuseum.org/blog/trade-and-contraband-ancient-assyria"
   },
   {
-   "title": "Sinan",
-   "publisher": "TDV İslâm Ansiklopedisi",
-   "url": "https://islamansiklopedisi.org.tr/sinan"
+   "title": "Kültepe-Kaniş, C. Günbattı (2017)",
+   "publisher": "Kayseri Büyükşehir Belediyesi",
+   "url": "https://kayseri.bel.tr/uploads/pdf/kultepe_kanis.pdf"
   },
   {
-   "title": "Ömer Lütfi Barkan",
-   "publisher": "TDV İslâm Ansiklopedisi",
-   "url": "https://islamansiklopedisi.org.tr/barkan-omer-lutfi"
+   "title": "N. Yıldırım (2022)",
+   "publisher": "Türk Tarih Kurumu",
+   "url": "https://ttk.gov.tr/wp-content/uploads/2022/01/10.37879-9789751749987.2022.6.pdf"
   },
   {
-   "title": "Tütün",
-   "publisher": "TDV İslâm Ansiklopedisi",
-   "url": "https://islamansiklopedisi.org.tr/tutun"
+   "title": "Asur ticareti, Alexander ve Violet",
+   "publisher": "AABRI",
+   "url": "https://aabri.com/manuscripts/162508.pdf"
   },
   {
-   "title": "Kubbedeki testiler, Sü Gül ve arkadaşları (2014)",
-   "publisher": "MONUBASIN",
-   "url": "https://mezzostudyo.com/Uploads/Files/2014_SuGul_etal_MONUBASIN.pdf"
+   "title": "Kültepe/Kaniş",
+   "publisher": "Aktüel Arkeoloji",
+   "url": "https://aktuelarkeoloji.com.tr/kategori/bir-uygarlik/kultepe-kanis"
   },
   {
-   "title": "Testilerin sese etkisi (2023)",
-   "publisher": "Forum Acusticum",
-   "url": "https://dael.euracoustics.org/confs/fa2023/data/articles/000570.pdf"
+   "title": "Evlilik ve boşanma, E. Mandacı (2015)",
+   "publisher": "History Studies",
+   "url": "https://historystudies.net/dergi/tar201512564a2.pdf"
   },
   {
-   "title": "Osmanlı'da çalışma günü",
-   "publisher": "Ekrem Buğra Ekinci",
-   "url": "https://ekrembugraekinci.com/article/?ID=808"
+   "title": "Kurutulmuş et (2022)",
+   "publisher": "Anadolu Ajansı",
+   "url": "https://aa.com.tr/tr/kultur/kayseride-4-bin-yil-once-pastirmanin-atasi-kurutulmus-et-tuketiliyordu/2658845"
   },
   {
-   "title": "Süleymaniye'nin hikâyesi",
-   "publisher": "Perde Tarih",
-   "url": "https://perdetarih.com/hikaye/suleymaniye"
+   "title": "Kültepe'de bira (2026)",
+   "publisher": "Arkeofili",
+   "url": "https://arkeofili.com/kultepe-tabletlerinde-4-000-yillik-bir-bira-evi-ortaya-cikti"
+  },
+  {
+   "title": "Erol ve Toptaş (2025)",
+   "publisher": "Adalya",
+   "url": "https://akmedmedia.ku.edu.tr/Adalya/Adalya_2025/11_ErolH-ToptasK_Offprint.pdf"
+  },
+  {
+   "title": "1954 kazısı, T. Özgüç",
+   "publisher": "Belleten",
+   "url": "https://dergipark.org.tr/en/download/article-file/3063978"
+  },
+  {
+   "title": "4.000 yıllık ticaret anlaşması",
+   "publisher": "Hürriyet",
+   "url": "https://hurriyet.com.tr/gundem/4-bin-yillik-ticaret-anlasmasi-bulundu-15663689"
   }
  ],
  "evidence": [],
@@ -118,9 +134,9 @@
  "unresolved_errors": [],
  "unverified_numbers": [],
  "photo_credits": [
-  "qwesy qwesy, Wikimedia Commons, CC BY 3.0: \"View to Süleymaniye Camii\", \"View from Galata Tower to Süleymaniye Cami\", \"Süleymaniye Cami, Süleymaniye Moschee\" (2), (3) ve (4)",
-  "Nérostrateur, Wikimedia Commons, CC BY 3.0: \"Mimar Sinan Türbesi\"",
-  "İzin: https://creativecommons.org/licenses/by/3.0/ (fotoğraflar kırpıldı, renkleri değiştirildi)"
+  "Zarf, mektup ve tarama aleti: Michel ve ark. 2026, \"Deciphering 4000-year-old cuneiform letters hidden in clay envelopes using a mobile X-ray computed tomography scanner\", npj Heritage Science 14, 303, CC BY 4.0. Zarf fotoğrafı: Samaneh Ehteram (kırpıldı, zemin değiştirildi)",
+  "Anadolu, Wikimedia Commons, CC BY-SA 3.0: \"Kültepe Höyüğü\" (kırpıldı, rengi ayarlandı)",
+  "İzinler: https://creativecommons.org/licenses/by/4.0/ ve https://creativecommons.org/licenses/by-sa/3.0/"
  ],
  "_chapters": [
   [
@@ -128,47 +144,47 @@
    "Açılış"
   ],
   [
-   "0:40",
-   "Sabah"
+   "0:43",
+   "Yol ve şehir"
   ],
   [
-   "1:30",
-   "Kalabalık"
+   "1:29",
+   "Sarayın payı"
   ],
   [
-   "2:08",
-   "Para"
+   "2:05",
+   "Dondaki kalay"
   ],
   [
-   "2:46",
-   "Acemi oğlanlar"
+   "2:54",
+   "İlk mektup"
   ],
   [
-   "3:23",
-   "Dört dev taş"
+   "3:58",
+   "Sofra"
   ],
   [
-   "4:14",
-   "Haftalarca yol"
+   "4:41",
+   "İki ev"
   ],
   [
-   "5:05",
-   "Adını bilmediklerimiz"
+   "5:15",
+   "Bayat ekmek"
   ],
   [
-   "5:45",
-   "Bunu nereden biliyoruz?"
+   "5:59",
+   "Ocakta kalan tencere"
   ],
   [
    "6:37",
-   "İki ay"
+   "Açılmayan zarf"
   ],
   [
-   "7:21",
-   "Testiler"
+   "7:29",
+   "Kalk, gel"
   ],
   [
-   "8:12",
+   "8:15",
    "Son"
   ]
  ]
