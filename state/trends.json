@@ -1,69 +1,64 @@
 {
-  "fetched_at": "2026-12-30T20:31:43Z",
+  "fetched_at": "2026-12-31T06:20:43Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "manu",
+      "title": "yılın kelimesi",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "nesibe aydın gsk",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "man utd",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "pl",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "willock",
+      "title": "ermenistan",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "keny arroyo",
+      "title": "murat ceylan",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "happy new year",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "okul müdürü",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "virtus bologna - olimpia milano",
+      "title": "sivas",
       "source": "google_trends",
-      "meta": "200+"
+      "meta": "100+"
     },
     {
-      "title": "marcus rashford",
+      "title": "muhsin yazıcıoğlu",
       "source": "google_trends",
-      "meta": "200+"
+      "meta": "1000+"
     },
     {
-      "title": "görkem sağlam",
+      "title": "kontrolmatik",
       "source": "google_trends",
-      "meta": "200+"
+      "meta": "500+"
     },
     {
-      "title": "newcastle",
+      "title": "ursula von der leyen",
       "source": "google_trends",
-      "meta": "200+"
+      "meta": "100+"
     },
     {
-      "title": "MSB: S-400 Uzun Menzilli Hava ve Füze Savunma Sistemleri ülkemizden ayrıldı",
+      "title": "son depremler",
+      "source": "google_trends",
+      "meta": "2000+"
+    },
+    {
+      "title": "Erzurum'da tur otobüsünün şarampole devrildiği kazada 23 kişi hayatını kaybetti, 25 kişi yaralandı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Ahmet Türk’ün kızı Mizgin Türk yaşamını yitirdi",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Milyonlarca araç sahibini ilgilendiriyor: Bakanlık'tan MTV zammı kararı",
+      "title": "MSB: S-400 hava savunma sistemi ülkemizden ayrıldı",
       "source": "google_news",
       "meta": ""
     },
@@ -73,17 +68,27 @@
       "meta": ""
     },
     {
-      "title": "Meteorolojiden kuvvetli kar uyarısı. İşte yeni yıla kar altında girecek şehirler",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
       "title": "Havana Üniversitesi Marksizm Bölümünden Marxlenin Valdés: Küba eli kolu bağlı oturmayacak - Kavel Alpaslan",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Miçotakis'ten telekulak skandalına Türkiye bahanesi: 'Çöküş burada sona ermeli'",
+      "title": "Adalet Bakanı Akın Gürlek'ten 1000 hakim ve savcı yardımcısı alımına ilişkin paylaşım",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Sigara ve akaryakıtta ÖTV düzenlemesi. Yeni vergi oranları belli oldu",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Anayasa Mahkemesi üyeliğine Şükran Doğan seçildi",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "EMEKLİ OCAK ZAMMI SON DAKİKA! Başkan Erdoğan talimatı verdi: 65 yaş sınırı düşüyor! İşte taban aylıkta yeni rakam",
       "source": "google_news",
       "meta": ""
     },
@@ -93,39 +98,59 @@
       "meta": ""
     },
     {
-      "title": "Okul müdürü İsmail Bayram'ın ölümünde sır perdesi: İddialar, suçlamalar, cevapsız sorular",
+      "title": "Eğitime kar engeli: Birçok ilde eğitime ara verildi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İçişleri Bakanı \"Engel yok\" demişti: Ahmet Özer göreve iade edilmedi",
+      "title": "Trump'tan kabine üyeleriyle İran görüşmesi | Dış Haberler",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Ukrayna'dan ateşkes öncesi saldırı: 10 ölü",
+      "title": "Yasak aşk baskını! Karısını başka bir erkekle yakalayan adam dayak yedi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "NATO açık açık hedef gösterdi: Savaş dünyanın ötesine taşınıyor!",
+      "title": "İsrail'in İran saldırılarında siviller evlerinde uyurken öldü! Bilanço ortaya çıktı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Trump ile Putin'den kritik görüşme | Dış Haberler",
+      "title": "Sayısız kırılmanın yaşandığı yıl... İşte 2026 yılına damga vuran olaylar",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Husiler: Suudi Arabistan'ın çeşitli bölgelerinde 4 farklı noktayı hedef aldık",
+      "title": "Devlet tahvili ve kira sertifikalarında %0 stopaj 1 yıl uzatıldı.",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Fed tutanakları: Neredeyse tüm üyelerden ilave faiz artışı sinyali",
-      "source": "google_news",
-      "meta": ""
+      "title": "Ediz Gürel",
+      "source": "wikipedia",
+      "meta": "6.960 görüntülenme"
+    },
+    {
+      "title": "Cem Sultan",
+      "source": "wikipedia",
+      "meta": "6.957 görüntülenme"
+    },
+    {
+      "title": "Ahmet Türk",
+      "source": "wikipedia",
+      "meta": "4.293 görüntülenme"
+    },
+    {
+      "title": "II. Mehmed",
+      "source": "wikipedia",
+      "meta": "3.396 görüntülenme"
+    },
+    {
+      "title": "Eskipazar",
+      "source": "wikipedia",
+      "meta": "3.239 görüntülenme"
     }
   ]
 }

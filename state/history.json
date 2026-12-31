@@ -10,7 +10,8 @@
     "Uzayda ses neden duyulmaz?",
     "S-400 hava savunma sistemleri başka bir ülkeye nasıl satılır?",
     "Beyninin %90'ını kullanmadığın efsanesi nereden çıktı?",
-    "Dünya neden gümüş stoklarını bir anda tüketmeye başladı?"
+    "Dünya neden gümüş stoklarını bir anda tüketmeye başladı?",
+    "Işık hızında giden bir trenin içinde ne görürdün?"
   ],
   "videos": [
     {
@@ -469,6 +470,54 @@
       "drive_link": "https://drive.google.com/file/d/1W8TphGGR3HOtWv3aree6Af90lOrKCJrB/view?usp=drivesdk",
       "archive_path": "state/archive/20261228-063119-short.json",
       "created_at": "2026-12-28T06:52:09.695658+00:00"
+    },
+    {
+      "type": "short",
+      "mode": "realistic",
+      "topic": "Işık hızında giden bir trenin içinde ne görürdün?",
+      "topic_source": "queue",
+      "topic_angle": null,
+      "trend_ref": null,
+      "title": "Işık Hızında Giden Trende Fener Yakarsan Ne Olur?",
+      "video_id": "laakSnbJiyM",
+      "url": "https://youtu.be/laakSnbJiyM",
+      "publish_at_utc": "2026-12-31T09:30:00.000Z",
+      "duration_seconds": 58.2,
+      "scenes": 6,
+      "dry_run": false,
+      "sources_count": 5,
+      "evidence_count": 3,
+      "sources": [
+        {
+          "title": "Işık hızı",
+          "url": "https://tr.wikipedia.org/wiki/I%C5%9F%C4%B1k_h%C4%B1z%C4%B1",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Özel görelilik",
+          "url": "https://tr.wikipedia.org/wiki/%C3%96zel_g%C3%B6relilik",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Michelson-Morley deneyi",
+          "url": "https://tr.wikipedia.org/wiki/Michelson-Morley_deneyi",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Speed of light",
+          "url": "https://en.wikipedia.org/wiki/Speed_of_light",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Special relativity",
+          "url": "https://en.wikipedia.org/wiki/Special_relativity",
+          "publisher": "Wikipedia"
+        }
+      ],
+      "story": null,
+      "drive_link": "https://drive.google.com/file/d/1cmLuAo59mfmUkB5MATexUcNQZ-lli_ex/view?usp=drivesdk",
+      "archive_path": "state/archive/20261231-062040-short.json",
+      "created_at": "2026-12-31T06:25:57.118552+00:00"
     }
   ],
   "uploads": [
@@ -499,6 +548,13 @@
       "publish_at_utc": "2026-12-28T09:30:00.000Z",
       "topic": "Dünya neden gümüş stoklarını bir anda tüketmeye başladı?",
       "created_at": "2026-12-28T06:52:02.865786+00:00"
+    },
+    {
+      "type": "short",
+      "video_id": "laakSnbJiyM",
+      "publish_at_utc": "2026-12-31T09:30:00.000Z",
+      "topic": "Işık hızında giden bir trenin içinde ne görürdün?",
+      "created_at": "2026-12-31T06:25:52.751845+00:00"
     }
   ]
 }

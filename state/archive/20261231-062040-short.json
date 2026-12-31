@@ -1,0 +1,282 @@
+{
+  "generated_at": "2026-12-31T06:25:52.752778+00:00",
+  "kind": "short",
+  "mode": "realistic",
+  "topic": "Işık hızında giden bir trenin içinde ne görürdün?",
+  "topic_source": "queue",
+  "topic_angle": null,
+  "trend_ref": "",
+  "title": "Işık Hızında Giden Trende Fener Yakarsan Ne Olur?",
+  "description": "Işık hızına yakın giden bir trenin içinde ve dışındaki dünyada zamanın ve ışığın nasıl davrandığını öğrenin. Einstein'ın görelilik teorisinin şaşırtıcı sonuçlarını somut örneklerle keşfedin.\n\nKanıtlar:\n1. Işık hızı hakkında temel bilgiler: Işığın boşluktaki hızı, fiziğin birçok alanında kullanılan önemli bir fiziksel sabittir. Genellikle c sembolüyle gösterilir. (Kaynak: Işık hızı)\n2. Özel görelilik hakkında temel bilgiler: Fizikte, özel görelilik teorisi veya izafiyet teorisi, uzay ve zaman arasındaki ilişkiyi açıklayan bir bilimsel teoridir. (Kaynak: Özel görelilik)\n3. Michelson-Morley deneyi hakkında temel bilgiler: Michelson–Morley deneyi, fizik tarihinin en önemli ve ünlü deneylerinden biridir. (Kaynak: Michelson-Morley deneyi)\n\nKaynakça:\n1. Işık hızı (Wikipedia): https://tr.wikipedia.org/wiki/I%C5%9F%C4%B1k_h%C4%B1z%C4%B1\n2. Özel görelilik (Wikipedia): https://tr.wikipedia.org/wiki/%C3%96zel_g%C3%B6relilik\n3. Michelson-Morley deneyi (Wikipedia): https://tr.wikipedia.org/wiki/Michelson-Morley_deneyi\n4. Speed of light (Wikipedia): https://en.wikipedia.org/wiki/Speed_of_light\n5. Special relativity (Wikipedia): https://en.wikipedia.org/wiki/Special_relativity\n\n#fizik #ışıkhızı #shorts #görelilik #bilim #keşfet #ilginçbilgiler #bilgi",
+  "tags": [
+    "fizik",
+    "ışık hızı",
+    "özel görelilik",
+    "albert einstein",
+    "zaman genişlemesi",
+    "bilim",
+    "deney",
+    "tren",
+    "foton",
+    "evren",
+    "hız rekoru",
+    "kuantum",
+    "uzay",
+    "ışıkhızı",
+    "görelilik",
+    "keşfet",
+    "ilginçbilgiler"
+  ],
+  "hashtags": [
+    "#fizik",
+    "#ışıkhızı",
+    "#shorts",
+    "#görelilik",
+    "#bilim",
+    "#keşfet",
+    "#ilginçbilgiler",
+    "#bilgi"
+  ],
+  "publish_at_utc": "2026-12-31T09:30:00.000Z",
+  "video_id": "laakSnbJiyM",
+  "duration_seconds": 58.2,
+  "scenes": [
+    {
+      "narration": "Işık hızına çok yakın bir hızla giden bir vagondasın. Elindeki feneri yaktın. Işık trenin hızına eklenip iki katına fırlamaz, senden aynı hızla uzaklaşır.",
+      "visual_prompt": "Cinematic medium vertical shot inside a futuristic train car moving at unimaginable speed, a passenger turns on a tactical flashlight casting a focused beam of white light across the aisle.",
+      "visual_type": "image",
+      "text_overlay": "Işık Hızındaki Tren",
+      "stock_query": "",
+      "source_note": "Kaynak: Işık hızı",
+      "shots": [
+        {
+          "type": "image",
+          "cue": "Saniyede 299792458 metre",
+          "query": "futuristic train interior",
+          "prompt": "Cinematic eye level shot of a commuter standing inside a sleek metallic train carriage holding a bright flashlight, cool blue ambient light.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "image",
+          "cue": "senden aynı hızla",
+          "query": "flashlight beam dust",
+          "prompt": "Close up shot of a focused beam of pure white light cutting through illuminated dust particles in a quiet train corridor.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "1905 yılında Albert Einstein bu gerçeği dünyaya duyurdu. Işık kaynağından bağımsızdır, kim bakarsa baksın hızı hep aynı kalır.",
+      "visual_prompt": "Cinematic vertical shot of Albert Einstein in 1905 writing equations on a dark chalkboard in his office, soft daylight streaming through a tall window.",
+      "visual_type": "image",
+      "text_overlay": "Değişmeyen Tek Hız",
+      "stock_query": "",
+      "source_note": "Kaynak: Özel görelilik",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "1905 yılında Albert",
+          "query": "Albert Einstein 1905",
+          "prompt": "Archival black and white photograph of young Albert Einstein sitting at his desk in the Swiss patent office.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "card",
+          "cue": "bu gerçeği dünyaya",
+          "query": "",
+          "prompt": "",
+          "card": "1905",
+          "card_sub": "Özel görelilik makalesi"
+        },
+        {
+          "type": "image",
+          "cue": "kim bakarsa baksın",
+          "query": "optical laboratory laser",
+          "prompt": "Wide cinematic angle of an optical laboratory table where a steady laser beam splits through glass prisms, sharp clean laboratory lighting.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "Daha 1887 yılında yapılan deneyler bunu açıkça gösterdi. Tren ne kadar hızlı olursa olsun, ışığı arkadan itip daha hızlı yapamaz.",
+      "visual_prompt": "Cinematic vertical shot of historic scientific apparatus in a dimly lit Victorian laboratory, brass mirrors and optical instruments aligned on a heavy stone slab.",
+      "visual_type": "image",
+      "text_overlay": "Hızlar Toplanamaz",
+      "stock_query": "",
+      "source_note": "Kaynak: Michelson-Morley deneyi",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "Daha 1887 yılında",
+          "query": "interferometer experiment apparatus",
+          "prompt": "Historical photograph of the Michelson Morley optical interferometer apparatus with mirrors mounted on a sandstone block.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "card",
+          "cue": "yapılan deneyler bunu",
+          "query": "",
+          "prompt": "",
+          "card": "1887",
+          "card_sub": "Michelson Morley deneyi"
+        },
+        {
+          "type": "image",
+          "cue": "ışığı arkadan itip",
+          "query": "high speed train",
+          "prompt": "Medium shot from the driver viewpoint of a futuristic bullet train rushing into a dark mountain tunnel, front lights blazing ahead.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "Evren hız sınırını korumak için senin zamanını büker. Kolundaki saat, istasyonda bekleyen birinin saatine göre çok daha ağır çalışır.",
+      "visual_prompt": "Cinematic vertical macro shot of a brass pocket watch ticking on a wooden table, with mechanical gears slowly turning while a train passes outside in extreme blur.",
+      "visual_type": "image",
+      "text_overlay": "Zaman Yavaşlar",
+      "stock_query": "",
+      "source_note": "Kaynak: Özel görelilik",
+      "shots": [
+        {
+          "type": "image",
+          "cue": "Evren hız sınırını",
+          "query": "pocket watch gears",
+          "prompt": "Extreme macro shot of the ticking golden escapement gear of a vintage pocket watch, razor sharp focus, moody lighting.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "image",
+          "cue": "istasyonda bekleyen birinin",
+          "query": "blurred train station",
+          "prompt": "Wide cinematic shot looking out a high speed train window at a stationary platform crowd blurred into long horizontal streaks.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "Güneşten gelen ve ışık hızının yüzde 99,5 seviyesine ulaşan parçacıkların ömrünün uzadığı laboratuvarlarda tek tek ölçüldü.",
+      "visual_prompt": "Cinematic vertical view inside a massive particle accelerator tunnel, gleaming blue circular electromagnets and vacuum pipes glowing under industrial fluorescent lamps.",
+      "visual_type": "image",
+      "text_overlay": "Laboratuvarda Kanıtlandı",
+      "stock_query": "",
+      "source_note": "Kaynak: Özel görelilik",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "Güneşten gelen ve",
+          "query": "particle physics detector",
+          "prompt": "Documentary photograph of an enormous circular particle detector with complex wiring and sensor modules inside a research facility.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "card",
+          "cue": "yüzde 99,5 seviyesine",
+          "query": "",
+          "prompt": "",
+          "card": "%99,5",
+          "card_sub": "Işık hızına yakın parçacıklar"
+        },
+        {
+          "type": "image",
+          "cue": "laboratuvarlarda tek tek",
+          "query": "particle collision tracks",
+          "prompt": "Close up view of bright neon energetic particle tracks spiraling outward in a scientific laboratory detector.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "Kendi saatin yavaşladığı için vagonda her şeyi normal hissedersin. Oysa dışarıdaki dünya için sen vagonda neredeyse donup kalmışsındır.",
+      "visual_prompt": "Cinematic vertical shot of a calm passenger looking at their wristwatch inside a warm train compartment while reality bends with color shift outside the dark window.",
+      "visual_type": "image",
+      "text_overlay": "Donup Kalan Zaman",
+      "stock_query": "",
+      "source_note": "Kaynak: Özel görelilik",
+      "shots": [
+        {
+          "type": "image",
+          "cue": "Kendi saatin yavaşladığı",
+          "query": "wristwatch on wrist",
+          "prompt": "Close up shot of a passenger looking down at a ticking analog watch on their wrist inside a calm train seat, warm soft ambient interior lighting.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "image",
+          "cue": "sen vagonda neredeyse",
+          "query": "passenger train window",
+          "prompt": "Wide angle cinematic shot of the motionless passenger sitting inside the carriage while streaks of starlight and city lights warp through the glass.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Işık hızı",
+      "url": "https://tr.wikipedia.org/wiki/I%C5%9F%C4%B1k_h%C4%B1z%C4%B1",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Özel görelilik",
+      "url": "https://tr.wikipedia.org/wiki/%C3%96zel_g%C3%B6relilik",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Michelson-Morley deneyi",
+      "url": "https://tr.wikipedia.org/wiki/Michelson-Morley_deneyi",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Speed of light",
+      "url": "https://en.wikipedia.org/wiki/Speed_of_light",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Special relativity",
+      "url": "https://en.wikipedia.org/wiki/Special_relativity",
+      "publisher": "Wikipedia"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Işık hızı hakkında temel bilgiler",
+      "proof": "Işığın boşluktaki hızı, fiziğin birçok alanında kullanılan önemli bir fiziksel sabittir. Genellikle c sembolüyle gösterilir.",
+      "source": "Işık hızı",
+      "source_url": "https://tr.wikipedia.org/wiki/I%C5%9F%C4%B1k_h%C4%B1z%C4%B1"
+    },
+    {
+      "claim": "Özel görelilik hakkında temel bilgiler",
+      "proof": "Fizikte, özel görelilik teorisi veya izafiyet teorisi, uzay ve zaman arasındaki ilişkiyi açıklayan bir bilimsel teoridir.",
+      "source": "Özel görelilik",
+      "source_url": "https://tr.wikipedia.org/wiki/%C3%96zel_g%C3%B6relilik"
+    },
+    {
+      "claim": "Michelson-Morley deneyi hakkında temel bilgiler",
+      "proof": "Michelson–Morley deneyi, fizik tarihinin en önemli ve ünlü deneylerinden biridir.",
+      "source": "Michelson-Morley deneyi",
+      "source_url": "https://tr.wikipedia.org/wiki/Michelson-Morley_deneyi"
+    }
+  ],
+  "story": null,
+  "story_series_id": null,
+  "directive": null,
+  "drive": {
+    "folder_id": "14LyHWwwnTZqnyY16D7SvCwdVCKPi41kH",
+    "video_id": "1cmLuAo59mfmUkB5MATexUcNQZ-lli_ex",
+    "link": "https://drive.google.com/file/d/1cmLuAo59mfmUkB5MATexUcNQZ-lli_ex/view?usp=drivesdk",
+    "thumb_id": "1XxWxG7vneJ_9poin4IoWnyHfFlMI2p7-",
+    "script_id": "1aSouFYv3tEsYHpsifPQ4cG_jy0DSd3j5"
+  }
+}
