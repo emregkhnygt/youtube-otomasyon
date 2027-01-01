@@ -19,6 +19,7 @@ import logging
 import random
 import re
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -56,6 +57,10 @@ GENERIC_WORDS = (
 )
 # Zamanlanmış işin yayın anından en az bu kadar önce başlaması gerekir (iş akışı zaman aşımları).
 PRODUCTION_LEAD = {"short": timedelta(minutes=45), "long": timedelta(minutes=90)}
+# GitHub yedek saatleri çoğu gün yayın saatinden sonra başlatıyor; kota dolunca iş kapanmaz, açık kalıp bekler.
+# Üst sınır iş akışının zaman aşımından (short.yml > timeout-minutes) küçük kalmalı.
+QUOTA_WAIT_MAX = {"short": timedelta(hours=4, minutes=30), "long": timedelta(0)}  # long.yml beklemez
+QUOTA_RETRY = timedelta(minutes=10)
 
 
 def _fmt_ts(seconds: float) -> str:
@@ -215,11 +220,44 @@ def _same_word(a: str, b: str) -> bool:
     return size >= 4 and a[size:] in endings and b[size:] in endings
 
 
-def _quota_returns_in_time(kind: str, cfg: dict[str, Any], now: datetime) -> bool:
-    """Gemini günlük kotası (Pasifik saatiyle gece yarısı) bugünkü yayına yetişecek şekilde yenilenecek mi?"""
+def _quota_reset(now: datetime) -> datetime:
+    """Gemini günlük kotasının bir sonraki yenilenme anı (Pasifik saatiyle gece yarısı)."""
     pacific = now.astimezone(ZoneInfo("America/Los_Angeles"))
-    reset = (pacific + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
-    return reset < next_publish_time(cfg, kind, now) - PRODUCTION_LEAD[kind]
+    return (pacific + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+
+
+def _quota_returns_in_time(kind: str, cfg: dict[str, Any], now: datetime) -> bool:
+    """Gemini günlük kotası bugünkü yayına yetişecek şekilde yenilenecek mi?"""
+    return _quota_reset(now) < next_publish_time(cfg, kind, now) - PRODUCTION_LEAD[kind]
+
+
+def _retry_wait(kind: str, cfg: dict[str, Any], now: datetime) -> timedelta | None:
+    """Güçlü model yanıt vermedi: ne kadar bekleyip yeniden denenmeli? None: bugünkü yayına yetişmez."""
+    if _quota_returns_in_time(kind, cfg, now):
+        return _quota_reset(now) + timedelta(minutes=2) - now
+    slot = next_publish_time(cfg, kind, now)
+    if QUOTA_WAIT_MAX[kind] and slot.date() == now.date() and now + QUOTA_RETRY < slot - PRODUCTION_LEAD[kind]:
+        return QUOTA_RETRY
+    return None
+
+
+def _write_script(args: argparse.Namespace, cfg: dict[str, Any], kind: str, topic: str, **kwargs: Any) -> dict[str, Any] | None:
+    """Senaryoyu yazdır; kota doluysa yenilenmesini bekle. None: iş çok erken başladı, yedek saat dener."""
+    while True:
+        try:
+            return llm.generate_script(topic, kind, cfg, **kwargs)
+        except llm.GucluModelYok as exc:
+            wait = None
+            if exc.gecici and not args.force and not args.dry_run:
+                wait = _retry_wait(kind, cfg, datetime.now(tz_of(cfg)))
+            if wait is None:
+                raise
+            reason = str(exc)[:200]
+        if wait > QUOTA_WAIT_MAX[kind]:
+            log.warning("%s. Video üretilmedi; kota yenilenince sonraki yedek saat dener.", reason)
+            return None
+        log.warning("%s. %d dakika beklenip yeniden denenecek.", reason, round(wait.total_seconds() / 60))
+        time.sleep(wait.total_seconds())
 
 
 def _load_script(path: str, kind: str) -> dict[str, Any]:
@@ -557,21 +595,18 @@ def run(args: argparse.Namespace) -> int:
         log.info("Konu (%s): %s", topic_source, topic)
 
     # ---------------------------------------------------------------- senaryo
-    try:
-        script = ready or llm.generate_script(
-            topic,
-            kind,
-            cfg,
-            trend_ref=trend_ref,
-            mode=mode,
-            story=story_ctx,
-            directive=directive,
-            research=research,
-        )
-    except llm.GucluModelYok as exc:
-        if args.force or not exc.gecici or not _quota_returns_in_time(kind, cfg, now):
-            raise
-        log.warning("%s. Video üretilmedi; kota yenilenince sonraki yedek saat dener.", str(exc)[:200])
+    script = ready or _write_script(
+        args,
+        cfg,
+        kind,
+        topic,
+        trend_ref=trend_ref,
+        mode=mode,
+        story=story_ctx,
+        directive=directive,
+        research=research,
+    )
+    if script is None:
         return 0
     if mode == "realistic" and len(script.get("sources") or []) < _min_sources(cfg):
         message = (

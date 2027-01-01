@@ -51,7 +51,7 @@ concurrency:
 jobs:
   produce:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 340  # Gemini kotası doluysa iş yenilenmesini bekler (src/main.py > QUOTA_WAIT_MAX)
     steps:
       - name: Depoyu çek
         uses: actions/checkout@v4
