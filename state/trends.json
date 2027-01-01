@@ -1,64 +1,59 @@
 {
-  "fetched_at": "2026-12-31T20:45:59Z",
+  "fetched_at": "2027-01-01T06:54:07Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "emekli promosyon 2027 en yüksek hangi banka",
+      "title": "nefes gazetesi",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "polis akademisi",
+      "title": "köprü",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "rektör",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "1 ocakta marketler açık mı",
+      "source": "google_trends",
+      "meta": "2000+"
+    },
+    {
+      "title": "uğur ibrahim altay",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "oyun",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "trt haber canlı",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "play store",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "ibrahim yumaklı",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "murat boz sevgilisi",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "yurt dışı telefonlar ne zaman açılıyor",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "sayısal loto sonuçları",
+      "title": "emniyet",
       "source": "google_trends",
       "meta": "2000+"
     },
     {
-      "title": "kenan imirzalıoğlu",
-      "source": "google_trends",
-      "meta": "2000+"
-    },
-    {
-      "title": "burak özçivit",
-      "source": "google_trends",
-      "meta": "2000+"
-    },
-    {
-      "title": "cavaliers - clippers",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "dubai saat kaç",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "ekin koç dizileri",
-      "source": "google_trends",
-      "meta": "2000+"
-    },
-    {
-      "title": "MİLLİ PİYANGO ÇEKİLİŞİ CANLI İZLE | 2027 Milli Piyango sonuçları ve bilet sorgulama ekranı: Yılbaşı çekilişi başladı, dakika dakika kazanan numaralar ve sıralı tam liste - 1 milyar TL büyük ikramiye ne zaman, saat kaçta çekiliyor? Milli Piyango sonuçları ne z",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Son dakika... AK Parti'den kademeli emeklilik iddialarına cevap",
+      "title": "2027 gelir vergisi dilimleri belli oldu",
       "source": "google_news",
       "meta": ""
     },
@@ -68,47 +63,52 @@
       "meta": ""
     },
     {
-      "title": "Başkan Erdoğan 2027’nin yol haritasını çizdi! Ekonomi, Terörsüz Türkiye ve 467 ruhu",
+      "title": "Yarından itibaren bu ürün kasalarda zamlı satılacak!",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "MSB'den yeni S400 açıklaması",
+      "title": "MSB: S-400'lerin devredildiği ülke şu aşamada açıklanmayacak",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Resmi Gazete'de yayınlandı: Yurt dışı çıkış harcı, imei kayıt ücreti, Özel İletişim Vergisine yeni zam",
+      "title": "Ak Partili Güler'den emekli zammı ve kademeli emeklilik açıklaması",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "81 ilde alarm... Bakan Çiftçi'den valilere yılbaşı talimatı",
+      "title": "MİLLİ PİYANGO SIRALI TAM LİSTE BİLET SORGULA: Milli Piyango çekiliş sonuçları büyük ikramiye kazandıran numara ve amorti rakamları",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Yılbaşı öncesi denetimde şoke eden manzaralar! Zabıta bile isyan etti",
+      "title": "CANLI Galata Köprüsü’nde tarihi buluşma… İstanbul bir kez daha Gazze’nin sesi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Galata Kulesi ile Kız Kulesi'ne Filistin kefiyesi asıldı",
+      "title": "İstanbul'da Gazze yürüyüşü nedeniyle ulaşım kısıtlaması: İETT, tramvay ve vapur seferleri değişti",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Mümtaz’er Türköne yazdı: 2027’nin gerçekliği",
+      "title": "Otoyol ve köprü geçiş ücretlerine yeni yıl düzenlemesi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Türkiye, Dera ve Kuneytra'daki saldırıların bölgesel istikrarı tehdit ettiğini vurguladı",
+      "title": "Denizli'de yangın faciası: Baba öldü, oğlu ağır yaralı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Küba lideri Diaz-Canel'den ABD'ye \"Boyun eğmeyeceğiz\" mesajı",
+      "title": "CNN: CIA'e göre, Küba'nın İHA'ları, ABD ana karasına ulaşabilecek menzile sahip değil",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Avrupa ülkesinde tarihi sigara yasağı başladı",
       "source": "google_news",
       "meta": ""
     },
@@ -118,39 +118,39 @@
       "meta": ""
     },
     {
-      "title": "Baba Vanga'nın 2027 kehanetinde 4 burcun yüzü gülecek, 1 burç için zor bir yıl başlayacak",
+      "title": "Hindistan'da çığ faciası! Can kaybı 65'i geçti",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Türk Telekom’un dijital platformlarında 2026 bilançosu",
+      "title": "SPK'dan 2027 için parasal sınır güncellemesi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Ediz Gürel",
+      "title": "Yılbaşı",
       "source": "wikipedia",
-      "meta": "6.960 görüntülenme"
+      "meta": "10.028 görüntülenme"
     },
     {
-      "title": "Cem Sultan",
+      "title": "Necati Akpınar",
       "source": "wikipedia",
-      "meta": "6.957 görüntülenme"
+      "meta": "8.947 görüntülenme"
     },
     {
-      "title": "Ahmet Türk",
+      "title": "Serdar Ortaç",
       "source": "wikipedia",
-      "meta": "4.293 görüntülenme"
+      "meta": "7.381 görüntülenme"
     },
     {
-      "title": "II. Mehmed",
+      "title": "Seda Sayan",
       "source": "wikipedia",
-      "meta": "3.396 görüntülenme"
+      "meta": "6.504 görüntülenme"
     },
     {
-      "title": "Eskipazar",
+      "title": "Burak Sevinç",
       "source": "wikipedia",
-      "meta": "3.239 görüntülenme"
+      "meta": "6.019 görüntülenme"
     }
   ]
 }

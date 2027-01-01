@@ -1,0 +1,285 @@
+{
+  "generated_at": "2027-01-01T07:11:38.872268+00:00",
+  "kind": "short",
+  "mode": "realistic",
+  "topic": "Galata Köprüsü İstanbul'un ulaşımını nasıl değiştirdi?",
+  "topic_source": "trend",
+  "topic_angle": "trend",
+  "trend_ref": "CANLI Galata Köprüsü’nde tarihi buluşma… İstanbul bir kez daha Gazze’nin sesi",
+  "title": "Galata Köprüsünden Geçmek Eskiden Neden Paralıydı?",
+  "description": "Tarihî buluşmalara sahne olan Galata Köprüsü'nün ahşap dubalardan modern tramvay hattına uzanan büyüleyici dönüşümünü ve İstanbul ulaşımını nasıl değiştirdiğini keşfedin.\n\nKanıtlar:\n1. Galata Köprüsü geçiş ücreti 1930 yılına kadar beyaz üniformalı memurlarca toplanmıştır: Köprü geçiş ücreti 31 Mayıs 1930 tarihine kadar köprünün her iki ucunda ayakta duran beyaz üniformalı memurlarca toplanmıştır. (Kaynak: Galata Köprüsü)\n2. Leonardo da Vinci 1502'de Haliç için 240 metre açıklığında bir köprü tasarlamıştır: 1502'de Leonardo da Vinci ayakları arasındaki açıklığı 240 metre olan tek kemerli köprü çizimini II. Bayezid'e sunmuştur. (Kaynak: Haliç)\n3. Günümüzdeki 490 metrelik modern Galata Köprüsü Aralık 1994'te hizmete girmiştir: 1994 yılı Aralık ayında tamamlanarak hizmete giren beşinci Galata Köprüsü 490 metre uzunluğunda ve 80 metrelik kısmı açılabilen baskül köprüdür. (Kaynak: Galata Köprüsü)\n\nKaynakça:\n1. Galata Köprüsü (Wikipedia): https://tr.wikipedia.org/wiki/Galata_K%C3%B6pr%C3%BCs%C3%BC\n2. Haliç (Wikipedia): https://tr.wikipedia.org/wiki/Hali%C3%A7\n3. Karaköy (Wikipedia): https://tr.wikipedia.org/wiki/Karak%C3%B6y\n4. Eminönü (Wikipedia): https://tr.wikipedia.org/wiki/Emin%C3%B6n%C3%BC\n5. Galata Bridge (Wikipedia): https://en.wikipedia.org/wiki/Galata_Bridge\n\n#galataköprüsü #istanbul #shorts #tarih #gazze #ilginçbilgiler #keşfet #bilgi",
+  "tags": [
+    "galata köprüsü",
+    "istanbul tarihi",
+    "haliç",
+    "karaköy",
+    "eminönü",
+    "ulaşım tarihi",
+    "t1 tramvay",
+    "leonardo da vinci",
+    "bezmialem valide sultan",
+    "osmanlı tarihi",
+    "istanbul ulaşım",
+    "tarihi köprüler",
+    "baskül köprü",
+    "galataköprüsü",
+    "istanbul",
+    "tarih",
+    "gazze",
+    "ilginçbilgiler"
+  ],
+  "hashtags": [
+    "#galataköprüsü",
+    "#istanbul",
+    "#shorts",
+    "#tarih",
+    "#gazze",
+    "#ilginçbilgiler",
+    "#keşfet",
+    "#bilgi"
+  ],
+  "publish_at_utc": "2027-01-01T09:30:00.000Z",
+  "video_id": "WqHyCT1RE3s",
+  "duration_seconds": 61.8,
+  "scenes": [
+    {
+      "narration": "Galata Köprüsünden karşıya yürüyerek geçmek eskiden paralıydı. İki başta dikilen beyaz üniformalı memurlar herkesten tek tek para topluyordu.",
+      "visual_prompt": "Cinematic wide shot of 19th century Galata Bridge over the Golden Horn in Istanbul, bustling Ottoman crowd crossing on foot, warm morning light reflecting on water, photorealistic details.",
+      "visual_type": "image",
+      "text_overlay": "Paralı Galata Geçişi",
+      "stock_query": "",
+      "source_note": "Kaynak: Galata Köprüsü",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "Galata Köprüsünden karşıya",
+          "query": "Galata Bridge historic",
+          "prompt": "Historical crowded view of Galata Bridge over Golden Horn with pedestrians in vintage attire, historic Istanbul skyline in background",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "image",
+          "cue": "beyaz üniformalı memurlar",
+          "query": "Ottoman toll officer",
+          "prompt": "Two Ottoman toll collector officials standing at bridge toll gate in crisp white uniforms with fezzes, collecting copper coins from passersby, medium shot, bright morning sunlight",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "Aslında 1502 yılında Leonardo da Vinci Haliç için 240 metre uzunluğunda tek kemerli bir köprü çizmişti fakat o plan hayata geçemedi.",
+      "visual_prompt": "Close up cinematic view of Leonardo da Vinci vintage architectural sketch of a grand Golden Horn arched bridge, sepia aged parchment, warm candlelight illumination.",
+      "visual_type": "image",
+      "text_overlay": "Da Vinci Tasarımı",
+      "stock_query": "",
+      "source_note": "Kaynak: Haliç",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "Aslında 1502 yılında",
+          "query": "Da Vinci bridge",
+          "prompt": "Authentic parchment sketch of Leonardo da Vinci design for Golden Horn bridge with handwritten renaissance notes",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "card",
+          "cue": "240 metre uzunluğunda",
+          "query": "",
+          "prompt": "",
+          "card": "240 metre",
+          "card_sub": "Da Vinci Köprü Çizimi"
+        }
+      ]
+    },
+    {
+      "narration": "Karşıdan karşıya ilk modern ahşap köprüyü 1845 yılında Sultan Abdülmecidin annesi Bezmialem Valide Sultan yaptırdı.",
+      "visual_prompt": "Eye level cinematic view of the first wooden floating pontoon bridge across the Golden Horn in 1845, wooden rowing boats on calm water, soft morning mist, realistic rendering.",
+      "visual_type": "image",
+      "text_overlay": "İlk Ahşap Köprü",
+      "stock_query": "",
+      "source_note": "Kaynak: Galata Köprüsü",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "Karşıdan karşıya ilk",
+          "query": "wooden Galata Bridge",
+          "prompt": "Archival antique sepia photograph of 19th century wooden pontoon Galata Bridge connecting Karakoy and Eminonu",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "image",
+          "cue": "Bezmialem Valide Sultan",
+          "query": "Ottoman imperial decree",
+          "prompt": "Imperial Ottoman royal decree document with golden tughra seal commissioning the Galata bridge, resting on an ornate velvet desk, warm side lighting",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "Bu geçiş parası öyle hemen kalkmadı; tam 31 Mayıs 1930 gününe kadar her geçenden kuruş kuruş tahsil edildi.",
+      "visual_prompt": "Busy early 20th century street scene at Karaköy end of Galata Bridge, pedestrians in coats and hats paying tolls, cobblestone ground, morning daylight.",
+      "visual_type": "image",
+      "text_overlay": "Ücret Dönemi Bitti",
+      "stock_query": "",
+      "source_note": "Kaynak: Galata Köprüsü",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "Bu geçiş parası",
+          "query": "Galata Bridge toll",
+          "prompt": "Black and white historical archive photo of pedestrians and carts passing toll booth on Galata Bridge in early 1900s",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "card",
+          "cue": "31 Mayıs 1930",
+          "query": "",
+          "prompt": "",
+          "card": "1930",
+          "card_sub": "Geçiş Ücreti Kalktı"
+        }
+      ]
+    },
+    {
+      "narration": "Yıllarca kullanılan o eski köprü 1992 yılında çıkan büyük bir yangında ağır hasar gördü.",
+      "visual_prompt": "Dramatic night scene of historic iron bridge engulfed in thick smoke and bright orange flames on the Golden Horn water, cinematic reflections, documentary look.",
+      "visual_type": "image",
+      "text_overlay": "Büyük Yangın",
+      "stock_query": "",
+      "source_note": "Kaynak: Galata Köprüsü",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "Yıllarca kullanılan o",
+          "query": "Galata bridge fire",
+          "prompt": "Historical news archive photo of Galata Bridge catching fire in 1992 with massive black smoke rising over Istanbul Golden Horn",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "card",
+          "cue": "1992 yılında çıkan",
+          "query": "",
+          "prompt": "",
+          "card": "1992",
+          "card_sub": "Tarihî Köprü Yandı"
+        }
+      ]
+    },
+    {
+      "narration": "Yerine 1994 yılı Aralık ayında 490 metre uzunluğunda, ortası açılabilen yepyeni bir köprü kuruldu.",
+      "visual_prompt": "Wide cinematic shot of modern bascule Galata Bridge with its central span slightly opened, clear blue sky, modern Istanbul waterfront and ferries passing below.",
+      "visual_type": "image",
+      "text_overlay": "Yeni Baskül Köprü",
+      "stock_query": "",
+      "source_note": "Kaynak: Galata Köprüsü",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "Yerine 1994 yılı",
+          "query": "Galata bridge opening",
+          "prompt": "Modern Galata Bridge spanning Golden Horn with open drawbridge section allowing maritime traffic, bright daytime",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "card",
+          "cue": "490 metre uzunluğunda",
+          "query": "",
+          "prompt": "",
+          "card": "490 metre",
+          "card_sub": "Beşinci Galata Köprüsü"
+        }
+      ]
+    },
+    {
+      "narration": "Şimdi T1 tramvayıyla Haliçi bir dakikada geçiyorsun; eskiden olsa cebindeki son parayı köprü memuruna uzatıyordun.",
+      "visual_prompt": "Cinematic shot of modern red T1 tram crossing Galata Bridge at sunset, fishermen leaning against railings, historic peninsula silhouette in background, warm golden light.",
+      "visual_type": "image",
+      "text_overlay": "Bugünün Köprüsü",
+      "stock_query": "",
+      "source_note": "Kaynak: Galata Köprüsü",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "Şimdi T1 tramvayıyla",
+          "query": "Istanbul tram bridge",
+          "prompt": "Modern Istanbul T1 tram traveling across Galata Bridge packed with passengers, fishermen on edge of bridge, daylight",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "image",
+          "cue": "cebindeki son parayı",
+          "query": "Ottoman coins hand",
+          "prompt": "Close up high angle shot of an Ottoman traveler hand dropping antique silver coins into the wooden collection box of a toll guard, natural outdoor lighting",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Galata Köprüsü",
+      "url": "https://tr.wikipedia.org/wiki/Galata_K%C3%B6pr%C3%BCs%C3%BC",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Haliç",
+      "url": "https://tr.wikipedia.org/wiki/Hali%C3%A7",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Karaköy",
+      "url": "https://tr.wikipedia.org/wiki/Karak%C3%B6y",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Eminönü",
+      "url": "https://tr.wikipedia.org/wiki/Emin%C3%B6n%C3%BC",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Galata Bridge",
+      "url": "https://en.wikipedia.org/wiki/Galata_Bridge",
+      "publisher": "Wikipedia"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Galata Köprüsü geçiş ücreti 1930 yılına kadar beyaz üniformalı memurlarca toplanmıştır.",
+      "proof": "Köprü geçiş ücreti 31 Mayıs 1930 tarihine kadar köprünün her iki ucunda ayakta duran beyaz üniformalı memurlarca toplanmıştır.",
+      "source": "Galata Köprüsü",
+      "source_url": "https://tr.wikipedia.org/wiki/Galata_K%C3%B6pr%C3%BCs%C3%BC"
+    },
+    {
+      "claim": "Leonardo da Vinci 1502'de Haliç için 240 metre açıklığında bir köprü tasarlamıştır.",
+      "proof": "1502'de Leonardo da Vinci ayakları arasındaki açıklığı 240 metre olan tek kemerli köprü çizimini II. Bayezid'e sunmuştur.",
+      "source": "Haliç",
+      "source_url": "https://tr.wikipedia.org/wiki/Hali%C3%A7"
+    },
+    {
+      "claim": "Günümüzdeki 490 metrelik modern Galata Köprüsü Aralık 1994'te hizmete girmiştir.",
+      "proof": "1994 yılı Aralık ayında tamamlanarak hizmete giren beşinci Galata Köprüsü 490 metre uzunluğunda ve 80 metrelik kısmı açılabilen baskül köprüdür.",
+      "source": "Galata Köprüsü",
+      "source_url": "https://tr.wikipedia.org/wiki/Galata_K%C3%B6pr%C3%BCs%C3%BC"
+    }
+  ],
+  "story": null,
+  "story_series_id": null,
+  "directive": null,
+  "drive": {
+    "folder_id": "14LyHWwwnTZqnyY16D7SvCwdVCKPi41kH",
+    "video_id": "1cWF-2j53HZiZ6yMHk1pvqILR1NSNEL6T",
+    "link": "https://drive.google.com/file/d/1cWF-2j53HZiZ6yMHk1pvqILR1NSNEL6T/view?usp=drivesdk",
+    "thumb_id": "1qodytp7IUA8p2dVwHYakzq2pD2mQqNdn",
+    "script_id": "14Pro9ogj2H6N_g9qlNpCWsixDLnPTJ3l"
+  }
+}
