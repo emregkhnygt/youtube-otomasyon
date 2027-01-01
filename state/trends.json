@@ -1,69 +1,84 @@
 {
-  "fetched_at": "2027-01-01T14:22:05Z",
+  "fetched_at": "2027-01-01T23:08:19Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "emniyet müdürü",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "istinye - çubuklu",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "kredi",
-      "source": "google_trends",
-      "meta": "2000+"
-    },
-    {
-      "title": "fenerbahçe kadın voleybol takımı",
-      "source": "google_trends",
-      "meta": "2000+"
-    },
-    {
-      "title": "acun ilıcalı",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "bursaspor (futbol takımı)",
+      "title": "iran son dakika",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "bedelli askerlik",
+      "title": "flightradar24",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "emekli maaşı ne kadar oldu 2027",
+      "source": "google_trends",
+      "meta": "10000+"
+    },
+    {
+      "title": "wizards - spurs",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "yurt dışı telefonlar ne zaman açılır",
+      "source": "google_trends",
+      "meta": "5000+"
+    },
+    {
+      "title": "eşref tek izle 1. bölüm izle",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "fernando muslera",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "tuncay akkoyun",
+      "title": "2 ocak",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "rahmani",
+      "source": "google_trends",
+      "meta": "2000+"
+    },
+    {
+      "title": "ليدز ضد إيفرتون",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "fenerbahçe piyango bileti",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "metro",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "Galata Köprüsü'nden dünyaya Gazze mesajı",
+      "title": "Filistinli alimlerden Galata Köprüsü'ndeki dayanışmaya övgü",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Emeklileri ilgilendiriyor: Mehmet Şimşek'ten dikkat çeken açıklama",
+      "title": "Memur ve emekliye zam takvimi netleşti: Geri sayım başladı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Emekli maaş düzenlemesi için tarih belli oldu: Kademeli emekliliğe kapı kapandı",
+      "title": "ABD saldırısı sonrası Çin’den Küba kararı: ABD’yi rahatsız edecek gelişme",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "İyi Partili Çömez ev hapsindeki Fatma Betül Sayan Kaya’nın alışveriş yaptığını iddia ettiği fotoğrafları paylaştı; Başsavcılık'tan açıklama!",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "ABD basını: Trump İran'da yeni askeri hamle düşünüyor",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "ABD'den Türkiye açıklamasına düzeltme: Hata yapıldı...",
       "source": "google_news",
       "meta": ""
     },
@@ -73,57 +88,42 @@
       "meta": ""
     },
     {
-      "title": "Miras katliamının kan donduran detayları ortaya çıktı! Tek tek eve çağırıp öldürmüş",
+      "title": "Tarım Bakanlığı'ndan beyaz et üretiminin durdurulması ile ilgili açıklama",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Milli Piyango çekiliş sonucu belli oldu: İşte kazanan numaralar",
+      "title": "Bakan Çiftçi: Kimsenin hakkının yenmesine, tek bir evladımızın bile emeğinin zayi olmasına asla müsaade etmeyiz",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Fon soruşturmasının ardından TBMM’den SMS kararı: Milletvekillerinin verileri silinecek",
+      "title": "Kars'ta kurtların sahipsiz atı parçaladığı anlar kamerada",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "S-400'lerin Türkiye'den çıkışı sonrası takvim nasıl işleyecek?",
+      "title": "Avrupa'da yılbaşı gecesi olaylı geçti! 4 kişi öldü, 450'den fazla kişi yaralandı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "81 ilde alarm... Bakan Çiftçi'den valilere yılbaşı talimatı",
+      "title": "Trump, Türkiye'ye ver verilmeyen Doğu Akdeniz yasa tasarısını imzaladı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Miçotakis, Fener Rum Patrikhanesi'nde yılın ilk ayinine katıldı",
+      "title": "Siber saldırılar ABD'yi alarma geçirdi! 5 eyalette OHAL ilan edildi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Gazze’de yeni yılın ilk saatlerinde saldırı: 13 Filistinli hayatını kaybetti",
+      "title": "Gazze'deki İsrail saldırılarında 20 kişi öldü",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "\"ABD, İran'ı 5 küçük ülkeye bölerek ele geçirmek istiyor\"",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Almanya'da yılbaşı kutlamalarında 2 kişi öldü, çok sayıda kişi yaralandı | Dış Haberler",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Çocuklara sosyal medya yasağı dalgası büyüyor: İlk uygulayan AB ülkesi belli oldu",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Tavuk eti üreticileri Türkiye genelinde üretimi durdurma kararı aldı",
+      "title": "İstanbul enflasyonu Aralık'ta yüzde 1,73 arttı",
       "source": "google_news",
       "meta": ""
     },
