@@ -6,6 +6,13 @@
 # ============================================================
 
 topics:
+  # --- Orada bir gün (gerçek yer, gerçek insan) ---
+  - "Selçuklu kervan yolunda malı çalınan tüccarın zararını kim öderdi?"
+  - "Karaköy'deki Tünel'i yapmak bir gezginin aklına nasıl geldi?"
+  - "Buzdolabı yokken Uludağ'ın buzu saraya nasıl taşınırdı?"
+  - "Tulumbacılar yangına neden yarışarak koşardı?"
+  - "Osmanlı ustaları duvarlara neden kuş evi yaptı?"
+
   # --- Bilim ---
   - "Uzayda ses neden duyulmaz?"
   - "Beyninin %90'ını kullanmadığın efsanesi nereden çıktı?"
@@ -33,10 +40,6 @@ topics:
   - "Okyanusun en derin noktasında ne yaşıyor?"
   - "Ağaçlar birbirleriyle gerçekten konuşuyor mu?"
   - "Dünyanın en sessiz odası insanı neden delirtiyor?"
-
-  # --- Ekonomi / Gündelik ---
-  - "Enflasyon cebinden tam olarak nasıl para çekiyor?"
-  - "Neden bazı ülkeler bu kadar zengin, bazıları bu kadar yoksul?"
 
   # --- Gizem ---
   - "Uçan Hollandalı gemisinin peşine düşenler ne buldu?"

@@ -83,7 +83,7 @@ trends:
   enabled: true
   # true: her üretimde önce güncel trendlerden konu türetilir; topics.yaml kuyruğu yedek/manuel seçim içindir.
   # false: önce topics.yaml kuyruğu kullanılır, o bitince trend + AI devreye girer.
-  prefer_over_queue: true
+  prefer_over_queue: false
   geo: "TR"
   wiki_language: "tr"
   max_signals: 30
