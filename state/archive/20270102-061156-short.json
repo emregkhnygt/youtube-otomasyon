@@ -1,0 +1,233 @@
+{
+  "generated_at": "2027-01-02T06:22:21.746660+00:00",
+  "kind": "short",
+  "mode": "realistic",
+  "topic": "Selçuklu kervan yolunda malı çalınan tüccarın zararını kim öderdi?",
+  "topic_source": "queue",
+  "topic_angle": null,
+  "trend_ref": "",
+  "title": "Selçuklu'da Soyulan Tüccarın Parasını Kim Öderdi?",
+  "description": "Selçuklu topraklarında kervanı soyulan bir tüccarın zararının nasıl karşılandığını ve tarihin en erken devlet sigortası sistemini öğrenin.\n\nKanıtlar:\n1. Oğuz Türkleri 1040 yılında Selçuklu egemenliği altında Anadolu'ya göç etmeye başlamıştır: Orta Asya'da hüküm süren Oğuz Yabguluğu yıkılınca 1040 Oğuz Türkleri yavaş yavaş Selçuklu egemenliği altına girerek Anadolu'ya göç etmeye başladı. (Kaynak: Ahilik)\n2. Ahi Evran Anadolu'ya gelerek teşkilatını 1205 yılında kurmuştur: Ahi Evran, Arapların kurduğu Fütüvvet Teşkilatı'ndan etkilenerek, 1205'te Anadolu'ya gelmesinden kısa bir süre sonra ilk olarak Kayseri'de Ahilik Teşkilatını kurmuştur. (Kaynak: Ahilik)\n\nKaynakça:\n1. Kervansaray (Wikipedia): https://tr.wikipedia.org/wiki/Kervansaray\n2. Ahilik (Wikipedia): https://tr.wikipedia.org/wiki/Ahilik\n3. Caravanserai (Wikipedia): https://en.wikipedia.org/wiki/Caravanserai\n\n#tarih #selçuklu #shorts #kervansaray #keşfet #bilgi #ilginçbilgiler #merak",
+  "tags": [
+    "selçuklu",
+    "kervansaray",
+    "tarih",
+    "ortaçağ",
+    "ticaret",
+    "sigorta",
+    "anadolu selçuklu",
+    "ipek yolu",
+    "ahi evran",
+    "kervan",
+    "türk tarihi",
+    "ekonomi tarihi",
+    "ilginç bilgiler",
+    "keşfet",
+    "bilgi",
+    "ilginçbilgiler"
+  ],
+  "hashtags": [
+    "#tarih",
+    "#selçuklu",
+    "#shorts",
+    "#kervansaray",
+    "#keşfet",
+    "#bilgi",
+    "#ilginçbilgiler",
+    "#merak"
+  ],
+  "publish_at_utc": "2027-01-02T09:30:00.000Z",
+  "video_id": "YcUkh6BD9wk",
+  "duration_seconds": 49.4,
+  "scenes": [
+    {
+      "narration": "Selçuklu yolunda malını eşkıyaya kaptıran tüccar beş kuruş zarar etmezdi. Peki bu parayı dağdaki haydut mu verirdi?",
+      "visual_prompt": "Cinematic eye-level shot of a medieval Anatolian merchant standing next to an empty overturned wooden cart on a dusty dirt road, looking puzzled.",
+      "visual_type": "image",
+      "text_overlay": "Zararı Kim Karşılardı?",
+      "stock_query": "",
+      "source_note": "Kaynak: Kervansaray (Wikipedia)",
+      "shots": [
+        {
+          "type": "image",
+          "cue": "Selçuklu yolunda malını",
+          "query": "seljuk merchant goods",
+          "prompt": "Medium shot of a 13th century Anatolian Seljuk merchant wearing traditional woolen robes and turban, standing by his scattered trade goods on a dirt trail.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "image",
+          "cue": "Peki bu parayı",
+          "query": "empty leather pouch",
+          "prompt": "Close-up shot of an empty medieval leather coin pouch dropped in the dust on a rugged mountain path.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "1040 yılından itibaren Anadolu'ya göç eden Türkler, ticareti canlandırmak için dünyada eşi benzeri olmayan bir devlet güvencesi kurdu.",
+      "visual_prompt": "Wide angle view of a vast medieval caravan marching across Anatolian plains under golden sunlight, tall banners fluttering in the wind.",
+      "visual_type": "image",
+      "text_overlay": "Devlet Güvencesi",
+      "stock_query": "",
+      "source_note": "Kaynak: Ahilik (Wikipedia)",
+      "shots": [
+        {
+          "type": "card",
+          "cue": "1040 yılında",
+          "query": "",
+          "prompt": "",
+          "card": "1040",
+          "card_sub": "Anadolu'ya göç başlangıcı"
+        },
+        {
+          "type": "image",
+          "cue": "devlet güvencesi kurdu",
+          "query": "medieval wax seal",
+          "prompt": "A medieval Seljuk official in ornate royal kaftan stamping an official wax seal onto a parchment scroll on an oak desk.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "Yollar boyunca hanlar yapıldı. Her iki kale gibi hanın arası deve yürüyüşüyle tam 40 kilometre olarak hesaplandı.",
+      "visual_prompt": "Majestic low-angle shot of a massive stone Seljuk caravanserai fortress in the Anatolian steppe, imposing arched portal catching warm afternoon light.",
+      "visual_type": "image",
+      "text_overlay": "Her 40 Kilometrede Bir",
+      "stock_query": "",
+      "source_note": "Kaynak: Kervansaray (Wikipedia)",
+      "shots": [
+        {
+          "type": "photo",
+          "cue": "Yollar boyunca hanlar",
+          "query": "seljuk caravanserai portal",
+          "prompt": "Exterior shot of a grand stone Seljuk caravanserai fortress gateway with intricate stone carvings in Anatolia.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "card",
+          "cue": "tam 40 kilometre",
+          "query": "",
+          "prompt": "",
+          "card": "40 km",
+          "card_sub": "Kervansaraylar arası mesafe"
+        }
+      ]
+    },
+    {
+      "narration": "Bu mesafe bir devenin günde dokuz saat yürümesi demekti. Akşam kaleye sığınan tüccar üç gün bedava yer içerdi.",
+      "visual_prompt": "Interior courtyard of a grand Seljuk stone inn illuminated by torches, merchants resting, pack animals feeding from stone troughs.",
+      "visual_type": "image",
+      "text_overlay": "Günde Dokuz Saat",
+      "stock_query": "",
+      "source_note": "Kaynak: Kervansaray (Wikipedia)",
+      "shots": [
+        {
+          "type": "image",
+          "cue": "üç gün bedava",
+          "query": "medieval feast caravanserai",
+          "prompt": "Close-up of hot food in copper bowls, fresh flatbread, and clay water jugs served on a wooden table inside a stone caravanserai hall.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "1205 yılında esnaf teşkilatı da kök salınca ticaret ağı iyice sağlamlaştı. Ama asıl bomba kural yolda soyulunca işliyordu.",
+      "visual_prompt": "Vibrant historic marketplace in medieval Kayseri, master craftsmen and leather tanners working under sun-drenched stone arches.",
+      "visual_type": "image",
+      "text_overlay": "Kök Kural",
+      "stock_query": "",
+      "source_note": "Kaynak: Ahilik (Wikipedia)",
+      "shots": [
+        {
+          "type": "card",
+          "cue": "1205 yılında",
+          "query": "",
+          "prompt": "",
+          "card": "1205",
+          "card_sub": "Ahilik teşkilatının kuruluşu"
+        },
+        {
+          "type": "image",
+          "cue": "yolda soyulunca",
+          "query": "medieval bandits road",
+          "prompt": "Shadowy medieval mountain bandits watching a winding road from high rocky ridges at dusk.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    },
+    {
+      "narration": "Eğer malın çalınırsa Selçuklu hazinesi kaybını son kuruşuna kadar cebine koyardı. Bugün kaskolu arabanla aynı mantık.",
+      "visual_prompt": "Close-up shot of shiny Seljuk silver coins pouring from a treasury chest directly into an open hand.",
+      "visual_type": "image",
+      "text_overlay": "Tarihin İlk Sigortası",
+      "stock_query": "",
+      "source_note": "Kaynak: Kervansaray (Wikipedia)",
+      "shots": [
+        {
+          "type": "image",
+          "cue": "Eğer malın çalınırsa",
+          "query": "medieval treasure chest",
+          "prompt": "A royal treasury chest overflowing with sparkling medieval silver and gold coins in a stone chamber.",
+          "card": "",
+          "card_sub": ""
+        },
+        {
+          "type": "image",
+          "cue": "kaskolu arabanla aynı",
+          "query": "car key coin",
+          "prompt": "A modern car key resting next to an ancient Seljuk silver coin on a wooden surface, soft side lighting.",
+          "card": "",
+          "card_sub": ""
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Kervansaray",
+      "url": "https://tr.wikipedia.org/wiki/Kervansaray",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Ahilik",
+      "url": "https://tr.wikipedia.org/wiki/Ahilik",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Caravanserai",
+      "url": "https://en.wikipedia.org/wiki/Caravanserai",
+      "publisher": "Wikipedia"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Oğuz Türkleri 1040 yılında Selçuklu egemenliği altında Anadolu'ya göç etmeye başlamıştır.",
+      "proof": "Orta Asya'da hüküm süren Oğuz Yabguluğu yıkılınca 1040 Oğuz Türkleri yavaş yavaş Selçuklu egemenliği altına girerek Anadolu'ya göç etmeye başladı.",
+      "source": "Ahilik",
+      "source_url": "https://tr.wikipedia.org/wiki/Ahilik"
+    },
+    {
+      "claim": "Ahi Evran Anadolu'ya gelerek teşkilatını 1205 yılında kurmuştur.",
+      "proof": "Ahi Evran, Arapların kurduğu Fütüvvet Teşkilatı'ndan etkilenerek, 1205'te Anadolu'ya gelmesinden kısa bir süre sonra ilk olarak Kayseri'de Ahilik Teşkilatını kurmuştur.",
+      "source": "Ahilik",
+      "source_url": "https://tr.wikipedia.org/wiki/Ahilik"
+    }
+  ],
+  "story": null,
+  "story_series_id": null,
+  "directive": null,
+  "drive": {
+    "folder_id": "14LyHWwwnTZqnyY16D7SvCwdVCKPi41kH",
+    "video_id": "1-VhHRm17OaqMN7_ITNDIGTXYaAG12aUr",
+    "link": "https://drive.google.com/file/d/1-VhHRm17OaqMN7_ITNDIGTXYaAG12aUr/view?usp=drivesdk",
+    "thumb_id": "1jT0WlHoiq5GcQVqLiftRwzOsuPaZdOPb",
+    "script_id": "13TMarIeIacrmOttEb6vmGOtx4pr1gpqj"
+  }
+}

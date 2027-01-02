@@ -12,7 +12,8 @@
     "Beyninin %90'ını kullanmadığın efsanesi nereden çıktı?",
     "Dünya neden gümüş stoklarını bir anda tüketmeye başladı?",
     "Işık hızında giden bir trenin içinde ne görürdün?",
-    "Galata Köprüsü İstanbul'un ulaşımını nasıl değiştirdi?"
+    "Galata Köprüsü İstanbul'un ulaşımını nasıl değiştirdi?",
+    "Selçuklu kervan yolunda malı çalınan tüccarın zararını kim öderdi?"
   ],
   "videos": [
     {
@@ -567,6 +568,44 @@
       "drive_link": "https://drive.google.com/file/d/1cWF-2j53HZiZ6yMHk1pvqILR1NSNEL6T/view?usp=drivesdk",
       "archive_path": "state/archive/20270101-065407-short.json",
       "created_at": "2027-01-01T07:11:42.939841+00:00"
+    },
+    {
+      "type": "short",
+      "mode": "realistic",
+      "topic": "Selçuklu kervan yolunda malı çalınan tüccarın zararını kim öderdi?",
+      "topic_source": "queue",
+      "topic_angle": null,
+      "trend_ref": null,
+      "title": "Selçuklu'da Soyulan Tüccarın Parasını Kim Öderdi?",
+      "video_id": "YcUkh6BD9wk",
+      "url": "https://youtu.be/YcUkh6BD9wk",
+      "publish_at_utc": "2027-01-02T09:30:00.000Z",
+      "duration_seconds": 49.4,
+      "scenes": 6,
+      "dry_run": false,
+      "sources_count": 3,
+      "evidence_count": 2,
+      "sources": [
+        {
+          "title": "Kervansaray",
+          "url": "https://tr.wikipedia.org/wiki/Kervansaray",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Ahilik",
+          "url": "https://tr.wikipedia.org/wiki/Ahilik",
+          "publisher": "Wikipedia"
+        },
+        {
+          "title": "Caravanserai",
+          "url": "https://en.wikipedia.org/wiki/Caravanserai",
+          "publisher": "Wikipedia"
+        }
+      ],
+      "story": null,
+      "drive_link": "https://drive.google.com/file/d/1-VhHRm17OaqMN7_ITNDIGTXYaAG12aUr/view?usp=drivesdk",
+      "archive_path": "state/archive/20270102-061156-short.json",
+      "created_at": "2027-01-02T06:22:25.175113+00:00"
     }
   ],
   "uploads": [
@@ -611,6 +650,13 @@
       "publish_at_utc": "2027-01-01T09:30:00.000Z",
       "topic": "Galata Köprüsü İstanbul'un ulaşımını nasıl değiştirdi?",
       "created_at": "2027-01-01T07:11:38.871100+00:00"
+    },
+    {
+      "type": "short",
+      "video_id": "YcUkh6BD9wk",
+      "publish_at_utc": "2027-01-02T09:30:00.000Z",
+      "topic": "Selçuklu kervan yolunda malı çalınan tüccarın zararını kim öderdi?",
+      "created_at": "2027-01-02T06:22:21.745659+00:00"
     }
   ]
 }

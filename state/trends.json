@@ -1,84 +1,59 @@
 {
-  "fetched_at": "2027-01-01T23:08:19Z",
+  "fetched_at": "2027-01-02T06:11:57Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "iran son dakika",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "flightradar24",
+      "title": "bilirkişi",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "emekli maaşı ne kadar oldu 2027",
+      "title": "zonguldak hava durumu",
       "source": "google_trends",
-      "meta": "10000+"
+      "meta": "100+"
     },
     {
-      "title": "wizards - spurs",
+      "title": "adana hava durumu",
       "source": "google_trends",
-      "meta": "200+"
+      "meta": "1000+"
     },
     {
-      "title": "yurt dışı telefonlar ne zaman açılır",
+      "title": "sabah gazetesi",
       "source": "google_trends",
-      "meta": "5000+"
+      "meta": "100+"
     },
     {
-      "title": "eşref tek izle 1. bölüm izle",
+      "title": "jazz - celtics",
       "source": "google_trends",
-      "meta": "200+"
+      "meta": "100+"
     },
     {
-      "title": "fernando muslera",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "2 ocak",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "rahmani",
+      "title": "iran",
       "source": "google_trends",
       "meta": "2000+"
     },
     {
-      "title": "ليدز ضد إيفرتون",
+      "title": "peşmerge",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "wetter",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "hava durumu mersin",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "Filistinli alimlerden Galata Köprüsü'ndeki dayanışmaya övgü",
-      "source": "google_news",
-      "meta": ""
+      "title": "alanya hava durumu",
+      "source": "google_trends",
+      "meta": "200+"
     },
     {
-      "title": "Memur ve emekliye zam takvimi netleşti: Geri sayım başladı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "ABD saldırısı sonrası Çin’den Küba kararı: ABD’yi rahatsız edecek gelişme",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "İyi Partili Çömez ev hapsindeki Fatma Betül Sayan Kaya’nın alışveriş yaptığını iddia ettiği fotoğrafları paylaştı; Başsavcılık'tan açıklama!",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "ABD basını: Trump İran'da yeni askeri hamle düşünüyor",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "ABD'den Türkiye açıklamasına düzeltme: Hata yapıldı...",
+      "title": "ABD ve İsrail, İran'a saldırdı",
       "source": "google_news",
       "meta": ""
     },
@@ -88,22 +63,47 @@
       "meta": ""
     },
     {
-      "title": "Tarım Bakanlığı'ndan beyaz et üretiminin durdurulması ile ilgili açıklama",
+      "title": "İyi Partili Çömez ev hapsindeki Fatma Betül Sayan Kaya’nın alışveriş yaptığını iddia ettiği fotoğrafları paylaştı; Bakan Gürlek ve Başsavcılık'tan açıklama!",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Bakan Çiftçi: Kimsenin hakkının yenmesine, tek bir evladımızın bile emeğinin zayi olmasına asla müsaade etmeyiz",
+      "title": "Galata'da vitrin bu yıl sönük kaldı: Fidan ve Albayrak katılmadı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Kars'ta kurtların sahipsiz atı parçaladığı anlar kamerada",
+      "title": "ABD saldırısı sonrası Çin’den Küba kararı: ABD’yi rahatsız edecek gelişme",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Avrupa'da yılbaşı gecesi olaylı geçti! 4 kişi öldü, 450'den fazla kişi yaralandı",
+      "title": "Emekli maaşlarını kuruşu kuruşuna hesapladı: Emeklinin beklediği zam detayını verdi",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "İYİ Parti'den iktidara S-400 göndermesi: 'Alırken bayram yapıyordunuz!'",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Bakan Şimşek 2027 önceliklerini sıraladı",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Tarım ve Orman Bakanlığı'ndan beyaz et açıklaması",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "İzmir'in 23 ilçesi için kuvvetli sağanak uyarısı: Saat verildi",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "İran ordusu, bölgedeki ABD üslerine yönelik \"Fecr İHA Operasyonu\" başlattığını duyurdu",
       "source": "google_news",
       "meta": ""
     },
@@ -113,44 +113,44 @@
       "meta": ""
     },
     {
-      "title": "Siber saldırılar ABD'yi alarma geçirdi! 5 eyalette OHAL ilan edildi",
+      "title": "Son Dakika! İran basını: Eski Ulusal Güvenlik Yüksek Konseyi Genel Sekreteri Said Celili ve ailesi, saldırılarda hayatını kaybetti",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Gazze'deki İsrail saldırılarında 20 kişi öldü",
+      "title": "Hava sahaları kapandı, İstanbul'a peş peşe uçuşlar başladı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İstanbul enflasyonu Aralık'ta yüzde 1,73 arttı",
+      "title": "IBAN'la para gönderenleri ilgilendiriyor: ATM'lerde yeni ücret tarifesi başladı",
       "source": "google_news",
       "meta": ""
+    },
+    {
+      "title": "Hamal (dizi)",
+      "source": "wikipedia",
+      "meta": "11.832 görüntülenme"
+    },
+    {
+      "title": "Oktay Kaynarca",
+      "source": "wikipedia",
+      "meta": "5.975 görüntülenme"
+    },
+    {
+      "title": "Emel Sayın",
+      "source": "wikipedia",
+      "meta": "5.921 görüntülenme"
+    },
+    {
+      "title": "Kâzım Koyuncu",
+      "source": "wikipedia",
+      "meta": "4.705 görüntülenme"
     },
     {
       "title": "Yılbaşı",
       "source": "wikipedia",
-      "meta": "10.028 görüntülenme"
-    },
-    {
-      "title": "Necati Akpınar",
-      "source": "wikipedia",
-      "meta": "8.947 görüntülenme"
-    },
-    {
-      "title": "Serdar Ortaç",
-      "source": "wikipedia",
-      "meta": "7.381 görüntülenme"
-    },
-    {
-      "title": "Seda Sayan",
-      "source": "wikipedia",
-      "meta": "6.504 görüntülenme"
-    },
-    {
-      "title": "Burak Sevinç",
-      "source": "wikipedia",
-      "meta": "6.019 görüntülenme"
+      "meta": "4.398 görüntülenme"
     }
   ]
 }
